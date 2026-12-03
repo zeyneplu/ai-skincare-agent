@@ -1,0 +1,61 @@
+# PLAN
+
+Goal: an AI agent that takes a user's skin type and preferences, looks up real
+skincare products through a product API (as a Claude tool), and returns
+personalised recommendations with reasons, behind a small Streamlit UI.
+It gives product suggestions only, never medical advice.
+
+## Steps
+
+Each step is a small increment that runs and is tested on its own.
+
+- [x] 1. Scaffold: Python package, dependencies, `.gitignore`, `.env.example`,
+      and a validated `SkinProfile` input model with unit tests.
+- [ ] 2. Product data: `Product` model and an Open Beauty Facts client
+      (search by category, normalise the response), with an offline fixture
+      mode. Tests run against the fixture, no network needed.
+- [ ] 3. Tool layer: the `search_products` tool schema and an executor that
+      maps tool input to the client and returns compact JSON. Tests.
+- [ ] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
+      recommendations with reasons. Injectable client so tests use a fake;
+      a clearly-labelled rule-based fallback when `ANTHROPIC_API_KEY` is unset.
+- [ ] 5. CLI: `python -m skincare_agent` runs one profile end to end and
+      prints the recommendations and the no-medical-advice note.
+- [ ] 6. Streamlit UI: form for the profile, results list with reasons,
+      visible disclaimer. Tested with Streamlit's `AppTest`.
+- [ ] 7. Hardening: API errors/timeouts/empty results handled, GitHub Actions
+      workflow running the tests, final honest README pass.
+
+## Decisions
+
+- **Stack**: Python 3.11+, Anthropic SDK (tool use), Streamlit, pytest —
+  as suggested; no reason found to change it.
+- **Product data source**: Open Beauty Facts (`world.openbeautyfacts.org`),
+  an open database with a public read API that needs no account or key.
+  Alternatives considered: `skincare-api.herokuapp.com` and
+  `makeup-api.herokuapp.com` (free-tier Heroku hobby apps; unreliable/likely
+  gone, and the second is makeup rather than skincare).
+- **Network is blocked in the build environment** (checked 2026-12-03: the
+  egress proxy returned 403 for all three hosts above). So no real response
+  could be recorded. Step 2 will therefore ship a **hand-written fixture in
+  the documented Open Beauty Facts response shape**, labelled as synthetic,
+  and the client's live path will be unit-tested with a mocked HTTP layer
+  only. It has not been exercised against the real API. See "Needs from owner".
+- **Offline by default**: the client uses the fixture unless
+  `SKINCARE_LIVE_API=1` is set, so tests and demos never depend on the network.
+- **No medical advice**: the profile accepts cosmetic "concerns" (e.g.
+  dryness, oiliness) only; the system prompt, CLI and UI will all carry a
+  short note that this is not medical advice and to see a dermatologist for
+  skin conditions.
+- **Dependencies are added in the step that first uses them**, so
+  `requirements.txt` never lists something the code does not import.
+
+## Needs from owner
+
+- `ANTHROPIC_API_KEY` — needed for real Claude recommendations (step 4
+  onward). Without it the app will run on the rule-based fallback and tests
+  use a fake client.
+- A run on a machine with open network access (or allowing
+  `world.openbeautyfacts.org` in this environment) to verify the live
+  Open Beauty Facts path and replace the synthetic fixture with a truly
+  recorded response.
