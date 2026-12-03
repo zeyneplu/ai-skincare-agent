@@ -20,7 +20,7 @@ Each step is a small increment that runs and is tested on its own.
 - [x] 2b. Working-method skills: three Superpowers skills vendored under
       `.claude/skills/` (pushed by the coordinating session, commit 5e0bc37);
       credited in the README. Used from step 3 on.
-- [ ] 3. Tool layer: the `search_products` tool schema and an executor that
+- [x] 3. Tool layer: the `search_products` tool schema and an executor that
       maps tool input to the client and returns compact JSON. Tests.
 - [ ] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
       recommendations with reasons. Injectable client so tests use a fake;
@@ -81,6 +81,12 @@ Each step is a small increment that runs and is tested on its own.
   owner), the working rules win. The build session could not reach the
   upstream repo, so the copy was not compared against upstream; it was scanned
   on arrival (markdown plus one bisect helper script, nothing unexpected).
+
+- **Tool executor never raises** on bad model input or API failure: it
+  returns `(content, is_error=True)` with a JSON error so the agent loop can
+  pass it back as an error `tool_result`. Results are capped at 10 products and
+  20 ingredients each to keep tokens low, and carry a `data_source` field that
+  tells the model when the data is the synthetic sample.
 
 ## Needs from owner
 

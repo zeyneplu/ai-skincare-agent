@@ -23,7 +23,11 @@ this was built in. So the client defaults to a small hand-written fixture in
 the API's response shape, and the live path (`SKINCARE_LIVE_API=1`) has only
 been tested against a mocked HTTP layer, never the real API.
 
-There is no AI agent and no UI yet. See [PLAN.md](PLAN.md) for the remaining
+- `search_products`: the tool definition (Anthropic tool-use format) and
+  `execute_tool(...)`, which runs a tool call against the client and returns
+  compact JSON, or a JSON error for bad input or API failures.
+
+There is no AI agent loop and no UI yet. See [PLAN.md](PLAN.md) for the remaining
 steps and the decisions made so far.
 
 ## Run the tests
