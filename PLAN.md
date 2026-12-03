@@ -14,6 +14,9 @@ Each step is a small increment that runs and is tested on its own.
 - [x] 2. Product data: `Product` model and an Open Beauty Facts client
       (search by category, normalise the response), with an offline fixture
       mode. Tests run against the fixture, no network needed.
+- [x] 2a. Test gate (added at the coordinator's request): a Claude Code Stop
+      hook (`.claude/settings.json` -> `.claude/hooks/run-tests.sh`) runs
+      `pytest` and blocks the end of a turn (exit 2) while tests fail.
 - [ ] 3. Tool layer: the `search_products` tool schema and an executor that
       maps tool input to the client and returns compact JSON. Tests.
 - [ ] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
@@ -61,6 +64,12 @@ Each step is a small increment that runs and is tested on its own.
   ingredient list are dropped, since they cannot be vouched for.
 - **Fixture products are obviously fake** ("Sample ...", "Fixture Brand",
   sequential barcodes) so nobody mistakes them for real product data.
+
+- **Test gate details**: the script exits 0 immediately when the hook input
+  has `stop_hook_active: true`, so a failure it cannot fix does not loop; the
+  suite is capped at 100 s (hook timeout 120 s). Shape checked against
+  code.claude.com/docs/en/hooks. It only affects Claude Code sessions in this
+  repo, not the app.
 
 ## Needs from owner
 

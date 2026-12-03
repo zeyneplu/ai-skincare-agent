@@ -34,6 +34,10 @@ pip install -r requirements.txt
 pytest
 ```
 
+When working on this repo with Claude Code, a Stop hook
+(`.claude/hooks/run-tests.sh`) runs the same suite and keeps a turn from
+ending while tests fail.
+
 ## Try it
 
 ```bash
