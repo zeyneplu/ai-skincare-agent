@@ -27,7 +27,16 @@ been tested against a mocked HTTP layer, never the real API.
   `execute_tool(...)`, which runs a tool call against the client and returns
   compact JSON, or a JSON error for bad input or API failures.
 
-There is no AI agent loop and no UI yet. See [PLAN.md](PLAN.md) for the remaining
+- `recommend(profile)`: the agent. With Anthropic credentials it runs a
+  Claude tool-use loop (Claude calls `search_products`, then returns
+  recommendations with reasons). Without credentials, or if the Claude run
+  fails, it uses a simple rule-based ingredient matcher and says so. Every
+  result carries the not-medical-advice note.
+
+**The Claude path has only been tested against a fake client.** No real
+Claude API call has been made yet (no API key in the build environment).
+
+There is no command-line entry point and no UI yet. See [PLAN.md](PLAN.md) for the remaining
 steps and the decisions made so far.
 
 ## Run the tests
@@ -37,6 +46,10 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest
 ```
+
+To use Claude instead of the rule-based fallback, set `ANTHROPIC_API_KEY` (or
+`ANTHROPIC_AUTH_TOKEN`) in your environment; see `.env.example`. Never commit
+your key. A sign-in made with `ant auth login` alone is not detected yet.
 
 When working on this repo with Claude Code, a Stop hook
 (`.claude/hooks/run-tests.sh`) runs the same suite and keeps a turn from
@@ -49,6 +62,7 @@ python -c "from skincare_agent import SkinProfile; print(SkinProfile('oily', con
 ```
 
 ```bash
+python -c "from skincare_agent import SkinProfile; from skincare_agent.agent import recommend; r = recommend(SkinProfile('dry', product_types=['moisturizer'])); print(r.mode, [(x.name, x.reasons) for x in r.recommendations])"
 python -c "from skincare_agent.obf_client import OpenBeautyFactsClient as C; [print(p.name) for p in C().search('moisturizer', avoid_ingredients=['fragrance'])]"
 ```
 

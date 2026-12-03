@@ -22,7 +22,7 @@ Each step is a small increment that runs and is tested on its own.
       credited in the README. Used from step 3 on.
 - [x] 3. Tool layer: the `search_products` tool schema and an executor that
       maps tool input to the client and returns compact JSON. Tests.
-- [ ] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
+- [x] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
       recommendations with reasons. Injectable client so tests use a fake;
       a clearly-labelled rule-based fallback when `ANTHROPIC_API_KEY` is unset.
 - [ ] 5. CLI: `python -m skincare_agent` runs one profile end to end and
@@ -87,6 +87,24 @@ Each step is a small increment that runs and is tested on its own.
   pass it back as an error `tool_result`. Results are capped at 10 products and
   20 ingredients each to keep tokens low, and carry a `data_source` field that
   tells the model when the data is the synthetic sample.
+
+- **Agent loop (step 4)**: a manual tool-use loop on the Messages API
+  (`client.beta.messages.create`), not Managed Agents or the SDK's beta tool
+  runner. Reason: the brief asks for the Anthropic SDK with tool use, the loop
+  is short (one tool, max 8 turns), and an injectable client keeps every test
+  offline. The final answer is JSON via `output_config.format`; product name,
+  brand and URL are filled in from the tool results, and any product code
+  the tool never returned is dropped with a warning.
+- **Model**: `claude-opus-5-5` by default (effort `medium`), overridable with
+  `SKINCARE_MODEL`. Server-side refusal fallbacks (`fallbacks="default"`) are
+  on for models that support them. No forced `tool_choice` (this model
+  rejects it); the system prompt tells Claude to use the tool.
+- **When Claude is used**: only if `ANTHROPIC_API_KEY` or
+  `ANTHROPIC_AUTH_TOKEN` is set (or a client is passed in). Otherwise, and
+  whenever a Claude run fails (refusal, cut-off answer, unreadable JSON, API
+  error, no answer in 8 turns), the app uses a clearly labelled rule-based
+  ingredient matcher and says why in `warnings`. A credential from
+  `ant auth login` alone is not detected yet.
 
 ## Needs from owner
 
