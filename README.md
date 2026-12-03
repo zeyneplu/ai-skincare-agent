@@ -9,12 +9,22 @@ return personalised recommendations with reasons.
 
 ## What works right now
 
-Only the first building block: `SkinProfile`, a validated model of the user's
-input (skin type, cosmetic concerns, product types wanted, ingredients to
-avoid, vegan / fragrance-free preferences).
+- `SkinProfile`: a validated model of the user's input (skin type, cosmetic
+  concerns, product types wanted, ingredients to avoid, vegan /
+  fragrance-free preferences).
+- `OpenBeautyFactsClient.search(...)`: product lookup by type, filtered by
+  ingredients to avoid and vegan preference, returning normalised `Product`
+  objects.
 
-There is no product lookup, no AI agent and no UI yet. See [PLAN.md](PLAN.md)
-for the remaining steps and the decisions made so far.
+**The product data is currently a synthetic sample, not real products.** The
+data source is [Open Beauty Facts](https://world.openbeautyfacts.org) (open
+data, no account needed), but its API was unreachable from the environment
+this was built in. So the client defaults to a small hand-written fixture in
+the API's response shape, and the live path (`SKINCARE_LIVE_API=1`) has only
+been tested against a mocked HTTP layer, never the real API.
+
+There is no AI agent and no UI yet. See [PLAN.md](PLAN.md) for the remaining
+steps and the decisions made so far.
 
 ## Run the tests
 
@@ -28,4 +38,8 @@ pytest
 
 ```bash
 python -c "from skincare_agent import SkinProfile; print(SkinProfile('oily', concerns=['oiliness'], fragrance_free=True).describe())"
+```
+
+```bash
+python -c "from skincare_agent.obf_client import OpenBeautyFactsClient as C; [print(p.name) for p in C().search('moisturizer', avoid_ingredients=['fragrance'])]"
 ```

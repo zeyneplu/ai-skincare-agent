@@ -1,0 +1,218 @@
+{
+  "_note": "SYNTHETIC fixture. Hand-written in the shape of an Open Beauty Facts search response because the API was unreachable from the build environment. These are NOT real products or real barcodes. Replace with a recorded response once the live API has been verified (see PLAN.md).",
+  "responses": {
+    "cleanser": {
+      "count": 3,
+      "page": 1,
+      "page_count": 3,
+      "page_size": 50,
+      "skip": 0,
+      "products": [
+        {
+          "code": "0000000000001",
+          "product_name": "Sample Gentle Gel Cleanser",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:cleansers"
+          ],
+          "ingredients_text": "Aqua, Glycerin, Cocamidopropyl Betaine, Panthenol",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000001"
+        },
+        {
+          "code": "0000000000002",
+          "product_name": "Sample Foaming Cleanser",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:cleansers"
+          ],
+          "ingredients_text": "Aqua, Sodium Laureth Sulfate, Salicylic Acid, Parfum",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000002"
+        },
+        {
+          "code": "0000000000003",
+          "product_name": "Sample Cream Cleanser",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:cleansers"
+          ],
+          "ingredients_text": "Aqua, Cetearyl Alcohol, Ceramide NP, Glycerin",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000003"
+        }
+      ]
+    },
+    "moisturizer": {
+      "count": 4,
+      "page": 1,
+      "page_count": 4,
+      "page_size": 50,
+      "skip": 0,
+      "products": [
+        {
+          "code": "0000000000004",
+          "product_name": "Sample Barrier Cream",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:moisturizers"
+          ],
+          "ingredients_text": "Aqua, Glycerin, Ceramide NP, Squalane, Shea Butter",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000004"
+        },
+        {
+          "code": "0000000000005",
+          "product_name": "Sample Light Gel Moisturizer",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:moisturizers"
+          ],
+          "ingredients_text": "Aqua, Niacinamide, Hyaluronic Acid, Alcohol Denat., Parfum",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000005"
+        },
+        {
+          "code": "0000000000006",
+          "product_name": "Sample Rich Night Cream",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:moisturizers"
+          ],
+          "ingredients_text": "Aqua, Lanolin, Beeswax, Glycerin, Fragrance",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000006"
+        },
+        {
+          "code": "0000000000007",
+          "product_name": "Sample Mystery Lotion",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:moisturizers"
+          ],
+          "ingredients_text": "",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000007"
+        }
+      ]
+    },
+    "serum": {
+      "count": 3,
+      "page": 1,
+      "page_count": 3,
+      "page_size": 50,
+      "skip": 0,
+      "products": [
+        {
+          "code": "0000000000008",
+          "product_name": "Sample Niacinamide Serum",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:serums"
+          ],
+          "ingredients_text": "Aqua, Niacinamide, Zinc PCA, Glycerin",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000008"
+        },
+        {
+          "code": "0000000000009",
+          "product_name": "Sample Hydrating Serum",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:serums"
+          ],
+          "ingredients_text": "Aqua, Hyaluronic Acid, Panthenol, Glycerin",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000009"
+        },
+        {
+          "code": "0000000000010",
+          "product_name": "Sample Vitamin C Serum",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:serums"
+          ],
+          "ingredients_text": "Aqua, Ascorbic Acid, Ferulic Acid, Parfum",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000010"
+        }
+      ]
+    },
+    "sunscreen": {
+      "count": 2,
+      "page": 1,
+      "page_count": 2,
+      "page_size": 50,
+      "skip": 0,
+      "products": [
+        {
+          "code": "0000000000011",
+          "product_name": "Sample Mineral Sunscreen SPF 50",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:sunscreens"
+          ],
+          "ingredients_text": "Zinc Oxide, Aqua, Caprylic/Capric Triglyceride, Glycerin",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000011"
+        },
+        {
+          "code": "0000000000012",
+          "product_name": "Sample Fluid Sunscreen SPF 30",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:sunscreens"
+          ],
+          "ingredients_text": "Aqua, Octocrylene, Alcohol Denat., Parfum",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000012"
+        }
+      ]
+    },
+    "toner": {
+      "count": 2,
+      "page": 1,
+      "page_count": 2,
+      "page_size": 50,
+      "skip": 0,
+      "products": [
+        {
+          "code": "0000000000013",
+          "product_name": "Sample Soothing Toner",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:toners"
+          ],
+          "ingredients_text": "Aqua, Glycerin, Centella Asiatica Extract, Panthenol",
+          "labels_tags": [
+            "en:vegan"
+          ],
+          "url": "https://world.openbeautyfacts.org/product/0000000000013"
+        },
+        {
+          "code": "0000000000014",
+          "product_name": "Sample Exfoliating Toner",
+          "brands": "Fixture Brand",
+          "categories_tags": [
+            "en:toners"
+          ],
+          "ingredients_text": "Aqua, Glycolic Acid, Alcohol Denat., Fragrance",
+          "labels_tags": [],
+          "url": "https://world.openbeautyfacts.org/product/0000000000014"
+        }
+      ]
+    }
+  }
+}

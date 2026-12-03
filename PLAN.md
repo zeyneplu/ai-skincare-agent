@@ -11,7 +11,7 @@ Each step is a small increment that runs and is tested on its own.
 
 - [x] 1. Scaffold: Python package, dependencies, `.gitignore`, `.env.example`,
       and a validated `SkinProfile` input model with unit tests.
-- [ ] 2. Product data: `Product` model and an Open Beauty Facts client
+- [x] 2. Product data: `Product` model and an Open Beauty Facts client
       (search by category, normalise the response), with an offline fixture
       mode. Tests run against the fixture, no network needed.
 - [ ] 3. Tool layer: the `search_products` tool schema and an executor that
@@ -49,6 +49,18 @@ Each step is a small increment that runs and is tested on its own.
   skin conditions.
 - **Dependencies are added in the step that first uses them**, so
   `requirements.txt` never lists something the code does not import.
+
+- **Live endpoint (step 2)**: full-text search via
+  `/cgi/search.pl?search_terms=<type>&json=1` rather than the v2 category
+  search, because it does not depend on guessing the exact category taxonomy
+  tags. Written from memory of the public docs; **unverified** until someone
+  runs it with network access. HTTP uses stdlib `urllib` (no extra dependency)
+  behind an injectable function so tests can mock it.
+- **Constraint filtering happens in the client**: "fragrance" also matches
+  parfum/perfume/aroma; when the user avoids any ingredient, products with no
+  ingredient list are dropped, since they cannot be vouched for.
+- **Fixture products are obviously fake** ("Sample ...", "Fixture Brand",
+  sequential barcodes) so nobody mistakes them for real product data.
 
 ## Needs from owner
 
