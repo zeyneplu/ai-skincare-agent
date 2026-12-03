@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 import anthropic
 
-from .obf_client import OpenBeautyFactsClient
+from .obf_client import OpenBeautyFactsClient, ProductAPIError
 from .profile import SkinProfile
 from .tools import TOOLS, execute_tool
 
@@ -25,6 +25,7 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # Models that accept server-side refusal fallbacks (fallbacks="default").
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-fable-5-1"}
 MAX_TURNS = 8
+REQUEST_TIMEOUT = 60.0  # seconds per API request; the SDK default is 10 minutes
 
 DISCLAIMER = (
     "Not medical advice. These are cosmetic product suggestions based on listed "
@@ -112,11 +113,12 @@ def recommend(
     """Recommend products for `profile`. Uses Claude when a client is given or
     Anthropic credentials are in the environment; otherwise the rule-based fallback."""
     product_client = product_client or OpenBeautyFactsClient()
-    if anthropic_client is None and (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
-        anthropic_client = anthropic.Anthropic()
-    if anthropic_client is None:
+    has_credentials = bool(os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"))
+    if anthropic_client is None and not has_credentials:
         return _rule_based(profile, product_client, warnings=["No Anthropic credentials set: used rule-based matching."])
     try:
+        if anthropic_client is None:
+            anthropic_client = anthropic.Anthropic(timeout=REQUEST_TIMEOUT, max_retries=2)
         return _run_claude(profile, product_client, anthropic_client)
     except (AgentError, anthropic.APIError) as exc:
         return _rule_based(profile, product_client, warnings=[f"Claude run failed ({exc}); used rule-based matching instead."])
@@ -200,7 +202,11 @@ def _rule_based(profile, product_client, warnings=()) -> RecommendationResult:
         avoid += [a for a in SENSITIVE_AVOID if a not in avoid]
     recs, warnings = [], list(warnings)
     for product_type in profile.product_types:
-        candidates = product_client.search(product_type, avoid_ingredients=avoid, vegan=profile.vegan)
+        try:
+            candidates = product_client.search(product_type, avoid_ingredients=avoid, vegan=profile.vegan)
+        except ProductAPIError as exc:
+            warnings.append(f"Could not search for {product_type}: {exc}")
+            continue
         scored = [(sorted({k for k in keywords if any(k in i for i in p.ingredients)}), p) for p in candidates]
         scored = [(hits, p) for hits, p in scored if hits]
         if not scored:

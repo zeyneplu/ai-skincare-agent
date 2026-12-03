@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -69,6 +70,8 @@ class OpenBeautyFactsClient:
                 continue
             if avoid and (not p.ingredients or any(p.contains(a) for a in avoid)):
                 continue
+            if not self.live:
+                p = replace(p, url="")  # sample barcodes are fake: a link would mislead
             out.append(p)
         return out[: max(limit, 0)]
 

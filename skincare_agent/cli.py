@@ -33,7 +33,8 @@ def _format(result) -> str:
     for r in result.recommendations:
         lines.append(f"[{r.product_type}] {r.name}" + (f" ({r.brand})" if r.brand else ""))
         lines += [f"  - {reason}" for reason in r.reasons]
-        lines.append(f"  {r.url}")
+        if r.url:
+            lines.append(f"  {r.url}")
     lines += ["", result.summary]
     if result.warnings:
         lines += ["", "Warnings:"] + [f"  ! {w}" for w in result.warnings]

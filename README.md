@@ -1,87 +1,74 @@
 # ai-skincare-agent
 
-A portfolio project, **in progress**: an AI agent that will take your skin type
-and preferences, look up real skincare products through a product API, and
-return personalised recommendations with reasons.
+A student portfolio project: an AI agent that takes your skin type and
+preferences, looks up skincare products through a product database, and
+returns recommendations with a reason for each pick.
 
 > **Not medical advice.** This project suggests cosmetic products only. It does
-> not diagnose or treat anything. For skin conditions, see a dermatologist.
+> not diagnose or treat anything. For skin conditions, irritation or allergies,
+> see a dermatologist.
 
-## What works right now
+## Current status — read this first
 
-- `SkinProfile`: a validated model of the user's input (skin type, cosmetic
-  concerns, product types wanted, ingredients to avoid, vegan /
-  fragrance-free preferences).
-- `OpenBeautyFactsClient.search(...)`: product lookup by type, filtered by
-  ingredients to avoid and vegan preference, returning normalised `Product`
-  objects.
+- **The products are a made-up sample.** The intended data source is
+  [Open Beauty Facts](https://world.openbeautyfacts.org) (open data, no
+  account needed), but it could not be reached from the environment this was
+  built in. The app therefore runs on a small hand-written sample in the
+  API's response format ("Sample …" products by "Fixture Brand"). The live
+  path (`SKINCARE_LIVE_API=1`) exists but has only been tested against a
+  mocked network layer, never the real API.
+- **Claude has not been called for real yet.** The Claude agent is tested
+  against a fake client only. Without an Anthropic API key, the app uses a
+  simple rule-based ingredient matcher and says so on screen.
+- **Nothing is deployed.** The web UI has only been run locally.
 
-**The product data is currently a synthetic sample, not real products.** The
-data source is [Open Beauty Facts](https://world.openbeautyfacts.org) (open
-data, no account needed), but its API was unreachable from the environment
-this was built in. So the client defaults to a small hand-written fixture in
-the API's response shape, and the live path (`SKINCARE_LIVE_API=1`) has only
-been tested against a mocked HTTP layer, never the real API.
+## How it works
 
-- `search_products`: the tool definition (Anthropic tool-use format) and
-  `execute_tool(...)`, which runs a tool call against the client and returns
-  compact JSON, or a JSON error for bad input or API failures.
+1. `SkinProfile` validates the input: skin type, cosmetic concerns, product
+   types wanted, ingredients to avoid, vegan / fragrance-free.
+2. `OpenBeautyFactsClient.search(...)` finds products of one type and drops
+   any that contain an avoided ingredient (for example, "fragrance" also
+   matches "parfum").
+3. `search_products` is that lookup exposed as a Claude tool.
+4. `recommend(profile)` runs the agent. Claude (`claude-opus-5-5` by default)
+   calls `search_products` for each product type and returns picks with
+   reasons. Product names and links come from the search results, never from
+   the model; a product the search did not return is dropped. If there is no
+   API key, or the Claude run fails (refusal, API error, timeout, unreadable
+   answer), the rule-based matcher is used instead and a warning says why.
+5. A command line (`python -m skincare_agent`) and a Streamlit page
+   (`app.py`) show the results with the not-medical-advice note.
 
-- `recommend(profile)`: the agent. With Anthropic credentials it runs a
-  Claude tool-use loop (Claude calls `search_products`, then returns
-  recommendations with reasons). Without credentials, or if the Claude run
-  fails, it uses a simple rule-based ingredient matcher and says so. Every
-  result carries the not-medical-advice note.
-
-**The Claude path has only been tested against a fake client.** No real
-Claude API call has been made yet (no API key in the build environment).
-
-- A command line: `python -m skincare_agent --skin-type dry --product moisturizer`
-  (see `--help`; `--json` for JSON output).
-
-- A small web UI: `streamlit run app.py`. It says plainly when results are
-  rule-based and when the products are the made-up sample.
-
-While the data is the synthetic sample, the product links printed by the
-command line do not lead to real products (the web UI hides them). Nothing is
-deployed; the UI has only been run locally. See [PLAN.md](PLAN.md) for the remaining
-steps and the decisions made so far.
-
-## Run the tests
+## Run it
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest
-```
 
-To use Claude instead of the rule-based fallback, set `ANTHROPIC_API_KEY` (or
-`ANTHROPIC_AUTH_TOKEN`) in your environment; see `.env.example`. Never commit
-your key. A sign-in made with `ant auth login` alone is not detected yet.
-
-When working on this repo with Claude Code, a Stop hook
-(`.claude/hooks/run-tests.sh`) runs the same suite and keeps a turn from
-ending while tests fail.
-
-## Try it
-
-```bash
-python -c "from skincare_agent import SkinProfile; print(SkinProfile('oily', concerns=['oiliness'], fragrance_free=True).describe())"
-```
-
-```bash
-streamlit run app.py          # then open http://localhost:8501
-```
-
-```bash
+streamlit run app.py          # web UI, then open http://localhost:8501
 python -m skincare_agent --skin-type sensitive --concern redness --product moisturizer --fragrance-free
 python -m skincare_agent --help
 ```
 
+To use Claude instead of the rule-based matcher, set `ANTHROPIC_API_KEY` (or
+`ANTHROPIC_AUTH_TOKEN`) in your environment; see `.env.example`. Never commit
+your key. A sign-in made with `ant auth login` alone is not detected yet.
+`SKINCARE_MODEL` changes the model.
+
+## Tests
+
 ```bash
-python -c "from skincare_agent import SkinProfile; from skincare_agent.agent import recommend; r = recommend(SkinProfile('dry', product_types=['moisturizer'])); print(r.mode, [(x.name, x.reasons) for x in r.recommendations])"
-python -c "from skincare_agent.obf_client import OpenBeautyFactsClient as C; [print(p.name) for p in C().search('moisturizer', avoid_ingredients=['fragrance'])]"
+pytest
 ```
+
+The tests run offline: no API key and no network needed. A GitHub Actions
+workflow (`.github/workflows/tests.yml`) runs them on Python 3.11 and 3.13 on
+every push. When working on this repo with Claude Code, a Stop hook
+(`.claude/hooks/run-tests.sh`) runs the same suite and keeps a turn from
+ending while tests fail.
+
+See [PLAN.md](PLAN.md) for how the project was built, the decisions made and
+what is still needed.
 
 ## Credits
 

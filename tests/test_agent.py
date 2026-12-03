@@ -97,7 +97,7 @@ def test_claude_loop_runs_tool_and_returns_recommendations():
     assert result.summary == "One gentle option."
     rec = result.recommendations[0]
     assert (rec.code, rec.name, rec.reasons) == (BARRIER_CREAM, "Sample Barrier Cream", ("Has ceramides for dry skin.",))
-    assert rec.url.endswith(BARRIER_CREAM)  # filled from tool data, not from the model
+    assert rec.url == ""  # filled from tool data (sample products have no link), not from the model
     tool_results = fake.requests[1]["messages"][-1]["content"]
     assert tool_results[0]["type"] == "tool_result" and tool_results[0]["tool_use_id"] == "tu_1"
     assert tool_results[0]["is_error"] is False

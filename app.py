@@ -38,7 +38,11 @@ if submitted:
         st.stop()
 
     with st.spinner("Finding products..."):
-        result = agent.recommend(profile)
+        try:
+            result = agent.recommend(profile)
+        except Exception:  # last line of defence: show a message, not a traceback
+            st.error("Something went wrong while finding products. Please try again.")
+            st.stop()
 
     sample_data = "synthetic" in result.data_source.lower()
     if result.mode == "rule-based":
@@ -61,7 +65,7 @@ if submitted:
     for rec in result.recommendations:
         st.markdown(f"**{rec.name}** ({rec.product_type})" + (f" by {rec.brand}" if rec.brand else ""))
         st.markdown("\n".join(f"- {reason}" for reason in rec.reasons))
-        if not sample_data:
+        if rec.url and not sample_data:
             st.markdown(f"[Product page]({rec.url})")
     st.markdown(result.summary)
     st.caption(f"Mode: {result.mode} · Data: {result.data_source}")

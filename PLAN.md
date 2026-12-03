@@ -29,9 +29,10 @@ Each step is a small increment that runs and is tested on its own.
       prints the recommendations and the no-medical-advice note.
 - [x] 6. Streamlit UI: form for the profile, results list with reasons,
       visible disclaimer. Tested with Streamlit's `AppTest`.
-- [ ] 7. Hardening: API errors/timeouts/empty results handled, fixture
-      product links fixed (see Known issues), GitHub Actions
-      workflow running the tests, final honest README pass.
+- [x] 7. Hardening: product-API failures and timeouts give warnings, not
+      crashes; the Anthropic client has a 60 s request timeout; the UI shows
+      an error message instead of a traceback; sample products carry no link;
+      GitHub Actions runs the tests on Python 3.11 and 3.13; final README pass.
 
 ## Decisions
 
@@ -120,12 +121,21 @@ Each step is a small increment that runs and is tested on its own.
   and again under the results. Tested with Streamlit's `AppTest`, and the
   real server was driven once in headless Chromium.
 
+- **Hardening (step 7)**: the Anthropic client is built with
+  `timeout=60` s and `max_retries=2` (SDK default is 10 minutes, too long for
+  a web page); building it is inside the fallback guard too. The rule-based
+  path catches product-API errors per product type. The UI catches any
+  unexpected exception and shows a short message. CI runs on Python 3.11
+  (oldest supported, also checked locally in a clean venv) and 3.13 with
+  read-only permissions and no secrets.
+
 ## Known issues
 
-- The synthetic fixture products have openbeautyfacts.org URLs built from
-  fake barcodes, so those links do not lead to the products shown. The UI
-  hides them; the CLI and `--json` output still print them. To fix in step 7
-  at the data layer.
+- Fixed in step 7: sample products used to carry openbeautyfacts.org links
+  built from fake barcodes. The client now blanks the link for sample data,
+  so the CLI, JSON output, tool results and UI show none.
+- Not yet verified against real services: the live Open Beauty Facts request
+  and the Claude API path (see "Needs from owner").
 
 ## Needs from owner
 
