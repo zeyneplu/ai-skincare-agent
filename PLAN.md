@@ -25,11 +25,12 @@ Each step is a small increment that runs and is tested on its own.
 - [x] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
       recommendations with reasons. Injectable client so tests use a fake;
       a clearly-labelled rule-based fallback when `ANTHROPIC_API_KEY` is unset.
-- [ ] 5. CLI: `python -m skincare_agent` runs one profile end to end and
+- [x] 5. CLI: `python -m skincare_agent` runs one profile end to end and
       prints the recommendations and the no-medical-advice note.
 - [ ] 6. Streamlit UI: form for the profile, results list with reasons,
       visible disclaimer. Tested with Streamlit's `AppTest`.
-- [ ] 7. Hardening: API errors/timeouts/empty results handled, GitHub Actions
+- [ ] 7. Hardening: API errors/timeouts/empty results handled, fixture
+      product links fixed (see Known issues), GitHub Actions
       workflow running the tests, final honest README pass.
 
 ## Decisions
@@ -105,6 +106,17 @@ Each step is a small increment that runs and is tested on its own.
   error, no answer in 8 turns), the app uses a clearly labelled rule-based
   ingredient matcher and says why in `warnings`. A credential from
   `ant auth login` alone is not detected yet.
+
+- **CLI (step 5)**: stdlib `argparse`, no extra dependency. Repeatable
+  flags (`--concern`, `--product`, `--avoid`); `--json` for machine output.
+  Invalid input exits 2 with the error on stderr. The disclaimer is always
+  the last thing printed.
+
+## Known issues
+
+- The synthetic fixture products have openbeautyfacts.org URLs built from
+  fake barcodes, so those links do not lead to the products shown. To fix in
+  step 7 (e.g. no link for fixture products).
 
 ## Needs from owner
 

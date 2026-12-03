@@ -36,7 +36,11 @@ been tested against a mocked HTTP layer, never the real API.
 **The Claude path has only been tested against a fake client.** No real
 Claude API call has been made yet (no API key in the build environment).
 
-There is no command-line entry point and no UI yet. See [PLAN.md](PLAN.md) for the remaining
+- A command line: `python -m skincare_agent --skin-type dry --product moisturizer`
+  (see `--help`; `--json` for JSON output).
+
+There is no UI yet. While the data is the synthetic sample, the product links
+shown do not lead to real products. See [PLAN.md](PLAN.md) for the remaining
 steps and the decisions made so far.
 
 ## Run the tests
@@ -59,6 +63,11 @@ ending while tests fail.
 
 ```bash
 python -c "from skincare_agent import SkinProfile; print(SkinProfile('oily', concerns=['oiliness'], fragrance_free=True).describe())"
+```
+
+```bash
+python -m skincare_agent --skin-type sensitive --concern redness --product moisturizer --fragrance-free
+python -m skincare_agent --help
 ```
 
 ```bash
