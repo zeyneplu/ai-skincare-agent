@@ -17,6 +17,9 @@ Each step is a small increment that runs and is tested on its own.
 - [x] 2a. Test gate (added at the coordinator's request): a Claude Code Stop
       hook (`.claude/settings.json` -> `.claude/hooks/run-tests.sh`) runs
       `pytest` and blocks the end of a turn (exit 2) while tests fail.
+- [x] 2b. Working-method skills: three Superpowers skills vendored under
+      `.claude/skills/` (pushed by the coordinating session, commit 5e0bc37);
+      credited in the README. Used from step 3 on.
 - [ ] 3. Tool layer: the `search_products` tool schema and an executor that
       maps tool input to the client and returns compact JSON. Tests.
 - [ ] 4. Agent: Anthropic SDK tool-use loop that turns a `SkinProfile` into
@@ -70,6 +73,14 @@ Each step is a small increment that runs and is tested on its own.
   suite is capped at 100 s (hook timeout 120 s). Shape checked against
   code.claude.com/docs/en/hooks. It only affects Claude Code sessions in this
   repo, not the app.
+
+- **Superpowers skills**: `test-driven-development`,
+  `verification-before-completion` and `systematic-debugging` from
+  obra/superpowers (MIT) are method only. Where they conflict with the working
+  rules (one step per turn, `build` only, no pull request, no questions to the
+  owner), the working rules win. The build session could not reach the
+  upstream repo, so the copy was not compared against upstream; it was scanned
+  on arrival (markdown plus one bisect helper script, nothing unexpected).
 
 ## Needs from owner
 
