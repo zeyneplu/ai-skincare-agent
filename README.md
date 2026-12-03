@@ -39,8 +39,12 @@ Claude API call has been made yet (no API key in the build environment).
 - A command line: `python -m skincare_agent --skin-type dry --product moisturizer`
   (see `--help`; `--json` for JSON output).
 
-There is no UI yet. While the data is the synthetic sample, the product links
-shown do not lead to real products. See [PLAN.md](PLAN.md) for the remaining
+- A small web UI: `streamlit run app.py`. It says plainly when results are
+  rule-based and when the products are the made-up sample.
+
+While the data is the synthetic sample, the product links printed by the
+command line do not lead to real products (the web UI hides them). Nothing is
+deployed; the UI has only been run locally. See [PLAN.md](PLAN.md) for the remaining
 steps and the decisions made so far.
 
 ## Run the tests
@@ -63,6 +67,10 @@ ending while tests fail.
 
 ```bash
 python -c "from skincare_agent import SkinProfile; print(SkinProfile('oily', concerns=['oiliness'], fragrance_free=True).describe())"
+```
+
+```bash
+streamlit run app.py          # then open http://localhost:8501
 ```
 
 ```bash

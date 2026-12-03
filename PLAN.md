@@ -27,7 +27,7 @@ Each step is a small increment that runs and is tested on its own.
       a clearly-labelled rule-based fallback when `ANTHROPIC_API_KEY` is unset.
 - [x] 5. CLI: `python -m skincare_agent` runs one profile end to end and
       prints the recommendations and the no-medical-advice note.
-- [ ] 6. Streamlit UI: form for the profile, results list with reasons,
+- [x] 6. Streamlit UI: form for the profile, results list with reasons,
       visible disclaimer. Tested with Streamlit's `AppTest`.
 - [ ] 7. Hardening: API errors/timeouts/empty results handled, fixture
       product links fixed (see Known issues), GitHub Actions
@@ -112,11 +112,20 @@ Each step is a small increment that runs and is tested on its own.
   Invalid input exits 2 with the error on stderr. The disclaimer is always
   the last thing printed.
 
+- **UI (step 6)**: `app.py` at the repo root (`streamlit run app.py`). It
+  calls `agent.recommend` through the module so tests can swap it. Two
+  plain warning banners: one when results are rule-based, one when the data
+  is the synthetic sample. Product links are hidden for sample data, since
+  they would point at fake barcodes. The disclaimer is shown above the form
+  and again under the results. Tested with Streamlit's `AppTest`, and the
+  real server was driven once in headless Chromium.
+
 ## Known issues
 
 - The synthetic fixture products have openbeautyfacts.org URLs built from
-  fake barcodes, so those links do not lead to the products shown. To fix in
-  step 7 (e.g. no link for fixture products).
+  fake barcodes, so those links do not lead to the products shown. The UI
+  hides them; the CLI and `--json` output still print them. To fix in step 7
+  at the data layer.
 
 ## Needs from owner
 
