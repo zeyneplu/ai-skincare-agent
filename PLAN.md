@@ -33,6 +33,12 @@ Each step is a small increment that runs and is tested on its own.
       crashes; the Anthropic client has a 60 s request timeout; the UI shows
       an error message instead of a traceback; sample products carry no link;
       GitHub Actions runs the tests on Python 3.11 and 3.13; final README pass.
+- [x] 8. Real product data: the live Open Beauty Facts request was run
+      against the real service and fixed (search terms per product type, only
+      products with an ingredient list); the offline default is now a recorded
+      snapshot of real products with real links; the synthetic fixture is used
+      by tests only; data-source labels say which of the three is in use;
+      ODbL attribution in the README.
 
 ## Decisions
 
@@ -43,14 +49,13 @@ Each step is a small increment that runs and is tested on its own.
   Alternatives considered: `skincare-api.herokuapp.com` and
   `makeup-api.herokuapp.com` (free-tier Heroku hobby apps; unreliable/likely
   gone, and the second is makeup rather than skincare).
-- **Network is blocked in the build environment** (checked 2026-12-03: the
-  egress proxy returned 403 for all three hosts above). So no real response
-  could be recorded. Step 2 will therefore ship a **hand-written fixture in
-  the documented Open Beauty Facts response shape**, labelled as synthetic,
-  and the client's live path will be unit-tested with a mocked HTTP layer
-  only. It has not been exercised against the real API. See "Needs from owner".
-- **Offline by default**: the client uses the fixture unless
-  `SKINCARE_LIVE_API=1` is set, so tests and demos never depend on the network.
+- **Network was blocked in the original build environment** (checked
+  2026-12-03: the egress proxy returned 403). Steps 2 to 7 were therefore
+  built on a hand-written, synthetic fixture. Step 8 was done from an
+  environment that can reach the API; see "Real data (step 8)" below.
+- **Offline by default**: the client uses a bundled data file unless
+  `SKINCARE_LIVE_API=1` is set, so tests and demos never depend on the
+  network. Since step 8 that file is the real snapshot.
 - **No medical advice**: the profile accepts cosmetic "concerns" (e.g.
   dryness, oiliness) only; the system prompt, CLI and UI will all carry a
   short note that this is not medical advice and to see a dermatologist for
@@ -58,17 +63,15 @@ Each step is a small increment that runs and is tested on its own.
 - **Dependencies are added in the step that first uses them**, so
   `requirements.txt` never lists something the code does not import.
 
-- **Live endpoint (step 2)**: full-text search via
-  `/cgi/search.pl?search_terms=<type>&json=1` rather than the v2 category
-  search, because it does not depend on guessing the exact category taxonomy
-  tags. Written from memory of the public docs; **unverified** until someone
-  runs it with network access. HTTP uses stdlib `urllib` (no extra dependency)
-  behind an injectable function so tests can mock it.
+- **Live endpoint (step 2, verified in step 8)**: full-text search via
+  `/cgi/search.pl` rather than the v2 category search. HTTP uses stdlib
+  `urllib` (no extra dependency) behind an injectable function so tests can
+  mock it.
 - **Constraint filtering happens in the client**: "fragrance" also matches
   parfum/perfume/aroma; when the user avoids any ingredient, products with no
   ingredient list are dropped, since they cannot be vouched for.
-- **Fixture products are obviously fake** ("Sample ...", "Fixture Brand",
-  sequential barcodes) so nobody mistakes them for real product data.
+- **Synthetic fixture products are obviously fake** ("Sample ...", "Fixture
+  Brand", sequential barcodes) so nobody mistakes them for real product data.
 
 - **Test gate details**: the script exits 0 immediately when the hook input
   has `stop_hook_active: true`, so a failure it cannot fix does not loop; the
@@ -116,8 +119,9 @@ Each step is a small increment that runs and is tested on its own.
 - **UI (step 6)**: `app.py` at the repo root (`streamlit run app.py`). It
   calls `agent.recommend` through the module so tests can swap it. Two
   plain warning banners: one when results are rule-based, one when the data
-  is the synthetic sample. Product links are hidden for sample data, since
-  they would point at fake barcodes. The disclaimer is shown above the form
+  is the synthetic sample (now only if that file is selected on purpose).
+  Product links are hidden for sample data, since they would point at fake
+  barcodes; snapshot and live results show their real link. The disclaimer is shown above the form
   and again under the results. Tested with Streamlit's `AppTest`, and the
   real server was driven once in headless Chromium.
 
@@ -135,19 +139,78 @@ Each step is a small increment that runs and is tested on its own.
   types: 2 requests, 3,714 input + 921 output tokens, $0.033. The key was
   used from the environment only and is not stored in the repo.
 
+- **Real data (step 8, 7 Dec 2026)**, all checked against
+  `world.openbeautyfacts.org` with about one request per 1.2 s; every request
+  returned HTTP 200, none was rate-limited:
+  - The step-2 request (`/cgi/search.pl?search_terms=<type>&search_simple=1&
+    action=process&json=1&page_size=50&fields=...`) worked as written. Of 50
+    products per type, 45 to 49 had a name but only 20 (toner) to 33
+    (moisturizer) also had an ingredient list.
+  - Category search was tried and rejected: `/api/v2/search?categories_tags_en=`
+    gave 2 products for `face-serums`, 2 for `facial-cleansers`, 0 for
+    `toners`, 34 for `moisturizers` (mostly uncategorised body products);
+    only `sunscreen` is well filled (641). `tagtype_0=categories` on the cgi
+    endpoint gave the same 2 serums. Contributors mostly leave the category
+    empty or write free text in their own language.
+  - Chosen request: the same cgi full-text search plus
+    `tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed`,
+    so every result has an ingredient list, with these search terms:
+    cleanser → `cleanser`, moisturizer → `face moisturizer` (plain
+    `moisturizer` brought body lotions, foot cream, shampoo and tinted
+    make-up), serum → `face serum` (plain `serum` brought hair serums, saline
+    solution and a tooth-whitening product), sunscreen → `sunscreen`, toner →
+    `toner` (`face toner` and `facial toner` returned only 8 or 9 usable
+    products, so the wider term was kept despite some hair toners).
+    Results with name + ingredients out of those returned: cleanser 50/50,
+    moisturizer 38/38, serum 50/50, sunscreen 48/50, toner 50/50.
+  - Snapshot: `fixtures/obf_snapshot.json` holds, per type, the first 30
+    products of that response with a name and ingredients, trimmed to the
+    seven fields the client reads, plus the recording date and the exact
+    request URLs. Selected and trimmed only; no value was changed. A file
+    with a `recorded` date counts as real data; one without (the synthetic
+    fixture) is labelled synthetic and gets no links.
+  - Tests keep the synthetic fixture, chosen explicitly with the client's
+    `fixture_path` argument, or the `SKINCARE_FIXTURE` environment variable
+    for the two tests that start the app or the CLI as a whole. That variable
+    was added for this purpose (default chosen without asking the owner).
+  - Sorting by popularity was not tried: the default order already put
+    widely sold products first.
+
 ## Known issues
 
 - Fixed in step 7: sample products used to carry openbeautyfacts.org links
   built from fake barcodes. The client now blanks the link for sample data,
   so the CLI, JSON output, tool results and UI show none.
-- Not yet verified against a real service: the live Open Beauty Facts
-  request (see "Needs from owner").
+- Real-data limits seen in step 8 (the data is crowd-sourced):
+  - Search is by words, not by a reliable category. In the snapshot the 30
+    toners include one hair-colour toner and one body toner (the live
+    response of 50 has more of both), the moisturizers include three lip
+    products and a body-and-face lotion, the cleansers include a castile
+    body soap and eye make-up remover pads. The app does not filter these
+    out. The same product can also appear under several barcodes.
+  - Ingredient matching only knows English/INCI names. Some lists are in
+    another language or start with stray label text (for example "SANS
+    PARFUM NON COMEDOGENE ... INGREDIENTS: AQUA"), so a match can be missed,
+    and a "free from" claim typed into the ingredient field can be read as an
+    ingredient: a product whose label says "sans parfum" would be dropped by
+    a fragrance filter.
+  - The ingredient splitter cuts at every comma, so "1,2-Hexanediol" becomes
+    two pieces. Harmless for the current keyword matching.
+  - Few products carry the `en:vegan` label (5 cleansers, 0 moisturizers,
+    5 serums, 1 sunscreen, 2 toners of 30 each), so "vegan only" often finds
+    nothing even where vegan products exist.
+  - The snapshot is a fixed copy from 7 Dec 2026; products change on the
+    site. Live mode asks for one page of 50 results and does not page.
+  - The rule-based matcher picks the product with the most keyword hits, so
+    it leans towards products with long ingredient lists (CeraVe for dry
+    skin in all three default types).
+- Not checked: a Claude run on the real data (no API key was used in step 8),
+  and the Streamlit page in a real browser with real data (covered by
+  `AppTest` only).
 
 ## Needs from owner
 
 - `ANTHROPIC_API_KEY`: supplied once for verification (done, see Decisions).
   Anyone running the app with Claude needs their own key in the environment.
-- A run on a machine with open network access (or allowing
-  `world.openbeautyfacts.org` in this environment) to verify the live
-  Open Beauty Facts path and replace the synthetic fixture with a truly
-  recorded response.
+- Nothing further for the product data: the live path was verified and the
+  real snapshot recorded in step 8.

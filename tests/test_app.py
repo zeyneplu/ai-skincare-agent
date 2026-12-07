@@ -5,6 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 from skincare_agent import agent
 from skincare_agent.agent import DISCLAIMER, Recommendation, RecommendationResult
+from skincare_agent.obf_client import SYNTHETIC_FIXTURE
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
 
@@ -13,6 +14,7 @@ APP = str(Path(__file__).resolve().parents[1] / "app.py")
 def offline(monkeypatch):
     for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "SKINCARE_LIVE_API"):
         monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("SKINCARE_FIXTURE", str(SYNTHETIC_FIXTURE))  # these tests expect the "Sample ..." products
 
 
 def run():
@@ -89,3 +91,14 @@ def test_invalid_input_shows_an_error_not_a_crash():
     at.multiselect[1].set_value([])  # no product types
     submit(at)
     assert at.error and "at least one product type" in at.error[0].value
+
+
+def test_snapshot_data_shows_real_links_and_no_sample_banner(monkeypatch):
+    monkeypatch.delenv("SKINCARE_FIXTURE")
+    at = submit(run())
+    warnings = " ".join(w.value for w in at.warning).lower()
+    assert "rule-based" in warnings
+    assert "sample data" not in warnings and "made-up" not in warnings
+    text = all_text(at)
+    assert "https://world.openbeautyfacts.org/product/" in text
+    assert "Open Beauty Facts snapshot (recorded " in text

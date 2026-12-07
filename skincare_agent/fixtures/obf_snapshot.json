@@ -1,0 +1,2145 @@
+{
+ "_note": "REAL data recorded from Open Beauty Facts (https://world.openbeautyfacts.org) on 2026-12-07, made available under the Open Database Licence (ODbL) v1.0. For each product type: the first 30 products of the search response that have a name and a non-empty ingredient list, trimmed to the fields this app uses. Nothing was invented, edited or corrected; the data is crowd-sourced and may contain mistakes. 'count' is the total number of matches the API reported.",
+ "recorded": "2026-12-07",
+ "requests": {
+  "cleanser": "https://world.openbeautyfacts.org/cgi/search.pl?search_terms=cleanser&search_simple=1&action=process&json=1&page_size=50&tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed&fields=code%2Cproduct_name%2Cbrands%2Ccategories_tags%2Cingredients_text%2Clabels_tags%2Curl",
+  "moisturizer": "https://world.openbeautyfacts.org/cgi/search.pl?search_terms=face+moisturizer&search_simple=1&action=process&json=1&page_size=50&tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed&fields=code%2Cproduct_name%2Cbrands%2Ccategories_tags%2Cingredients_text%2Clabels_tags%2Curl",
+  "serum": "https://world.openbeautyfacts.org/cgi/search.pl?search_terms=face+serum&search_simple=1&action=process&json=1&page_size=50&tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed&fields=code%2Cproduct_name%2Cbrands%2Ccategories_tags%2Cingredients_text%2Clabels_tags%2Curl",
+  "sunscreen": "https://world.openbeautyfacts.org/cgi/search.pl?search_terms=sunscreen&search_simple=1&action=process&json=1&page_size=50&tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed&fields=code%2Cproduct_name%2Cbrands%2Ccategories_tags%2Cingredients_text%2Clabels_tags%2Curl",
+  "toner": "https://world.openbeautyfacts.org/cgi/search.pl?search_terms=toner&search_simple=1&action=process&json=1&page_size=50&tagtype_0=states&tag_contains_0=contains&tag_0=ingredients-completed&fields=code%2Cproduct_name%2Cbrands%2Ccategories_tags%2Cingredients_text%2Clabels_tags%2Curl"
+ },
+ "responses": {
+  "cleanser": {
+   "count": 298,
+   "products": [
+    {
+     "code": "3337875784054",
+     "product_name": "Blemish control cleanser",
+     "brands": "Cerave",
+     "categories_tags": [
+      "en:hygiene",
+      "en:soaps",
+      "en:dermatological-soaps",
+      "en:Face cleansers"
+     ],
+     "ingredients_text": "| SANS PARFUM NON COMEDOGENE | NON-DESSÉCHANT 2051506 66 - INGREDIENTS: AQUA/WATER, COCAMIDOPROPYL HYDROXYSULTAINE, GLYCERIN, SODIUM LAUROYL SARCOSINATE, NIACINAMIDE, SALICYLIC ACID, SODIUM METHYL COCOYL TAURATE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, GLUCONOLACTONE, SODIUM COCOYL ISETHIONATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CALCIUM GLUCONATE, TRIETHYL CITRATE, SODIUM HYDROXIDE, SODIUM BENZOATE, SODIUM CHLORIDE, SODIUM LAUROYL LACTYLATE, CHOLESTEROL, COCONUT ACID, TETRASODIUM EDTA, CAPRYLYL GLYCOL, HYDROLYZED HYALURONIC ACID, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, HECTORITE, PHYTOSPHINGOSINE, XANTHAN GUM, ACRYLATES COPOLYMER, BENZOIC ACID. (Code F.I.L. Z70045650/1) e 236 ml Distribution reserved to agreed CeraVe suppliers. L'Oréal USA S/D, Inc., Dist., 62, Quai Charles Pasqua - 92300 LEVALLOIS-PERRET France TSA 75000 93584 ST OUEN CEDEX FR Service consommateur CeraVe France: 09 69 32 04 93 Made in France www.cerave.com CNK 4312-799 FR 12M IT Le indicazioni possono variare localmente www.loreal.com/it-it/italy 3 337875 784054",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875784054/blemish-control-cleanser-cerave"
+    },
+    {
+     "code": "3337875597333",
+     "product_name": "CeraVe Hydraterende Reinigingscrème",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:cleansing-milks",
+      "en:Body cleansers",
+      "en:Face cleansers",
+      "nl:Beauty",
+      "nl:Gezichtsreiniging",
+      "nl:Skincare"
+     ],
+     "ingredients_text": "AQUA/WATER, GLYCERIN, CETEARYL ALCOHOL, PEG-40 STEARATE, STEARYL ALCOHOL, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, GLYCERYL STEARATE, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, TOCOPHEROL, PHYTOSPHINGOSINE, XANTHAN GUM, CETYL ALCOHOL, POLYSORBATE 20, ETHYLHEXYLGLYCERIN.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875597333/cleanser-cerave"
+    },
+    {
+     "code": "3574660149807",
+     "product_name": "Clean & Clear Blackhead Clearing Daily Scrub",
+     "brands": "Clean & Clear",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:face-scrubs",
+      "en:Blackhead removers",
+      "en:Cosmetics",
+      "en:Exfoliators",
+      "en:Face care",
+      "en:Face cleansers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Cetyl Alcohol, PPG-15 Stearyl Ether, Cellulose, Glycerin, Polysorbate 60, Salicylic Acid, Steareth-21, Cera Microcristallina, Menthyl Lactate, Potassium Cetyl Phosphate, Xanthan Gum, Disodium EDTA, BHT, Parfum, CI 77510",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3574660149807/clean-clear-blackhead-clearing-daily-scrub"
+    },
+    {
+     "code": "3337875795456",
+     "product_name": "SA Smoothing Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [],
+     "ingredients_text": "AQUA/WATER, SODIUM LAUROYL SARCOSINATE. COCAMIDOPROPYL HYDROXYSULTAINE, GLYCERIN, NIACINAMIDE. GLUCONOLACTONE, SODIUM METHYL COCOYL TAURATE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CALCIUM GLUCONATE, SALICYLIC ACID. SODIUM BENZOATE, SODIUM LAUROYL LACTYLATE, CHOLESTEROL. PHENOXYETHANOL, DISODIUM EDTA, TETRASODIUM EDTA, \nHYALURONIC ACID, PHYTOSPHINGOSINE, XANTHAN GUM, ETHYLHEXYLGLYCERIN.",
+     "labels_tags": [
+      "en:made-in-france"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3337875795456/sa-smoothing-cleanser-cerave"
+    },
+    {
+     "code": "3337875597180",
+     "product_name": "Hydrating Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "nl:Beauty",
+      "nl:Dermacare"
+     ],
+     "ingredients_text": "aqua/water, glycerin, cetearyl alcohol, peg-40 stearate, stearyl alcohol, potassium phosphate, ceramide np, ceramide ap, ceramide eop, carbomer, glyceryl stearate, behentrimonium methosulfate, sodium lauroyl lactylate, sodium hyaluronate, disodium edta, dipotassium phosphate, cholesterol, phenoxyethanol, xanthan gum, tocopherol, phytosphingosine, ethylhexylglycerin",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875597180/hydrating-cleanser-cerave"
+    },
+    {
+     "code": "3337875663076",
+     "product_name": "Normaderm Intensive Purifying Cleanser",
+     "brands": "Vichy",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "aqua, coco-betaine, propanediol, sodium cocoyl glycinate, sodium chloride, peg-120 methyl glucose dioleate, peg-7 glyceryl cocoate, caprylyl glycol, tetrasodium edta, salicylic acid, sodium hydroxide, dipropylene glycol, zinc gluconate, copper gluconate, citric acid, parfum",
+     "url": "https://world.openbeautyfacts.org/product/3337875663076/normaderm-intensive-purifying-cleanser-vichy"
+    },
+    {
+     "code": "3337872411083",
+     "product_name": "Effaclar Purifying Foaming Gel Cleanser for Oily Skin",
+     "brands": "Alani",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers"
+     ],
+     "ingredients_text": "Aqua / Water / Eau, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Sodium Chloride, Cocamidopropyl Betaine, Punicagranatum Extract, Citric Acid, Sodium Benzoate, Tetrasodium EDTA, Phenoxyethanol, Ethylhexylglycerin, Parfum / Fragrance (Code F.I.L. N° 00082429)",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337872411083/effaclar-purifying-foaming-gel-cleanser-for-oily-skin-alani"
+    },
+    {
+     "code": "8809416470511",
+     "product_name": "Low PH good morning gel cleanser",
+     "brands": "COSRX",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers"
+     ],
+     "ingredients_text": "Water, Cocamidopropyl Betaine, Sodium Lauroyl nicus Branch/Fruit/Leaf Extract, Butylene Glycol, Saccharomyces Methyl Isethionate, Sodium Chloride, Polysorbate 20, Styrax Japo - Ferment, Cryptomeria Japonica Leaf Extract, Nelumbo Nucifera Leaf Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root raria Lobata Root Extract, Melaleuca Alternifolia (Tea Tree) Leaf Oil, Extract, Oenothera Biennis (Evening Primrose) Flower Extract, Pue Acid, Ethyl Hexanediol, 1,2-Hexanediol, Trisodium Ethylenediamine Allantoin, Caprylyl Glycol, Ethylhexylglycerin, Betaine Salicylate, Citric Disuccinate, Sodium Benzoate, Disodium EDTA",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8809416470511/low-ph-good-morning-gel-cleanser-cosrx"
+    },
+    {
+     "code": "3337875743563",
+     "product_name": "Hydrating cream-to-foam cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:incorrect-product-type",
+      "en:non-food-products",
+      "en:open-beauty-facts",
+      "en:cleansers",
+      "en:face"
+     ],
+     "ingredients_text": "AQUA/WATER, GLYCERIN, SODIUM METHYL COCOYL TAURATE, COCO-BETAINE, SODIUM COCOYL ISETHIONATE, SODIUM CHLORIDE, PCA, PPG-5-CETETH-20, PEG-100 STEARATE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, PEG-6 CAPRYLIC/CAPRIC GLYCERIDES, PEG-30 DIPOLYHYDROXYSTEARATE, CI 77891/TITANIUM DIOXIDE, ASPARTIC ACID, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, SORBITAN ISOSTEARATE, CARBOMER, GLYCOL DISTEARATE, GLYCERYL STEARATE, GLYCERYL OLEATE, GLYCINE, TRIDECETH-6, CETEARYL ALCOHOL, BEHENTRIMONIUM METHOSULFATE, THREONINE, SODIUM HYDROXIDE, SALICYLIC ACID, SODIUM PCA, SODIUM LACTATE, ARGININE, SODIUM LAUROYL LACTYLATE, SERINE, SODIUM BENZOATE, VALINE, SODIUM HYALURONATE, PROLINE, ISOLEUCINE, CHOLESTEROL, PHENOXYETHANOL, ALANINE, PHENYLALANINE, COCONUT ACID, COCO-GLUCOSIDE, CHLORPHENESIN, DISODIUM EDTA, HYDROXYETHYL UREA, CITRIC ACID, HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER, CAPRYLYL GLYCOL, PHYTOSPHINGOSINE, XANTHAN GUM, HISTIDINE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, POLYQUATERNIUM-53, POLYQUATERNIUM-39, POLYSORBATE 60, ETHYLHEXYLGLYCERIN, BENZOIC ACID. (F.I.L. Code D253447/1) 743563",
+     "url": "https://world.openbeautyfacts.org/product/3337875743563/hydrating-cream-to-foam-cleanser-cerave"
+    },
+    {
+     "code": "3337875722827",
+     "product_name": "Effaclar",
+     "brands": "La roche-posay",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:Acné"
+     ],
+     "ingredients_text": "WATER, DENATURED ALCOHOL, PROPANEDIOL, GLYCOLIC ACID, NIACINAMIDE, DIMETHYL ISOSORBIDE, PENTYLENE GLYCOL, SALICYLIC ACID, SODIUM HYDROXIDE, PEG-60 HYDROGENATED CASTOR OIL, HYDROXYETHYLPIPERAZINE ETHANE SULFONIC ACID, CITRIC ACID, PEG-30 GLYCERYL COCOATE, CAPRYLOYL SALICYLIC ACID, BIOSACCHARIDE GUM-1, MALTODEXTRIN, PHYTIC ACID, POLYQUATERNIUM-10, PERFUME.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875722827/effaclar-la-roche-posay"
+    },
+    {
+     "code": "8906005274106",
+     "product_name": "Gentle Skin Cleanser",
+     "brands": "Cetaphil",
+     "categories_tags": [],
+     "ingredients_text": "AQUA, GLYCERIN, CETEARYL ALCOHOL, PANTHENOL, NIACINAMIDE, PANTOLACTONE, XANTHAN GUM, SODIUM COCOYL ISETHIONATE, SODIUM BENZOATE, CITRIC ACID.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8906005274106/gentle-skin-cleanser-cetaphil"
+    },
+    {
+     "code": "3401395376935",
+     "product_name": "Purifying cleansing micellar water",
+     "brands": "Bioderma",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:cleansing-waters",
+      "en:micellar-water"
+     ],
+     "ingredients_text": "WATER, PEG-6 CAPRYLIC/CAPRIC GLYCERIDES, SODIUM CITRATE, ZINC GLUCONATE, COPPER SULFATE, GINKGO BILOBA LEAF EXTRACT, MANNITOL, XYLITOL, RHAMNOSE, FRUCTOOLIGOSACCHARIDES, PROPYLENE GLYCOL, CITRIC ACID, DISODIUM EDTA, CETRIMONIUM BROMIDE, FRAGRANCE (PARFUM). [BI 442]",
+     "url": "https://world.openbeautyfacts.org/product/3401395376935/purifying-cleansing-micellar-water-bioderma"
+    },
+    {
+     "code": "3337875773447",
+     "product_name": "CeraVe Hydraterende Schuimende Reinigingsolie",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:Face cleansers",
+      "nl:Beauty",
+      "nl:Gezichtsreiniging",
+      "nl:Reinigingsolie",
+      "nl:Skincare"
+     ],
+     "ingredients_text": "AQUA/WATER, GLYCERIN, PEG-200 HYDROGENATED GLYCERYL PALMATE, COCO-BETAINE, DISODIUM COCOYL GLUTAMATE, PEG-120 METHYL GLUCOSE DIOLEATE, POLYSORBATE 20, PEG-7 GLYCERYL COCOATE, CITRIC ACID, SODIUM CHLORIDE, PEG-150 PENTAERYTHRITYL TETRASTEARATE, PPG-5-CETETH-20, SODIUM HYDROXIDE, HYDROXYACETOPHENONE, CAPRYLOYL GLYCINE, SODIUM COCOYL GLUTAMATE, CAPRYLYL GLYCOL, PEG-6 CAPRYLIC/CAPRIC GLYCERIDES, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, SQUALANE, SODIUM BENZOATE, SODIUM LAUROYL LACTYLATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, CERAMIDE NP, TRIETHYL CITRATE, CERAMIDE AP, PHYTOSPHINGOSINE, CHOLESTEROL, SODIUM HYALURONATE, CARBOMER, XANTHAN GUM, BENZOIC ACID, TOCOPHEROL, CERAMIDE EOP",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875773447/limpiador-en-aceite-espumoso-hidratante-cerave"
+    },
+    {
+     "code": "3600541358485",
+     "product_name": "Agua Micelar Todo en 1",
+     "brands": "Garnier, SkinActive",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:cleansing-waters",
+      "en:micellar-water",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "AQUA (WATER), HEXYLENE GLYCOL, GLYCERIN, DISODIUM OLDIMPHODIACETATE, DISODIUM EDTA, MYRTRIMONIUM BROMIDE, POLOXAMER 184, FIL B178838-0",
+     "labels_tags": [
+      "en:dermatologically-tested"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3600541358485/agua-micelar-l-oreal"
+    },
+    {
+     "code": "3337875545822",
+     "product_name": "Toleriane Purifying Foaming Cleanser",
+     "brands": "La Roche-Posay",
+     "categories_tags": [
+      "en:facial-cleanser"
+     ],
+     "ingredients_text": "WATER, GLYCERIN, COCO-BETAINE, PROPANEDIOL, SODIUM, COCOYL GLYCINATE, PEG-120 METHYL GLUCOSE, DIOLEATE, SODIUM HYDROXIDE, SODIUM CHLORIDE, CITRIC ACID, CERAMIDE NP, NIACINAMIDE, DISODIUM, EDTA, HYDROXYACETOPHENONE, CAPRYLOYL GLYCINE, CAPRYLYL GLYCOL, TRISODIUM ETHYLENEDIAMINE, DISUCCINATE, PENTYLENE GLYCOL, ACRYLATES, COPOLYMER, TOCOPHEROL",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875545822/toleriane-purifying-foaming-cleanser-la-roche-posay"
+    },
+    {
+     "code": "3600541744554",
+     "product_name": "Mizellen",
+     "brands": "Garnier, Garnier SkinActive",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:cleansing-waters"
+     ],
+     "ingredients_text": "2050519 10 - AQUA/WATER, CYCLOPENTASILOXANE, ISOHEXADECANE, POTASSIUM PHOSPHATE SODIUM CHLORIDE, HEXYLENE GLYCOL, DIPOTASSIUM PHOSPHATE, DISODIUM EDTA, DECYL GLUCOSIDE POLYAMINOPROPYL BIGUANIDE, ARGANIA SPINOSA KERNEL OIL LIMONENE, LINALOOL, ETHYLHEXYL SALICYLATE BUTYL METHOXYDIBENZOYLMETHANE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE GERANIOL, HAEMATOCOCCUS PLUVIALIS EXTRACT, CAPRYLIC/CAPRIC TRIGLYCERIDE, CI 60725/VIOLET 2, TOCOPHEROL, PARFUM/FRAGRANCE (F.I.L. Z289832/1)",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:no-palm-oil",
+      "de:100 % Recycling"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3600541744554/mizellen-l-oreal"
+    },
+    {
+     "code": "8906005274069",
+     "product_name": "Cetaphil Gentle Skin Cleanser",
+     "brands": "Cetaphil, Galderma",
+     "categories_tags": [
+      "en:Skin Cleaner"
+     ],
+     "ingredients_text": "AQUA, GLYCERIN, CETEARYL ALCOHOL, PANTHENOL, NIACINAMIDE, PANTOLACTONE, XANTHAN GUM, SODIUM COCOYL ISETHIONATE SODIUM BENZOATE, CITRIC ACID.",
+     "labels_tags": [
+      "en:hypoallergenic",
+      "en:without-paraben"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/8906005274069/cetaphil-gentle-skin-cleanser"
+    },
+    {
+     "code": "3606000537675",
+     "product_name": "Hydrating Facial Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "Purified Water, Glycerin, Behentrimonium Methosulfate and Cetearyl Alcohol, Ceramide 3, Ceramide 6-11, Ceramide 1, Hyaluronic Acid, Cholesterol, Polyoxyl 40 Stearate, Glyceryl Monostearate, Stearyl Alcohol, Polysorbate 20, Potassium Phosphate, Dipotassium Phosphate, Sodium Lauroyl Lactylate, Cetyl Alcohol, Disodium EDTA, Phytosphingosine, Methylparaben, Propylparaben, Carbomer, Xanthan Gum.",
+     "url": "https://world.openbeautyfacts.org/product/3606000537675/hydrating-facial-cleanser-cerave"
+    },
+    {
+     "code": "3606000537750",
+     "product_name": "Foaming Facial Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:Skincare"
+     ],
+     "ingredients_text": "Aqua/Water/Eau, Cocamidopropyl Hydroxysultaine, Glycerin, Sodium Lauroyl Sarcosinate, PEG-150 Pentaerythrityl Tetrastearate, Niacinamide, PEG-6 Caprylic/Capric Glycerides, Sodium Methyl Cocoyl Taurate, Propylene Glycol, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Methylparaben, Sodium Chloride, Sodium Lauroyl Lactylate, Cholesterol, Disodium EDTA, Propylparaben, Citric Acid, Tetrasodium EDTA, Hydrolyzed Hyaluronic Acid, Phytosphingosine, Xanthan Gum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3606000537750/foaming-facial-cleanser-cerave"
+    },
+    {
+     "code": "3282779051514",
+     "product_name": "Gentle Milk Cleanser",
+     "brands": "Avène",
+     "categories_tags": [],
+     "ingredients_text": "Water (Avène Thermal Spring Water), Mineral Oil, Propylene Glycol, Peg-6 Stearate, Peg-32 Stearate, 1,2 Hexanediol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, C12-20 Alkyl Glucoside, C14-22 Alcohols, Capryl Glycol, Carbomer, Fragrance, Palmitic Acid, Sodium Hyaluronate, Sodium Hydroxide, Stearic Acid.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3282779051514/gentle-milk-cleanser-avene"
+    },
+    {
+     "code": "3606000537538",
+     "product_name": "Hydrating Facial Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:soda"
+     ],
+     "ingredients_text": "Aqua/Water/Eau, Glycerin, Cetearyl Alcohol, PEG-40 Stearate, Stearyl Alcohol, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Glyceryl Stearate, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Tocopherol, Phytosphingosine, Xanthan Gum, Cetyl Alcohol, Polysorbate 20, Ethylhexylglycerin",
+     "labels_tags": [
+      "en:natural-flavors"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3606000537538/hydrating-facial-cleanser-cerave"
+    },
+    {
+     "code": "3337875545778",
+     "product_name": "Toleriane Hydrating Gentle Cleanser",
+     "brands": "La Roche-Posay",
+     "categories_tags": [
+      "en:facial-cleanser"
+     ],
+     "ingredients_text": "AQUA/WATER/EAU, GLYCERIN, PENTAERYTHRITYL TETRAETHYLHEXANOATE, PROPANEDIOL, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, POLYSORBATE 60, CERAMIDE NP, NIACINAMIDE, SODIUM CHLORIDE, COCO-BETAINE, DISODIUM EDTA, CAPRYLYL GLYCOL, CITRIC ACID, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, PANTHENOL, PENTYLENE GLYCOL, ETHYLHEXYLGLYCERIN, TOCOPHEROL, CHLORPHENESIN, (CODE F.I.L.: N70042220/1)",
+     "url": "https://world.openbeautyfacts.org/product/3337875545778/toleriane-hydrating-gentle-cleanser-la-roche-posay"
+    },
+    {
+     "code": "0302993927341",
+     "product_name": "Daily Facial Cleanser",
+     "brands": "Cetaphil",
+     "categories_tags": [
+      "en:Cosmetic products"
+     ],
+     "ingredients_text": "water, glycerin, cocamidopropyl betaine, disodium laureth sulfosuccinate, sodium cocoyl isethionate, panthenol, niacinamide, pantolactone, acrylates/c10-30 alkyl acrylate crosspolymer, sodium benzoate, masking fragrance, sodium chloride, citric acid",
+     "url": "https://world.openbeautyfacts.org/product/0302993927341/daily-facial-cleanser-cetaphil"
+    },
+    {
+     "code": "4010355583154",
+     "product_name": "Mizellen Augen Make-Up Entferner Pads",
+     "brands": "Balea",
+     "categories_tags": [
+      "en:face",
+      "en:cleansers",
+      "en:eye-makeup-remover"
+     ],
+     "ingredients_text": "AQUA, PROPYLENE GLYCOL, ALOE BARBADENSIS LEAF JUICE, DIPROPYLENE GLYCOL, COCAMI-DOPROPYL BETAINE, POLYGLYCERYL-4 CAPRATE, SODIUM CHLORIDE, SODIUM CITRATE, CITRIC ACID, ETHYLHEXYLGLYCERIN, SODIUM BENZOATE, POTASSIUM SORBATE, PARFUM.",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4010355583154/mizellen-augen-make-up-entferner-pads-balea"
+    },
+    {
+     "code": "3606000537576",
+     "product_name": "Hydrating Facial Cleanser",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:facial-cleanser"
+     ],
+     "ingredients_text": "AQUA/WATER/EAU, GLYCERIN, CETEARYL ALCOHOL, PEG-40 STEARATE, STEARYL ALCOHOL, POTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, GLYCERYL STEARATE, BEHENTRIMONIUM METHOSULFATE, SODIUM LAUROYL LACTYLATE, SODIUM HYALURONATE, CHOLESTEROL, PHENOXYETHANOL, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, TOCOPHEROL, PHYTOSPHINGOSINE, XANTHAN GUM, CETYL ALCOHOL, POLYSORBATE 20, ETHYLHEXYLGLYCERIN (CODE F.I.L. D214633/3)",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3606000537576/hydrating-facial-cleanser-cerave"
+    },
+    {
+     "code": "0018787774328",
+     "product_name": "18-in-1 Lavender Pure-Castile Soap",
+     "brands": "Dr Bonner’s Liquid Castile Soap / Savon, Dr. Bronner's",
+     "categories_tags": [
+      "en:18-in-1-natural-castile-liquid-soap",
+      "en:Face and Body Cleansers",
+      "en:Face and Body Soaps",
+      "en:Liquid-castile-soap",
+      "en:Natural-soaps",
+      "en:Non-food-products",
+      "en:Open-beauty-facts",
+      "en:Soap-body-cleansers",
+      "en:Vegetable oil Soaps"
+     ],
+     "ingredients_text": "Water, Cocos Nucifera (Coconut) Kernel Oil*^, Potassium Hydroxide**, Elaeis Guineensis (Palm) Kernel Oil*^, Olea Europaea (Olive) Fruit Oil*^, Lavandula Hybrida, Cannabis Sativa (Hemp) Seed Oil*, Simmondsia Chinensis (Jojoba) Seed Oil*, Lavandula Angustifolia, Citric Acid, Tocopherol. \r\n(*Certified Organic Ingredients) (^Certified Fair Trade Ingredients)\r\n(**None remains after saponifying oils into soap & glycerin.)",
+     "labels_tags": [
+      "en:fair-trade",
+      "en:vegetarian",
+      "en:no-gmos",
+      "en:organic",
+      "en:vegan",
+      "en:certified-b-corporation",
+      "en:fair-for-life",
+      "en:non-gmo-project",
+      "en:Leaping-bunny",
+      "en:No Detergents",
+      "en:Not-animal-tested",
+      "en:Vegan.org"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0018787774328/18-in-1-lavender-pure-castile-soap-dr-bonner-s-liquid-castile-soap-savon"
+    },
+    {
+     "code": "3600524076078",
+     "product_name": "L'Oreal Revitalift Cleanser Vitamin C 150mL",
+     "brands": "L'Oréal",
+     "ingredients_text": "AQUA / WATER - SODIUM LAURETH SULFATE - COCO-BETAINE - SODIUM CHLORIDE - GLYCERIN - PPG-5-CETETH-20 - SODIUM HYDROXIDE - ASCORBYL GLUCOSIDE - CITRIC ACID - PANTHENOL - POLYQUATERNIUM-7 - TOCOPHERYL ACETATE - SODIUM BENZOATE - SALICYLIC ACID - CI 15510 / ORANGE 4 - PARFUM / FRAGRANCE Please be aware that ingredient lists for the products of our brand are updated regularly. Please refer to the ingredient list on your product package for the most up to date list of ingredients to ensure it is suitable to your personal use.",
+     "url": "https://world.openbeautyfacts.org/product/3600524076078/l-oreal-revitalift-cleanser-vitamin-c-150ml"
+    },
+    {
+     "code": "2000000099285",
+     "product_name": "Tea Tree skin clearing foaming cleanser",
+     "brands": "The Body Shop",
+     "categories_tags": [],
+     "ingredients_text": "Aqua, Cocamidopropyl Betaine, Polysorbate 20, Coco-Glucoside, PEG-40 Hydrogenated Castor Oil, Salix Alba Bark Extract, Sodium Chloride, Melaleuca Alternifolia Leaf Oil, Glycerin, Calophyllum Inophyllum Seed Oil, Myristamidopropyl Pg-Dimonium Chloride Phosphate, Pvp, p-Anisic Acid, Sodium Hydroxide, Menthol, Leptospermum Petersonii Oil, Citral, Limonene, Tocopherol, Citric Acid.",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/2000000099285/tea-tree-skin-clearing-foaming-cleanser-l-oreal"
+    },
+    {
+     "code": "4066447882629",
+     "product_name": "Be You Jelly Cleanser",
+     "brands": "dm Balea",
+     "ingredients_text": "AQUA, COCO-GLUCOSIDE, COCAMIDOPROPYL BETAINE, GLYCERIN, XANTHAN GUM, KAOLIN, LACTIC ACID, BISABOLOL, COCOS NUCIFERA LIQUID ENDOSPERM, SODIUM CHLORIDE, GLYCERYL OLEATE, TAPIOCA STARCH, CITRIC ACID, SODIUM BENZOATE, POTASSIUM SORBATE.",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:no-colorings",
+      "en:vegan",
+      "en:without-perfume",
+      "en:no-alcohol",
+      "en:without-mineral-oil",
+      "en:without-paraben",
+      "en:without-paraffins"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4066447882629/be-you-jelly-cleanser-dm-balea"
+    },
+    {
+     "code": "3380810427332",
+     "product_name": "Soothing Gentle Foaming Cleanser",
+     "brands": "Clarins",
+     "ingredients_text": "Aqua/Water/Eau, Glycerin, Sodium Cocoyl Isethionate, Squalane.Sodium Lauroyl Sarcosinate, Propanediol.Glycol Distearate, Coconut Acid.Glyceryl Behenate, Butyrospermum Parkii (Shea) Butter.C14-22 Alcohols.Polyacrylate Crosspolymer-6, Sodium Isethionate, Parfum/Fragrance, Sodium Citrate, Chlorphenesin, Citric Acid, C12-20 Alkyl Glucoside, Disodium Edta.Maltodextrin, Moringa Oleifera Seed Extract, Melissa Officinalis Leaf Extract*, T-Butyl Alcohol, Saponaria Officinalis Leaf Extract, Gentiana Lutea Extract*, Chamomilla Recutita (Matricaria) Flower Extract, Sodium Benzoate, Potassium Sorbate [C3794a].",
+     "url": "https://world.openbeautyfacts.org/product/3380810427332/soothing-gentle-foaming-cleanser-clarins"
+    }
+   ]
+  },
+  "moisturizer": {
+   "count": 38,
+   "products": [
+    {
+     "code": "3337875597210",
+     "product_name": "Moisturising Lotion / Loción Hidratante",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:Body lotions",
+      "en:Face moisturizers",
+      "nl:Beauty",
+      "nl:Dermacare"
+     ],
+     "ingredients_text": "AQUA/WATER, GLYCERIN, CAPRYLIC/CAPRIC TRIGLYCERIDE, CETEARYL ALCOHOL, CETYL ALCOHOL, DIMETHICONE, PHENOXYETHANOL, POLYSORBATE 20, CETEARETH-20, BEHENTRIMONIUM METHOSULFATE, POLYGLYCERYL-3 DIISOSTEARATE, SODIUM LAUROYL LACTYLATE, ETHYLHEXYLGLYCERIN, POTASSIUM PHOSPHATE, DISODIUM EDTA, DIPOTASSIUM PHOSPHATE, CERAMIDE NP, CERAMIDE AP, PHYTO SPHINGOSINE, CHOLESTEROL, XANTHAN GUM, CARBOMER, SODIUM HYALURONATE, TOCOPHEROL, CERAMIDE EOP.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875597210/moisturising-lotion-locion-hidratante-cerave"
+    },
+    {
+     "code": "8906087779292",
+     "product_name": "Face moisturizer",
+     "brands": "The Derma Co.",
+     "categories_tags": [
+      "en:Skincare"
+     ],
+     "ingredients_text": "DM Water, Disodium EDTA, Vidacare FD 21 (Acrylates/C10-30 Alkyl Acrylate Crosspolymer), AMP-95 (2-AMINO-2-METHYL-1-PROPANOL), UCON Fluid 75 H 450 (PEG/PPG-17/6 Copolymer), Glycerin, Zigamoist PM II (Hydrolyzed Sclerotium Gum), Zigamoist HA (Sodium Hyaluronate), Ginomol ST (Cocoalkanes (and) Cococaprylate Caprate), Ginol EW 6820 (Cetearyl Alcohol (and) Ceteareth-20), Arlacel 165 (Glyceryl Stearate (and) PEG-100 Stearate), Belsil EG 2 (Cyclopentasiloxane and Dimethicone/ Vinyl Dimethicone Crosspolymer), Cyclopentasiloxane, Phenoxyethanol, Sodium Benzoate, Potassium Sorbate, DS HydroCeramide 50 (Ceramide 3, Caprylic/Capric Triglyceride, Ceteareth-20, Polyglycaeryl-10-Stearate Glycerin, 1,2-Hexanediol Water).",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8906087779292/face-moisturizer-the-derma-co"
+    },
+    {
+     "code": "4005900009135",
+     "product_name": "NIVEA Soft Moisturizing Cream",
+     "brands": "NIVEA",
+     "categories_tags": [
+      "en:body",
+      "en:face",
+      "en:body-creams",
+      "en:facial-creams",
+      "en:hand-creams",
+      "en:Body care",
+      "en:Body moisturizers",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face moisturizers",
+      "en:Hand care",
+      "en:Moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Myristyl Alcohol, Alcohol Denat., Myristyl Myristate, Cetearyl Glucoside, Coco-Caprylate/Caprate, Glyceryl Stearate, Palmitic Acid, Stearic Acid, Hydrogenated Coco-Glycerides, Simmondsia Chinensis Seed Oil, Tocopheryl Acetate, Prunus Amygdalus Dulcis Oil, Vegetable Oil, Cetyl Ricinoleate, Triisostearin, Sorbitan Stearate, Hydroxypropyl Starch Phosphate, Sodium Hydroxide, Cetearyl Alcohol, Gellan Gum, Xanthan Gum, Myristic Acid, Arachidic Acid, Oleic Acid, Lauric Acid, Disodium Cetearyl Sulfosuccinate, Phenoxyethanol, Linalool, Citronellol, Alpha-Isomethyl Ionone, Acetyl Cedrene, Citrus Aurantium Peel Oil, Limonene, Terpineol, Lavandula Oil/Extract, Linalyl Acetate, Parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900009135/nivea-soft-moisturizing-cream"
+    },
+    {
+     "code": "3337875545846",
+     "product_name": "Toleriane Double Repair Face Moisturizer UV SPF 30",
+     "brands": "La Roche-Posay",
+     "ingredients_text": "Avobenzone 3% (Sunscreen), Homosalate 5% (Sunscreen), Octisalate 5% (Sunscreen), Octocrylene 7% (Sunscreen) Water (La Roche-Posay Prebiotic Thermal Water), Glycerin, Silica, Dimethicone, Niacinamide, Peg-100 Stearate, Glyceryl Stearate, Stearic Acid, Stearyl Alcohol, Allantoin, Ceramide Np, Dimethicone/Vinyl Dimethicone Crosspolymer, Sodium Hydroxide, Myristic Acid, Myristyl Alcohol, Palmitic Acid, Ammonium Polyacryloyldimethyl Taurate, Disodium Edta, Capryloyl Glycine, Caprylyl Glycol, Citric Acid, Xanthan Gum, T-Butyl Alcohol, Cetyl Alcohol, Tocopherol.",
+     "url": "https://world.openbeautyfacts.org/product/3337875545846/toleriane-double-repair-face-moisturizer-uv-spf-30-la-roche-posay"
+    },
+    {
+     "code": "0302994113002",
+     "product_name": "Cetaphil Oil-Free Facial Moisturizer with Sunscreen SPF 35",
+     "brands": "Cetaphil",
+     "categories_tags": [
+      "en:face",
+      "en:face-lotions"
+     ],
+     "ingredients_text": "Avobenzone 2.8%, Homosalate 9.5%,  Octisalate 4.8%, Octocrylene 7%\n\nInactive ingredients: Water, Glycerin, Dipropylene Glycol, Panthenol (Vitamin B5), Ethylhexyl Methoxycrylene, Isopropyl Palmitate, Silica, Niacinamide, Cetearyl Olivate, Cetearyl Alcohol, Glyceryl Stearate, Potassium Cetyl Phosphate, Sorbitan Olivate, Tocopheryl Acetate (Vitamin E Acetate), Caprylyl Glycol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Palmitic Acid, Ethylhexylglycerin, Leontopodium (Edelweiss) Extract, Stearic Acid, 1,2-Hexanediol, Oryza Sativa (Rice) Lees Extract, Propanediol, Sodium Hydroxide, Adenosine, Potassium Sorbate, Sodium Benzoate, Citric Acid, Myristic Acid, Buddleja Davidii (Summer Lilac) Leaf Extract, Thymus Vulgaris (Thyme) Leaf Extract, Tocopherol (Vitamin E)",
+     "labels_tags": [
+      "en:hypoallergenic",
+      "en:synthetic-scent-free",
+      "en:without-paraben",
+      "fr:non-comedogene"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0302994113002/cetaphil-oil-free-facial-moisturizer-with-sunscreen-spf-35"
+    },
+    {
+     "code": "0853382004049",
+     "product_name": "Face Moisturizer",
+     "brands": "Cremo",
+     "categories_tags": [],
+     "ingredients_text": "Water (Aqua), Carthamus Tinctorius (Safflower), Oleosomes, Neopentyl Glycol Diheptanoate, Persea Gratissima (Avocado) Oil, Jojoba Esters, Hydroxyethyl Urea, Pentylene Glycol, Algae Extract, Mugwort (Artemisia Vulgaris) Extract, Aloe Barbadensis Leaf Juice, Xanthan Gun, Allantoin, Polyacrylate-13, Polyisobutene, Polysorbate 20, Caprylhydroxamic Acid, Phenoxyethanol, Methypropanediol, Farnesol, Linalool",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0853382004049/face-moisturizer-cremo"
+    },
+    {
+     "code": "3574661332611",
+     "product_name": "Neutrogena Visibly Clear Oil-Free Moisturiser",
+     "brands": "Neutragena",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Propylene Glycol, Cetyl Alcohol, C12-15 Alkyl Benzoate, Stearyl Alcohol, Glyceryl Stearate, PEG-100 Stearate, C12-15 Alkyl Lactate, Aloe Barbadensis Leaf Extract, Chamomilla Recutita Extract, Cetyl Lactate, Cocamidopropyl PG-Dimonium Chloride Phosphate, Salicylic Acid, Menthyl Lactate, Dimethicone, Cyclohexasiloxane, Cyclopentasiloxane, Sodium Isostearoyl Lactylate, Propylene Glycol Isostearate, Palmitic Acid, Stearic Acid, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Chloride, Disodium EDTA, Sodium Hydroxide, Benzalkonium Chloride, Methylparaben, Propylparaben, Ethylparaben, Phenoxyethanol, Parfum, Benzyl Alcohol.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3574661332611/neutrogena-visibly-clear-oil-free-moisturiser-neutragena"
+    },
+    {
+     "code": "0682223020197",
+     "product_name": "Jack Black Double-Duty Face Moisturizer SPF 20",
+     "brands": "jack black",
+     "categories_tags": [],
+     "ingredients_text": "ACTIVE INGREDIENTS: Octinoxate 7.50%, Avobenzone 2.20%. OTHER INGREDIENTS: Water, Purified Water USP, Cyclomethicone, Octyldoceyl Neopentanoate, Phenylethyl Benzoate, Dimethicone, Lecithin, Glycereth-26, Glycerin, Haslea Ostreaia (Blue Algae) Extract, Palmaria Palmata (Sea Parsley) Extract, Calendula Officinalis (Calendula) Flower Extract*, Plantago Lanceolata (Plantago) Leaf Extract*, Leontopodium Al”inum (Edelweiss) Extract*, Rosmarinus Officinalis (Rosemary) Leaf Oil, Lavendula Angustifoli",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0682223020197/jack-black-double-duty-face-moisturizer-spf-20"
+    },
+    {
+     "code": "7798130375404",
+     "product_name": "Idraet thermal new",
+     "brands": "Idraet",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:Crema facial",
+      "en:Moisturizer"
+     ],
+     "ingredients_text": "WATER, CETEARYL ALCOHOL & CETEARETH-20, SOYBEAN OIL PEG-8 ESTERS, WATER (THERMAL WATER) WATER & GLYCERIN & ALCOHOL & SODIUM PCA & ARGININE & LEPIDIUM MEYENII ROOT EXTRACT & ZINGIBER OFFICINALE ROOT EXTRACT, ALCOHOL, FRAGRANCE, DIAZOLIDINYL UREA, POLYACRYLAMIDE & C13-14 ISOPARAFFIN & LAURETH-7 METHYLISOTHIAZOLINO NE & PHENOXYETHANOL, CARBOMER, TRIETHANOLAMINE (TEA), BHT, BUTYLPHENYL METHYLPROPIONAL, LINALOOL",
+     "labels_tags": [
+      "en:no-artificial-colors",
+      "en:without-mineral-oil",
+      "en:without-paraben",
+      "en:sin aceites minerales",
+      "en:sin colorantes",
+      "en:sin parabenos"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7798130375404/idraet-thermal-new"
+    },
+    {
+     "code": "0381371196944",
+     "product_name": "Daily Moisturing Face Cream",
+     "brands": "Aveeno",
+     "categories_tags": [
+      "en:moisturizer"
+     ],
+     "ingredients_text": "Water, Glycerin, Dicaprylyl Ether, Stearic Acid, Caprylic/Capric Triglyceride, Cetyl Alcohol, Avena Sativa (Oat) Kernel Flour, Cetearyl Alcohol, Dimethicone, Phenoxyethanol, Carbomer, Caprylyl Glycol, Ceteareth-20, Sodium Hydroxide, Sodium Citrate, Citric Acid",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0381371196944/daily-moisturing-face-cream-aveeno"
+    },
+    {
+     "code": "0718334220932",
+     "product_name": "Brickell Men’s Daily Essential Face Moisturizer",
+     "brands": "Brickell",
+     "categories_tags": [
+      "pt:Cuidados masculinos"
+     ],
+     "ingredients_text": "Aloe vera, Jojoba, Ácido hialurônico, Chá verde, DMAE",
+     "labels_tags": [
+      "en:organic",
+      "en:without-paraben",
+      "fr:non-comedogene"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0718334220932/brickell-men-s-daily-essential-face-moisturizer"
+    },
+    {
+     "code": "4751015928006",
+     "product_name": "Himalaya Besleyici Dudak Kremi 4.5 gr",
+     "brands": "Himalaya",
+     "categories_tags": [
+      "en:face",
+      "en:lip-balms",
+      "en:Cosmetics",
+      "en:Lip creams",
+      "en:Moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Ricinus Communis Seed Oil, Cocos Nucifera Oil, Cera Alba, Hydrogenated Castor Oil, Theobroma Cacao Seed Butter, Coco-Caprylate, Aroma, Daucus Carota Sativa Seed Oil, Stearyl Behenate, Triticum Vulgare Germ Oil, Wrightia Tinctoria Leaf Oil, Helianthus Annuus Seed Oil, Tocopherol, Benzyl Alcohol, Geraniol, Eugenol.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4751015928006/himalaya-besleyici-dudak-kremi-4-5-gr"
+    },
+    {
+     "code": "6957148434126",
+     "product_name": "7x Ceramide Skin Barrier Repair Moisturize Cream",
+     "brands": "Bioaqua",
+     "categories_tags": [
+      "en:Face moisturizer",
+      "en:Moisturizer"
+     ],
+     "ingredients_text": "Aqua, propylene glycol, sodium hyaluronate, cyclopentasiloxane, isohexadecane, glycereth-26, trehalose, hamamelis ceramide eos, ceramide eop, ceramide as, ceramide ap, sodium acrylate/sodium acryloyldimethyl laurate copolymer virginiana extract, hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer, ceramide ns, ceramide np. ceramide ng polysorbate 60, c20-22 alkyl phosphate, c20-22 alcohols, allantoin, glycerin, hydroxyacetophenone, coprylhydroxamic acid scutellaria baicalensis extract, fucus vesiculosus extract, centella asiatica extract, opuntia ficus-indica extract, citrus limon peel oil citrus reticulata fruit extract, triethanolamine, salicylic acid",
+     "url": "https://world.openbeautyfacts.org/product/6957148434126/7x-ceramide-skin-barrier-repair-moisturize-cream-bioaqua"
+    },
+    {
+     "code": "4005900559517",
+     "product_name": "Anti-Pigment Crema Facial de Noche",
+     "brands": "Eucerin",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:night-creams",
+      "en:Anti-dark spots",
+      "en:Face moisturizers"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Alcohol Denat., Butyrospermum Parkii Butter, Cetearyl Isononanoate, Squalane, Isopropyl Palmitate, Panthenol, Glyceryl Stearate Citrate, Cetearyl Alcohol, Hydrogenated Coco-Glycerides, Methylpropanediol, Lauroyl Lysine, Isobutylamido Thiazolyl Resorcinol (Thiamidol), Glycyrrhiza Inflata Root Extract, Tocopherol, Glucosylrutin, Pantolactone, Xanthan Gum, Isoquercitrin, Distarch Phosphate, Citric Acid, Trisodium Ethylenediamine Disuccinate, Phenoxyethanol, Parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900559517/anti-pigment-crema-facial-de-noche-eucerin"
+    },
+    {
+     "code": "5902539722536",
+     "product_name": "Nacomi Krem Intens N Nawilżający",
+     "brands": "Nacomi",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:Hydration cream",
+      "en:Moisturizer"
+     ],
+     "ingredients_text": "Aqua, Propanediol, Glyceryl Stearate, Ethyl Oleate Propylheptyl Caprylate, Hydrogenated Farnesene, Cetearyl Alcohol, Glycerin, Niacinamide Trehalose. Panthenol, Polyglyceryl-6 Palmitate/Succinate, Hydrolyzed Yeast Extract, Maltodextrin, Sodium PCA, Ectoin, Betaine Hyaluronic Acid. Sodium Hyaluronate. Hydrolyzed Hyaluronic Acid. Sodium Hyaluronate Crosspolymer, Magnesium PCA Zinc PCA, Manganese PCA. Inulin, Cellulose, Fructose. Glucose, Lecithin. Tocopherol, Tocopheryl Acetate, Hydrolyzed Glycosaminoglycans, Tetrasodium Glutamate Diacetate, Cetyl Hydroxyethylcellulose. Ethylhexylglycerin, Cellulose Gum, Xanthan Gum, Lactic Acid. Polyglucuronic Acid, Parfum, Raspberry Ketone, Benzyl Glycol, Sodium Hydroxide, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol.",
+     "url": "https://world.openbeautyfacts.org/product/5902539722536/nacomi-krem-intens-n-nawilżający"
+    },
+    {
+     "code": "4005900525352",
+     "product_name": "Nivea 55+ Yaş Kırışıklık Karşıtı + Canlandırıcı Yüz Bakım Kremi 50 ml",
+     "brands": "Nivea",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:day-creams",
+      "en:Anti-aging products",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Octocrylene, Cetearyl Alcohol, Methylpropanediol, Caprylic/Capric Triglyceride, Ethylhexyl Salicylate, Glyceryl Stearate Citrate, Butyl Methoxydibenzoylmethane, Dimethicone, Isopropyl Palmitate, Octyldodecanol, Synthetic Beeswax, Argania Spinosa Kernel Oil, Calcium Pantothenate, Vitis Vinifera Seed Oil, Tocopherol, Glycine Soja Oil, Xanthan Gum, Carbomer, Trisodium EDTA, Ethylhexylglycerin, Caprylyl Glycol, Sodium Hydroxide, Phenoxyethanol, Linalool, Citronellol, Alpha-Isomethyl Ionone, Benzyl Alcohol, Geraniol, Limonene, Coumarin, Parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900525352/nivea-55-yas-kırısıklık-karsıtı-canlandırıcı-yuz-bakım-kremi-50-ml"
+    },
+    {
+     "code": "4005900525017",
+     "product_name": "NIVEA Anti-Wrinkle + Firming Day Cream 45+",
+     "brands": "Nivea",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:day-creams",
+      "en:Anti-aging products",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face moisturizers",
+      "en:Firming face creams",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Butyrospermum Parkii Butter, Cetearyl Alcohol, Ethylhexyl Salicylate, Methylpropanediol, Alcohol Denat., Glyceryl Stearate SE, Butyl Methoxydibenzoylmethane, Octocrylene, C12-15 Alkyl Benzoate, Caprylic/Capric Triglyceride, Hydrogenated Coco-Glycerides, Phenylbenzimidazole Sulfonic Acid, Prunus Armeniaca Kernel Oil, Tocopheryl Acetate, Ubiquinone, Carbomer, Xanthan Gum, Trisodium EDTA, Ethylhexylglycerin, Sodium Hydroxide, Phenoxyethanol, Parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900525017/nivea-anti-wrinkle-firming-day-cream-45"
+    },
+    {
+     "code": "6291107225661",
+     "product_name": "Himalaya Kiraz Dudak Bakım Kremi 4.5 gr",
+     "brands": "Himalaya",
+     "categories_tags": [
+      "en:face",
+      "en:lip-balms",
+      "en:Cosmetics",
+      "en:Lip creams",
+      "en:Moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Ricinus Communis Seed Oil, Cera Alba, Octyldodecanol, Hydrogenated Castor Oil, Stearyl Behenate, Cocoglycerides, Aroma, Helianthus Annuus Seed Oil, Prunus Cerasus Seed Oil, Tocopherol, CI 75135, Arnebia Nobilis Root Extract, Vanillin, Benzaldehyde, Eugenol, Cinnamomum Cassia Leaf Oil, Cinnamal, Citronellol.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/6291107225661/himalaya-kiraz-dudak-bakım-kremi-4-5-gr"
+    },
+    {
+     "code": "0792850892309",
+     "product_name": "Vanilla Bean Lip Balm",
+     "brands": "Burt's Bees",
+     "categories_tags": [
+      "en:face",
+      "en:lip-balms",
+      "en:Cosmetics",
+      "en:Lip creams",
+      "en:Moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Helianthus Annuus (Sunflower) Seed Oil, Cocos Nucifera (Coconut) Oil, Beeswax (Cera Alba), Flavor (Aroma), Ricinus Communis (Castor) Seed Oil, Lanolin, Ammonium Glycyrrhizate, Butyrospermum Parkii (Shea) Butter, Canola Oil (Huile De Colza), Glycine Soja (Soybean) Oil, Rosmarinus Officinalis (Rosemary) Leaf Extract, Theobroma Cacao (Cocoa) Seed Butter, Tocopherol, Vanilla Planifolia Fruit Extract, Vanilla Tahitensis Fruit Extract.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0792850892309/vanilla-bean-lip-balm-burt-s-bees"
+    },
+    {
+     "code": "4005900546272",
+     "product_name": "Nivea Q10 Power Kırışıklık Karşıtı ve Sıkılaştırıcı Gündüz Yüz Bakım Kremi 50 ml",
+     "brands": "Nivea",
+     "categories_tags": [
+      "en:suncare",
+      "en:face",
+      "en:in-sun-protections",
+      "en:facial-creams",
+      "en:sunscreen",
+      "en:day-creams",
+      "en:facial-sunscreens",
+      "en:Anti-aging creams",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Cetearyl Alcohol, Methylpropanediol, Tapioca Starch, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Stearate, Ethylhexyl Triazone, Phenylbenzimidazole Sulfonic Acid, Behenyl Alcohol, Triisostearin, Glyceryl Stearate, Ubiquinone, Creatine, 1-Methylhydantoin-2-Imide, Tocopherol, Sodium Stearoyl Glutamate, Ethylhexylglycerin, Xanthan Gum, Sodium Chloride, Trisodium EDTA, Sodium Hydroxide, Phenoxyethanol, Parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900546272/nivea-q10-power-kırısıklık-karsıtı-ve-sıkılastırıcı-gunduz-yuz-bakım-kremi-50-ml"
+    },
+    {
+     "code": "2050001490049",
+     "product_name": "Bee Beauty Koruyucu Nemlendirici Yüz Kremi 50 ml",
+     "brands": "Bee Beauty",
+     "categories_tags": [
+      "en:suncare",
+      "en:face",
+      "en:in-sun-protections",
+      "en:facial-creams",
+      "en:sunscreen",
+      "en:facial-sunscreens",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face moisturizers",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Suya Dayanıklı",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/2050001490049/bee-beauty-koruyucu-nemlendirici-yuz-kremi-50-ml"
+    },
+    {
+     "code": "8906087779216",
+     "product_name": "Rice Oil-Free Face Moisturizer",
+     "brands": "Mamaearth",
+     "categories_tags": [
+      "en:Face moisturizer"
+     ],
+     "ingredients_text": "Aqua*, Glycerin*, Niacinamide, Hydrogenated Polyisobutene, Rice Water, Aloe Vera Extract, Ammonium Acryloyldimethyl Taurate, Vinyl Pyrrolidone Copolymer, Glyceryl Stearate, Phenoxyethanol, Ethylhexylglycerin, Black Oat Seed Extract*, Lecithin*, Potassium Sorbate, Citric Acid, Xanthan Gum, Vitamin E, Disodium EDTA, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate & IFRA Certified Fragrance.",
+     "url": "https://world.openbeautyfacts.org/product/8906087779216/rice-oil-free-face-moisturizer-mamaearth"
+    },
+    {
+     "code": "0004116704332",
+     "product_name": "Age Renew Retinol Overnight Body & Face Lotion",
+     "brands": "Gold Bond",
+     "categories_tags": [
+      "en:body & face lotion"
+     ],
+     "ingredients_text": "water, glycerin, shea butter extract, dipropylene glycol, stearic acid, behenyl alcohol, niacinamide, selaginella lepidophylla extract, steareth-21, glyceryl stearate, cetyl alcohol, jojoba esters, polyglyceryl-3 distearate, squalane, phytosteryl macadamiate, phytosteryl isostearate, retinol, cetearyl alcohol, caprylic/capric triglyceride, sodium hyaluronate, palmitoyl hexapeptide-12, polysorbate 60, citrus aurantium dulcis (orange) peel extract, pyrus malus (apple) fruit extract, lens esculenta (lentil) fruit extract, theobroma cacao (cocoa) seed butter, behentrimonium methosulfate, stearamidopropyl pg-dimonium chloride phosphate, butylene glycol, polyacrylate crosspolymer-6, ethylhexylglycerin, guar hydroxypropyltrimonium chloride, panthenol, disodium edta, citric acid, c12-15 alkyl benzoate, phenoxyethanol, carbomer, peg-10 phytosterol, caramel",
+     "labels_tags": [
+      "en:7 Moisturizers + 3 Vitamins",
+      "en:Clinically shown to reveal smoother looking skin overnight",
+      "en:Gentle for Daily Use",
+      "en:Non-irritating",
+      "en:Retinol & Peptide Complex"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0004116704332/age-renew-retinol-overnight-body-face-lotion-gold-bond"
+    },
+    {
+     "code": "8966000075634",
+     "product_name": "Hydration Therapy Moisturizer",
+     "brands": "BeauBliss",
+     "categories_tags": [
+      "en:Face moisturizers"
+     ],
+     "ingredients_text": "Water, Glycerin, Niacinamide, Glyceryl Stearate, Cetyl Alcohol, Stearyl Alcohol, Caprylic/Capric Triglyceride, Butyrospermum Parkii (Shea) Butter, Dimethicone, Vitis vinifera (Grape) Seed Oil, Cetyl Ester, Propylene Glycol, Ceteareth-20, Glycyrrhiza Glabra (Licorice) Root Extract, Morus Nigra Leaf Extract, Hyaluronic Acid, Simmondsia Chinensis (Jojoba) Seed Oil, Caprylyl Glycol, Phenoxyethanol, Xanthan gum, Citric acid, Allantoin",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8966000075634/hydration-therapy-moisturizer-beaubliss"
+    },
+    {
+     "code": "0850054902047",
+     "product_name": "Face Moisturizer Unscented",
+     "brands": "HygieneLab",
+     "ingredients_text": "Water, Pentylene Glycol, Ethylhexyl Olivate, Polyglyceryl-2 Stearate, Glyceryl Stearate, Glycerin, Stearyl Alcohol, Caprylyl Glycol, Carbomer, Squalane, Caprylhydroxamic Acid, Xanthan Gum, Allantoin, Sclerotium Gum, Phytic Acid, Lecithin (Plant-Derived), Pullulan, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Aloe Barbadensis (Aloe Vera) Leaf Juice, Ceramide NP, Cholesterol, Ceramide AP, Phytosphingosine, Ceramide EOP",
+     "url": "https://world.openbeautyfacts.org/product/0850054902047/face-moisturizer-unscented-hygienelab"
+    },
+    {
+     "code": "8901030504112",
+     "product_name": "Patanjali Aloe Vera Cream",
+     "brands": "Patanjali",
+     "categories_tags": [
+      "en:Face and body moisturizer"
+     ],
+     "ingredients_text": "Aloe vera leaf juice (Aloe barbadensis), Almond seed oil (Prunus amygdalu:)0.5 g Lotus flower (Nelumbo nucifera)0.1 g CUcumber fruit extract (Cucumis sativus) 0.1 g 5.0 g, Lotus flower(Nelumbo nucifera)0.5g, Cucumber fruit extract(cucumis sativus)0.1g",
+     "url": "https://world.openbeautyfacts.org/product/8901030504112/patanjali-aloe-vera-cream"
+    },
+    {
+     "code": "8809562193326",
+     "product_name": "TXA Booster Shot Face and Eye Moisturizer",
+     "brands": "Arencia",
+     "ingredients_text": "Water, Glycerin, Tranexamic Acid, Propanediol, Methylpropanediol, 1,2-Hexanediol, Niacinamide, Butylene Glycol, Dipropylene Glycol, Silica, Ammonium Acryloyldimethyltaurate/VP Copolymer, Arginine, Carbomer, Ethylhexylglycerin, Adenosine, Cyanocobalamin, Decyl Glucoside, Sodium Phytate, Theobroma Cacao (Cocoa) Extract, Sclerotium Gum, Dextrin, Panthenol, Allantoin, Arisaema Amurense Extract, Polyglyceryl-10 Laurate, Punica Granatum Fruit Extract, Ethyl Ascorbyl Ether, Caprylic/Capric Triglyceride, Adansonia Digitata Seed Oil, Hydrogenated Lecithin, Ceramide NP, Glutathione, Copper Tripeptide-1, Acetyl Hexapeptide-8, Tripeptide-29, Ceramide NS, Ceramide AS, Ferulic Acid, Palmitoyl Pentapeptide-4, Palmitoyl Tetrapeptide-7, Palmitoyl Tripeptide-1, Ceramide AP, Ceramide EOP, Acetyl Hexapeptide-37, Palmitoyl Tripeptide-38, Palmitoyl Hexapeptide-12, Sodium Hyaluronate, sh-Oligopeptide-1",
+     "url": "https://world.openbeautyfacts.org/product/8809562193326/txa-booster-shot-face-and-eye-moisturizer-arencia"
+    },
+    {
+     "code": "8906087776024",
+     "product_name": "Oil-Free Daily Face Moisturizer with 1% Salicylic Acid",
+     "brands": "The Derma co.",
+     "ingredients_text": "Aqua, Caprylic/Capric Triglycerides, Cyclopentasiloxane, Sodium Polyacrylate, Dimethicone, Trideceth-6, PEG/PPG-18/18 Dimethicone, Glycerin, Salicylic Acid, Cetearyl Alcohol, Diethylhexyl Carbonate, Ceteareth-10 Phosphate, Saccharide Isomerate, Avena Sativa (Oat) Bran Extract, Carbomer, Cetyl Alcohol, Stearic Acid, Phenoxyethanol, Ethylhexylglycerin, Sodium Hyaluronate, Citric Acid, Sodium Citrate, Sodium Hydroxide, Butylated Hydroxy Toluene, Disodium EDTA",
+     "url": "https://world.openbeautyfacts.org/product/8906087776024/oil-free-daily-face-moisturizer-with-1-salicylic-acid-the-derma-co"
+    },
+    {
+     "code": "0884400052421",
+     "product_name": "Botanical Skin Cream",
+     "brands": "Meria",
+     "categories_tags": [
+      "en:body",
+      "en:face",
+      "en:facial-creams",
+      "en:body-creams",
+      "en:Moisturizers"
+     ],
+     "ingredients_text": "Water (Aqua), Butyrospermum Parkii (Shea) Butter, Glycerin, Mangifera Indica (Mango) Seed Butter, Niacinamide, Squalane, Shorea Stenoptera (Illipe) Seed Butter, Betaine, Glyceryl Stearate Citrate, Simmondsia Chinensis (Jojoba) Seed Oil, Sclerocarya Birrea (Marula) Seed Oil, Cetearyl Alcohol, Panthenol, Avena Sativa (Oat) Kernel Flour, Gluconolactone, Bakuchiol, Hyaluronic Acid, Tocopherol, Glycine Soja (Soybean) Oil, Sodium Benzoate, Sodium Phytate, Lactic Acid, Citric Acid, Calcium Gluconate, Pantolactone.",
+     "labels_tags": [
+      "en:Coconut-oil-free",
+      "en:Fragrance-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0884400052421/botanical-skin-cream-meria"
+    },
+    {
+     "code": "8436542361149",
+     "product_name": "Power Hyaluronic Intensive Moisturising Cream (Crema Hidratante Intensiva)",
+     "brands": "Skeyndor",
+     "categories_tags": [
+      "en:Cremas hidratantes",
+      "en:Face moisturizer"
+     ],
+     "ingredients_text": "AQUA [WATER], HYDROGENATED POLYISOBUTENE, C12-20 ACID PEG-8 ESTER, CAPRYLIC/CAPRIC TRIGLYCERIDE, CYCLOPENTASILOXANE, GLYCERIN, ISONONYL ISONONANOATE, HELIANTHUS ANNUUS [SUNFLOWER] SEED OIL UNSAPONIFIABLES, PEG-100 STEARATE, GLYCERYL STEARATE, ARACHIDYL ALCOHOL, BUTYROSPERMUM PARKII [SHEA] BUTTER, BEHENYL ALCOHOL, DIMETHICONE, PEG-40 HYDROGENATED CASTOR OIL, ARACHIDYL GLUCOSIDE, SODIUM HYALURONATE, XYLITYLGLUCOSIDE, PANTHENOL, TOCOPHERYL ACETATE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, GLYCERYL ACRYLATE/ACRYLIC ACID COPOLYMER, TRIETHANOLAMINE, ANHYDROXYLITOL, CYCLOHEXASILOXANE, XANTHAN GUM, DIMETHICONE/VINYL DIMETHICONE CROSSPOLYMER, XYLITOL, PEG-8, TOCOPHEROL, ASCORBYL PALMITATE, CITRIC ACID, ASCORBIC ACID, PHENOXYETHANOL, CHLORPHENESIN, O-CYMEN-5-OL, TETRAMETHYL ACETYLOCTAHYDRONAPHTHALENES, CITRUS LIMON [LEMON] PEEL OIL, LIMONENE, HEXAMETHYLINDANOPYRAN, BENZYL SALICYLATE, HEXYL CINNAMAL, ALPHA-ISOMETHYL IONONE, CITRUS AURANTIUM BERGAMIA [BERGAMOT] PEEL OIL, CITRONELLOL, HYDROXYCITRONELLAL, GERANYL ACETATE, LINALYL ACETATE, PARFUM [FRAGRANCE]",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8436542361149/power-hyaluronic-intensive-moisturising-cream-crema-hidratante-intensiva-skeyndor"
+    }
+   ]
+  },
+  "serum": {
+   "count": 70,
+   "products": [
+    {
+     "code": "3337875543248",
+     "product_name": "Vichy Minéral 89 Concentrado Fortificante y Reconstituyente",
+     "brands": "vichy",
+     "categories_tags": [
+      "en:Face serums",
+      "en:Hyaluronic acid serums",
+      "en:Skin care"
+     ],
+     "ingredients_text": "AQUA/WATER, PEG/PPG/POLYBUTYLENE GLYCOL-8/5/3 GLYCERIN, GLYCERIN, BUTYLENE GLYCOL, METHYL GLUCETH-20, CARBOMER, SODIUM HYALURONATE, PHENOXYETHANOL, CAPRYLYL GLYCOL, CITRIC ACID, BIOSACCHARIDE GUM-1, Code F.I.L.:B199024/1",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875543248/vichy-mineral-89-concentrado-fortificante-y-reconstituyente"
+    },
+    {
+     "code": "0071249377512",
+     "product_name": "Revitalift 1.5% Pure Hyaluronic Acid Serum for Face",
+     "brands": "L'Oréal Paris",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "909353 06 AQUA/WATER/ EAU, GLYCERIN, HYDROXYETHYLPIPERAZINE ETHANE SULFONIC ACID, SODIUM HYALURO - NATE, CITRIC ACID, DIPEPTIDE DIAMINOBUTY - ROYL BENZYLAMIDE DIACETATE, SECALE CEREALE SEED EXTRACT/RYE SEED EXTRACT, SODIUM ACETYLATED HYALURO - NATE, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, ASCORBYL GLUCOSIDE, CALCIUM PANTOTHENATE, CAPRYLYL GLYCOL, PEG-60 HYDROGENATED CASTOR OIL, PENTYLENE GLYCOL, CHLORPHENESIN",
+     "labels_tags": [
+      "en:fsc"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0071249377512/revitalift-1-5-pure-hyaluronic-acid-serum-for-face-l-oreal"
+    },
+    {
+     "code": "8683420170045",
+     "product_name": "SOHO N.Y.C. Anti-Aging No Rinse 2in1 Face Serum + Mask",
+     "brands": "SOHO N.Y.C",
+     "categories_tags": [
+      "en:face",
+      "en:face-masks",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Facial serums",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Aloe Barbadensis Leaf Extract, Alcohol Denat., Propylene Glycol, Polysorbate 20, Phenethyl Alcohol, Sesamum Indicum Seed Extract, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Triethanolamine, Cucumis Sativus Fruit Extract, Camellia Sinensis Leaf Extract, Spirulina Platensis Extract, Avocado Oil PEG-11 Esters, PEG-10 Olive Glycerides, Allantoin, Sodium Hyaluronate, Calendula Officinalis Flower Extract, Chamomilla Recutita Flower Extract, Panax Ginseng Root Extract, Tilia Cordata Flower Extract, Panthenol, Butylene Glycol, Menthol, Parfum, Tocopheryl Acetate, Biotin, Sodium PCA, Hydrolyzed Collagen, Potassium Sorbate, Sodium Benzoate, CI 19140, CI 14720, Alpha-Isomethyl Ionone, Benzyl Salicylate, Citronellol, Hexyl Cinnamal, Linalool.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8683420170045/soho-n-y-c-anti-aging-no-rinse-2in1-face-serum-mask"
+    },
+    {
+     "code": "3606000560833",
+     "product_name": "Hydrating Hyaluronic Acid Serum / Sérum Hidratante con Ácido Hialurónico",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:Face serums",
+      "en:open-beauty-facts",
+      "nl:Beauty",
+      "nl:Gezichtsserum",
+      "nl:Serum",
+      "nl:Skincare"
+     ],
+     "ingredients_text": "AQUA/WATER, GLYCERIN, CETEARYL ETHYLHEXANOATE, CETEARYL ALCOHOL, DIMETHICONE, SODIUM HYALURONATE, PANTHENOL, POLYACRYLATE CROSSPOLYMER-6, CERAMIDE NP, CERAMIDE AP, CERAMIDE EOP, CARBOMER, CETEARYL GLUCOSIDE, BEHENTRIMONIUM METHOSULFATE, SODIUM HYDROXIDE, SODIUM LAUROYL LACTYLATE, CHOLESTEROL, PHENOXYETHANOL, ISOPROPYL MYRISTATE, CAPRYLYL GLYCOL, CITRIC ACID, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, XANTHAN GUM, PHYTOSPHINGOSINE, ETHYLHEXYLGLYCERIN",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3606000560833/hydrating-hyaluronic-acid-serum-serum-hidratante-con-acido-hialuronico-cerave"
+    },
+    {
+     "code": "8800375070019",
+     "product_name": "epii face serum HPT6 Ultra Drop forte",
+     "brands": "epii",
+     "categories_tags": [
+      "en:Face serum"
+     ],
+     "ingredients_text": "WATER(AQUA), HYDROXYPROPYL TETRAHYDROPYRANTRIOL, PROPANEDIOL, DIPROPYLENE GLYCOL, VINYL DIMETHICONE, BUTYLENE GLYCOL, 1,2-HEXANEDIOL, ISONONYL ISONONANOATE, PANTHENOL, GLYCERIN, ECTOIN, GLYCERETH-26, MELATONIN, PALMITOYL TRIPEPTIDE-38, ALLANTOIN, CARNOSINE, ERGOTHIONEINE, CETEARYL OLIVATE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, SORBITAN OLIVATE, SODIUM ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER, TROMETHAMINE, ISOHEXADECANE, ETHYLHEXYLGLYCERIN, ADENOSINE, POLYSORBATE 80, HYDROXYPROPYL CYCLODEXTRIN, SORBITAN OLEATE",
+     "url": "https://world.openbeautyfacts.org/product/8800375070019/epii-face-serum-hpt6-ultra-drop-forte"
+    },
+    {
+     "code": "8714319214509",
+     "product_name": "ZARQA Sensitive Hydra Booster Ampoules 7-Day Treatment",
+     "brands": "ZARQA",
+     "categories_tags": [
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Facial serums",
+      "en:Skin care"
+     ],
+     "ingredients_text": "Aqua, Alcohol, Glycerin, Pentylene Glycol, Sodium Hyaluronate, Cistus Incanus Flower/Leaf/Stem Extract, Phenethyl Alcohol, Dipotassium Glycyrrhizate, Gynostemma Pentaphyllum Leaf/Stem Extract, Magnesium Chloride, Maris Sal, Decyl Glucoside, Glutamine, Lactic Acid, Citric Acid.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8714319214509/zarqa-sensitive-hydra-booster-ampoules-7-day-treatment"
+    },
+    {
+     "code": "5391510478775",
+     "product_name": "Hyaluronic Face Serum",
+     "brands": "ÁR OCEAN",
+     "categories_tags": [
+      "en:face"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Betaine, Ammonium Acryloyldimethyltaurate/VP Copolymer, Prunus Amygdalus Dulcis Oil, Helianthus Annuus Seed Oil, Phenoxyethanol, Propylene Glycol, Sodium Gluconate, Aloe Barbadensis Leaf Juice, Panthenol, Sodium Hyaluronate, Parfum, Ethylhexylglycerin, Maris Sal, Chondrus Crispus Extract, Tocopherol, Fucus Vesiculosus Extract, Laminaria Digitata Extract, Laminaria Hyperborea Extract, Potassium Sorbate, Sodium Benzoate, Limonene, Hexyl Cinnamal, Eugenol, Geraniol, Linalool, Citronellol, Benzyl Salicylate.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/5391510478775/hyaluronic-face-serum-ar-ocean"
+    },
+    {
+     "code": "0649558872600",
+     "product_name": "TruSkin Vitamin C Serum For Face, Topical Facial Serum With Hyaluronic Acid, Vitamin E",
+     "brands": "TruSkin",
+     "categories_tags": [
+      "pt:Cuidados com a pele",
+      "pt:Séruns"
+     ],
+     "ingredients_text": "Deionized Water, Vitamin C (Sodium Ascorbyl Phosphate), Witch Hazel (Hamamelis Virginiana), Aloe Barbadensis Leaf Juice, Jojoba Oil (Simmondsia Chinensis), Hyaluronic Acid, Vitamin E (Tocopheryl Acetate), Ferulic Acid, Phenoxyethanol, Ethylhexylglycerin.",
+     "labels_tags": [
+      "en:without-paraben",
+      "fr:non-comedogene",
+      "pt:Cruelty-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0649558872600/truskin-vitamin-c-serum-for-face-topical-facial-serum-with-hyaluronic-acid-vitamin-e"
+    },
+    {
+     "code": "3770036159047",
+     "product_name": "Botox-like Peptide Serum",
+     "brands": "Vassilena Cosmetics",
+     "categories_tags": [
+      "bg:Anti-age serum for face"
+     ],
+     "ingredients_text": "/ INCI: Aloe Barbadensis (Aloe) Leaf Juice*, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil*, Aqua/ Water, Pentylene Glycol, Cetearyl Alcohol, Sodium PCA, Isoamyl Laurate, Glyceryl Stearate Citrate, \r\nDipalmitoyl Hydroxyproline, Propanediol, Parfum/Fragrance, \r\nCaprylic/ Capric Triglyceride, Fragaria\r\n Ananassa (Strawberry) Seed Oil, \r\nVaccinium Myrtillus (Blueberry) Seed \r\nOil*, Xanthan Gum, Hexapeptide-11, \r\nPhytosterols, Ricinus Communis \r\n(Castor) Seed Oil*, Ascorbyl Palmitate\r\n, Hydrolyzed Hyaluronic Acid, \r\nPotassium Hydroxide, Sodium \r\nHyaluronate, Sodium Phytate, \r\nTocopherol, Leuconostoc/Radish Root \r\nFerment Filtrate, Ginkgo Biloba Leaf \r\nExtract, CI 77491 (Iron Oxides)**, Citric Acid, Sodium Benzoate, Potassium Sorbate, Glycolipids, Linalool***, Geraniol***, Citronellol***. *Ingredients from organic farming /**Pure mineral pigments / ***From natural essential oils. 99% Natural origin of total 20% Organic of total COSMOS NATURAL certified by ECOCERT Greenlife according to COSMOS Standard available at http://COSMOS ecocert.com DE PEPTIDSERUM MIT WIRKUNG. Ein hautstraffe hochwertigen Anti-Aging-Inhalts ein volleres Aussehen und m Antioxidantienreiches Heidelbee Extrakte schützen die Haut, Hyaluronsäure dabei helfen, Falt gereinigte Haut auftragen. FR / SÉRUM AUX PEPTIDES lissant, enrichi en ingrédients performance pour donner à vot rebondi et favoriser son élasticit myrtille riche en antioxydants et fournissent une véritable prote peptides et l'acide hyaluronique les rides. Appliquez le pro préalablement nettoyée. NL/BOTOX-LIKE PEPTIDE SE serum verrijkt met hood ingrediënten om de huid er volle elasticiteit te bevordere",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:no-gluten",
+      "en:vegan",
+      "bg:Natural"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3770036159047/botox-like-peptide-serum-vassilena-cosmetics"
+    },
+    {
+     "code": "2000000152355",
+     "product_name": "Banana Bright Vitamin C Serum",
+     "brands": "Ole Henriksen, OleHenriksen",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:serum"
+     ],
+     "ingredients_text": "AQUA/WATER/EAU, 3-O-ETHYL ASCORBIC ACID, NEOPENTYL GLYCOL DIHEPTANOATE, GLUCONOLACTONE, CETEARYL OLIVATE, SORBITAN OLIVATE, CITRUS AURANTIUM DULCIS (ORANGE) OIL, CITRUS AURANTIUM DULCIS (ORANGE) PEEL OIL, TRIETHYL CITRATE, CITRUS SINENSIS (ORANGE) FRUIT EXTRACT, HELIANTHUS ANNUUS (SUNFLOWER) SEED OIL, POTASSIUM HYDROXIDE, BETAINE, PANTHENOL, PHENOXYETHANOL, HYDROXYACETOPHENONE, AMINOMETHYL PROPANOL, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, GLUCONIC ACID, TOCOPHEROL, GLYCERIN, SUCCINOGLYCAN, PHYTIC ACID, MICA, SODIUM METABISULFITE, SODIUM HYALURONATE, HYALURONIC ACID, CARAMEL, DIPOTASSIUM GLYCYRRHIZATE, SODIUM POLYACRYLATE, PENTAERYTHRITYL TETRA-DI-T-BUTYL HYDROXYHYDROCINNAMATE, SODIUM PHYTATE, CITRUS LIMON (LEMON) FRUIT EXTRACT, ROSA CANINA FRUIT EXTRACT, HIPPOPHAE RHAMNOIDES EXTRACT, ASCORBIC ACID, LYCIUM BARBARUM FRUIT EXTRACT, CITRUS AURANTIUM DULCIS (ORANGE) FRUIT EXTRACT, LEUCONOSTOC/RADISH ROOT FERMENT FILTRATE, BETA-CARYOPHYLLENE, CITRAL, CITRUS AURANTIUM PEEL OIL, LIMONENE, LINALOOL, PINENE, TERPINOLENE, TITANIUM DIOXIDE (CI 77891), YELLOW 5 (CI 19140), RED 4 (CI 14700).",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:Cruelty-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/2000000152355/banana-bright-vitamin-c-serum-ole-henriksen"
+    },
+    {
+     "code": "7640183491009",
+     "product_name": "Cellular Night Repair Miracle Without Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Simmondsia Chinensis Seed Oil, Argania Spinosa Kernel Oil, Symphytum Officinale Callus Culture Extract, Isomalt, Lecithin, Helianthus Annuus Sprout Extract, Maltodextrin, Pistacia Lentiscus Gum, Lecithin, Glyceryl Caprylate, Caprate, Caprylic/Capric Triglyceride, Xylitol, Caprylyl Glycol, Ketoglutaric Acid, Sodium Hyaluronate, Aloe Barbadensis Leaf Extract, Aqua, Adansonia Digitata Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Rosa Canina Fruit Oil, Persea Gratissima Oil, Vitis Vinifera Seed Oil, Brassica Juncea Seed Oil, Carica Papaya Seed Oil, Melia Azadirachta Seed Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Best Ingredients Award Silver Winner",
+      "en:European Cosmetics Winner",
+      "en:Innovation Award Natural Products 1st Prize",
+      "en:Innovation Zone Best Ingredient Gold Winner",
+      "en:Most Innovative Raw Material 1st Prize"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183491009/cellular-night-repair-miracle-without-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490101",
+     "product_name": "Double Stem Cell Repair 11-in-1 Serum With Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Rosa Canina Fruit Oil, Simmondsia Chinensis Seed Oil, Argania Spinosa Kernel Oil, Saponaria Pumila Callus Culture Extract, Isomalt, Lecithin, Argania Spinosa Callus Culture Extract, Phytol, Melia Azadirachta Seed Oil, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Rosa Damascena Flower Water, Aqua, Persea Gratissima Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Olea Europaea Fruit Oil, Vitis Vinifera Seed Oil, Prunus Amygdalus Dulcis Oil, Citrus Aurantium Amara Flower Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Beauty Shortlist Mama & Baby Awards Best Stem Cell Serum Winner"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490101/double-stem-cell-repair-11-in-1-serum-with-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490651",
+     "product_name": "Double Stem Cell Repair 11-in-1 Serum Without Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Rosa Canina Fruit Oil, Simmondsia Chinensis Seed Oil, Argania Spinosa Kernel Oil, Saponaria Pumila Callus Culture Extract, Isomalt, Lecithin, Argania Spinosa Callus Culture Extract, Phytol, Melia Azadirachta Seed Oil, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Rosa Damascena Flower Water, Aqua, Persea Gratissima Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Olea Europaea Fruit Oil, Vitis Vinifera Seed Oil, Prunus Amygdalus Dulcis Oil",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Beauty Shortlist Mama & Baby Awards Best Stem Cell Serum Winner"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490651/double-stem-cell-repair-11-in-1-serum-without-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490330",
+     "product_name": "Advanced Repair 11-in-1 Serum With Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Simmondsia Chinensis Seed Oil, Rosa Canina Fruit Oil, Isomalt, Lecithin, Soy Isoflavones, Glycerin, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Argania Spinosa Kernel Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Aqua, Glycine Soja/Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Hydrogenated Castor Oil, Tocopherol, Citrus Aurantium Amara Flower Oil, Prunus Amygdalus Dulcis Oil, Vitis Vinifera Seed Oil, Olea Europaea Fruit Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Melia Azadirachta Seed Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Health Beauty & Wellness Awards Best European Organic Anti-Age Serum"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490330/advanced-repair-11-in-1-serum-with-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490637",
+     "product_name": "Advanced Repair 11-in-1 Serum Without Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Simmondsia Chinensis Seed Oil, Rosa Canina Fruit Oil, Sodium, Isomalt, Lecithin, Soy Isoflavones, Glycerin, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Argania Spinosa Kernel Oil, Stearoyl Lactylate, Cetyl Alcohol, Aqua, Glycine Soja/Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Hydrogenated Castor Oil, Tocopherol, Prunus Amygdalus Dulcis Oil, Vitis Vinifera Seed Oil, Olea Europaea Fruit Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Melia Azadirachta Seed Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Health Beauty & Wellness Awards Best European Organic Anti-Age Serum"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490637/advanced-repair-11-in-1-serum-without-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490613",
+     "product_name": "Time Response 11-in-1 Serum With Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Argania Spinosa Kernel Oil, Simmondsia Chinensis Seed Oil, Coenochloris Signiensis Extract, Lecithin, Vitex Agnus-Castus Fruit Extract, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Rosa Canina Fruit Oil, Rosa Damascena Flower Water, Aqua, Tocopherol, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Melia Azadirachta Seed Oil, Prunus Amygdalus Dulcis Oil, Vitis Vinifera Seed Oil, Hydrogenated Castor Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annuus Seed Oil, Olea Europaea (Olive) Fruit Oil, Pinus Sylvestris Leaf Oil, Cymbopogon Citratus Leaf Oil, Lavandula Angustifolia Oil, Plumeria Alba Flower Extract.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Mama & Baby Awards Editors Choice Winner"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490613/time-response-11-in-1-serum-with-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490583",
+     "product_name": "Time Response 11-in-1 Serum Without Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Argania Spinosa Kernel Oil, Simmondsia Chinensis Seed Oil, Coenochloris Signiensis Extract, Lecithin, Vitex Agnus-Castus Fruit Extract, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Rosa Canina Fruit Oil, Rosa Damascena Flower Water, Aqua, Tocopherol, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Melia Azadirachta Seed Oil, Prunus Amygdalus Dulcis Oil, Vitis Vinifera Seed Oil, Hydrogenated Castor Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annuus Seed Oil, Olea Europaea Fruit Oil",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Mama & Baby Awards Editors Choice Winner"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490583/time-response-11-in-1-serum-without-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490118",
+     "product_name": "Hydration Pro Serum (24hour Hydration) With Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Rosa Canina Fruit Oil, Simmondsia Chinensis Seed Oil, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Melia Azadirachta Seed Oil, Tocopherol, Curcuma Longa Root Extract, Aqua, Argania Spinosa Kernel Oil, Persea Gratissima Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Carica Papaya Seed Oil, Vitis Vinifera Seed Oil, Melaleuca Alternifolia Leaf Oil, Citrus Aurantium Bergamia Peel Oil, Boswellia Carterii Oil, Cymbopogon Citratus Leaf Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490118/hydration-pro-serum-24hour-hydration-with-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490620",
+     "product_name": "Hydration Pro Serum (24hour Hydration) Without Essential Oil",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum"
+     ],
+     "ingredients_text": "Rosa Canina Fruit Oil, Simmondsia Chinensis Seed Oil, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Melia Azadirachta Seed Oil, Tocopherol, Curcuma Longa Root Extract, Aqua, Argania Spinosa Kernel Oil, Persea Gratissima Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Carica Papaya Seed Oil, Vitis Vinifera Seed Oil, Melaleuca Alternifolia Leaf Oil",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490620/hydration-pro-serum-24hour-hydration-without-essential-oil-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490712",
+     "product_name": "Ultra Sensitive",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face oil",
+      "en:Oil-based serum"
+     ],
+     "ingredients_text": "Carica Papaya Seed Oil, Rosa Canina Fruit Oil, Argania Spinosa Kernel Oil, Brassica Juncea Seed Oil, Persea Gratissima Oil, Vitis Vinifera Seed Oil, Rhododendron Ferrugineum Extract, Glycerin, Opuntia Ficus-Indica Stem Extract, Officinalis Leaf Extract, Helianthus Annus Seed Oil,  Glycerin, Tocopherol, Melia Azadirachta Seed Oil, Melaleuca Alternifolia Leaf",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural",
+      "en:Global Green Beauty Awards Gold Winner"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490712/ultra-sensitive-swiss-toniq-geneva"
+    },
+    {
+     "code": "7640183490859",
+     "product_name": "Age Defence Men's Serum",
+     "brands": "Swiss Toniq Geneva",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:Face serum",
+      "en:Men serum"
+     ],
+     "ingredients_text": "Simmondsia Chinensis Seed Oil, Rosa Canina Fruit Oil, , Isomalt, Lecithin, Soy Isoflavones, Glycerin, Wine, Caesalpinia Spinosa Gum, Maltodextrin, Aloe Barbadensis Leaf Extract, Argania Spinosa Kernel Oil, Vitis Vinifera Seed Oil, Sodium Stearoyl Lactylate, Cetyl Alcohol, Aqua, Glycine Soja/Glycine Soja (Soybean) Sterols, Glycerin, Sodium Carboxymethyl Betaglucan, Sodium Lactate, Carnosine, Lactic Acid, Citrus Aurantium Amara Flower Oil, Rosmarinus Officinalis Leaf Extract, Helianthus Annus Seed Oil, Melia Azadirachta Seed Oil, Pinus Sylvestris Leaf Oil, Santalum Spicatum Wood Oil, Salvia Sclarea Oil, Cinnamomum Zeylanicum Leaf Oil, Cinnamomum Zeylanicum Bark Oil, Elettaria Cardamomum Seed Oil.",
+     "labels_tags": [
+      "en:organic",
+      "en:100-natural"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7640183490859/age-defence-men-s-serum-swiss-toniq-geneva"
+    },
+    {
+     "code": "8909106030534",
+     "product_name": "Glow & Lovely Re-New Bright Advanced Multi Vitamin Serum in Cream",
+     "brands": "Glow & Lovely, Hindustan Unilever Limited (HUL)",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams"
+     ],
+     "ingredients_text": "WATER, PALMITIC ACID & STEARIC ACID, NIACINAMIDE, GLYCERIN, DIMETHICONE, ETHYLHEXYL METHOXYCINNAMATE, BUTYL METHOXYDIBENZOYLMETHANE, TITANIUM DIOXIDE, SODIUM ASCORBYL PHOSPHATE, ISOPROPYL MYRISTATE, TOCOPHERYL ACETATE, ALLANTOIN, PYRIDOXINE HYDROCHLORIDE, CETYL ALCOHOL, TITANIUM DIOXIDE & ALUMINUM HYDROXIDE & STEARIC ACID, PHENOXYETHANOL, METHYLPARABEN, PROPYLPARABEN, POTASSIUM HYDROXIDE, DISODIUM EDTA, PERFUME, ALPHA-ISOMETHYL IONONE, BENZYL SALICYLATE, BUTYLPHENYL METHYLPROPIONAL, CITRONELLOL, GERNANIOL, HEXYL CINNAMAL, COUMARIN, CINNAMYL ALCOHOL, LIMONENE, LINALOOL.",
+     "url": "https://world.openbeautyfacts.org/product/8909106030534/glow-lovely-re-new-bright-advanced-multi-vitamin-serum-in-cream"
+    },
+    {
+     "code": "3600542433266",
+     "product_name": "Brightening serum",
+     "brands": "Garnier",
+     "categories_tags": [
+      "en:Face serum"
+     ],
+     "ingredients_text": "WATER, GLYCERIN, ALCOHOL DENAT., DIPROPYLENE GLYCOL, BUTYLENE GLYCOL, NIACINAMIDE, PEG/PPG/POLYBUTYLENE GLYCOL-8/5/3 SODIUM GLYCERIN, HYDROXYETHYLPIPERAZINE ETHANE SULFONIC ACID, ISONONYL ISONONANOATE, ASCORBYL GLUCOSIDE, CITRUS LIMON FRUIT EXTRACT / LEMON FRUIT EXTRACT, POTASSIUM HYDROXIDE, 2-MERCAPTONICOTINOYL GLYCINE, HYALURONATE, SODIUM THIOSULFATE, SILICA, ADENOSINE, PHENYLETHYL RESORCINOL, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, HYDROGENATED LECITHIN, CAPRYLYL GLYCOL, TETRASODIUM GLUTAMATE DIACETATE, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, XANTHAN GUM, TOCOPHERYL ACETATE, SALICYLIC ACID, CHLORPHENESIN, CI 15510 / ORANGE 4, CI 19140/YELLOW 5, LINALOOL, GERANIOL, LIMONENE, PARFUM/FRAGRANCE. (F.I.L. Z70046241/1).",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:Cruelty Free International"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3600542433266/brightening-serum-garnier"
+    },
+    {
+     "code": "4066447097795",
+     "product_name": "Hydrostay Silky Serum Foundation",
+     "brands": "dm, trend it up",
+     "categories_tags": [
+      "en:makeup",
+      "en:face-makeup"
+     ],
+     "ingredients_text": "Aqua, Dimethicone, Talc, PEG-10 Dimethicone, C13-15 Alkane, Titanium Dioxide (Nano), Trimethylsiloxysilicate, Undecane, C12-15 Alkyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Glycerin, Tridecane, Cetyl PEG/PPG-10/1 Dimethicone, Silica, Tocopheryl Acetate, Sodium Hyaluronate, Panthenol, Niacinamide, Pyridoxine HCl, Thiamine HCl, Calcium Pantothenate, Sodium Chloride, Sodium Ascorbate, Biotin, Disteardimonium Hectorite, Hydrogen Dimethicone, Propylene Carbonate, Sodium Phytate, Polyhydroxystearic Acid, Polysorbate 20, Aluminium Hydroxide, Phenoxyethanol, Ethylhexylglycerin, Parfum [+/- CI 77891, CI 77491, CI 77492, CI 77499]",
+     "url": "https://world.openbeautyfacts.org/product/4066447097795/hydrostay-silky-serum-foundation-trend-it-up"
+    },
+    {
+     "code": "5600829361099",
+     "product_name": "Pro-Aging Essential Face Serum (30 ml)",
+     "brands": "TandheM, TandheM Neurocosmetics",
+     "categories_tags": [
+      "en:Face serums",
+      "en:Moisturisers"
+     ],
+     "ingredients_text": "AQUA, ARGANIA SPINOSA KERNEL OIL,\r\nCAPRYLIC/CAPRIC TRIGLYCERIDE, SODIUM PCA,\r\nHYDROGENATED ETHYLHEXYL OLIVATE, CETEARYL\r\nOLIVATE, SORBITAN OLIVATE, CETEARYL ALCOHOL,\r\nHYDROLYZED SOY PROTEIN, CETYL PALMITATE,\r\nBAKUCHIOL, SORBITAN PALMITATE, SODIUM\r\nBENZOATE, SODIUM ACRYLATES COPOLYMER,\r\nPARFUM, SORBITAN OLEATE, HYDROGENATED OLIVE\r\nOIL UNSAPONIFIABLES, POTASSIUM SORBATE,\r\nHELIANTHUS ANNUUS SEED OIL, TOCOPHEROL,\r\nPHENOXYETHANOL, LECITHIN, SODIUM\r\nHYALURONATE, BENZYL SALICYLATE, CITRONELLOL,\r\nHEXYL CINNAMAL, HYDROXYCITRONELLAL, LIMONENE,\r\nLINALOOL",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:european-vegetarian-union",
+      "en:v-label-international",
+      "en:vegan",
+      "en:v-label-international-vegan",
+      "en:v-label-international-vegetarian",
+      "en:Cruelty-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/5600829361099/pro-aging-essential-face-serum-30-ml-tandhem-neurocosmetics"
+    },
+    {
+     "code": "4262351040364",
+     "product_name": "ASTAXANTHIN SPIRULINA INSTANT RECOVERY EYE CREAM",
+     "brands": "caremare",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:anti-wrinkles-creams",
+      "en:day-and-night-creams",
+      "en:day-creams",
+      "de:Augencreme",
+      "de:Serum"
+     ],
+     "ingredients_text": "ALOE BARBADENSIS LEAF JUICE*, AQUA, CAPRYLIC/CAPRIC TRIGLYCERIDE, PENTYLENE GLYCOL, GLYCERIN, GLYCERYL STEARATE, SIMMONDSIA CHINENSIS SEED OIL, POLYGLYCERYL-6 STEARATE, CETYL ALCOHOL, ASCORBYL GLUCOSIDE, XANTHAN GUM, BUTYROSPERMUM PARKII BUTTER, PASSIFLORA INCARNATA SEED OIL, ARGININE, POLYGLYCERYL-6 BEHENATE, SODIUM PHYTATE, SODIUM HYALURONATE, SODIUM CITRATE, CITRIC ACID, LEMONGRASS OIL, SANTALUM ALBUM WOOD OIL, CITRAL, SANTALOL, SPIRULINA PLATENSIS EXTRACT, TREHALOSE, HAEMATOCOCCUS PLUVIALIS EXTRACT, *aus kontrolliert biologischem Anbau",
+     "labels_tags": [
+      "en:organic",
+      "de:Cosmos",
+      "de:Dermatest sehr gut",
+      "de:Naturkosmetik"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4262351040364/astaxanthin-spirulina-instant-recovery-eye-cream-caremare"
+    },
+    {
+     "code": "4262351040340",
+     "product_name": "caremare Hyaluron Rhodophyta Hydra Glow Boster Serum",
+     "brands": "caremare",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products"
+     ],
+     "ingredients_text": "ALOE BARBADENSIS LEAF JUICE*, PROPANEDIOL, GLYCERIN, PENTYLENE GLYCOL, BETAINE, AQUA, SODIUM HYALURONATE, SUCROSE, HYDROLYZED RHODOPHYCEAE EXTRACT, POTASSIUM LACTATE, SODIUM CITRATE, LACTIC ACID, SODIUM HYDROXIDE, CITRIC ACID, SPIRULINA PLATENSIS EXTRACT, TREHALOSE, *aus kontrolliert biologischem Anbau",
+     "labels_tags": [
+      "en:organic",
+      "de:Cosmos",
+      "de:Dermatest sehr gut",
+      "de:Naturkosmetik"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4262351040340/caremare-hyaluron-rhodophyta-hydra-glow-boster-serum"
+    },
+    {
+     "code": "2000000157870",
+     "product_name": "Serenité",
+     "brands": "Sostenica",
+     "categories_tags": [
+      "en:Face serums"
+     ],
+     "ingredients_text": "Aqua, Rosa Damascena, Cetearyl Olivate, Benzyl Alcohol",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/2000000157870/serenite-sostenica"
+    },
+    {
+     "code": "5061087560738",
+     "product_name": "Starter retinol serum",
+     "brands": "The Inkey List",
+     "categories_tags": [
+      "en:face",
+      "en:facial-creams",
+      "en:anti-aging-face-care-products",
+      "en:anti-wrinkles-creams",
+      "nl:Serum"
+     ],
+     "ingredients_text": "1% GRANACTIVE RETINOID PRO, 0.01% RETINAL, 0,2% SYMRELIEF 100, WATER, GLYCERIN, DICAPRYLYL CARBONATE, PROPANEDIOL, CANDELILLA/ JOJOBA/RICE BRAN POLYGLYCERYL-3 ESTERS, GLYCERYL STEARATE, CETYL ALCOHOL, CYCLODEXTRIN, GLYCERYL BEHENATE, PHENOXYETHANOL, HYDROXYETHYL ACRYLATE/ SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER, SODIUM STEAROYL LACTYLATE, CETEARYL ALCOHOL, SQUALANE, PHOSPHOLIPIDS, XANTHAN GUM, BISABOLOL, GLYCINE SOJA (SOYBEAN) OIL, POLYSORBATE 60, ETHYLHEXYLGLYCERIN, SODIUM PHYTATE, GLUCOSYLRUTIN, HYDROXYPINACOLONE RETINOATE, CAPRYLIC/ CAPRIC TRIGLYCERIDE, GLYCOLIPIDS, CITRIC ACID, SORBITAN ISOSTEARATE, POLYSORBATE 80, GLYCINE SOJA (SOYBEAN) STEROLS, RETINAL, SUCROSE LAURATE, TOCOPHEROL, ZINGIBER OFFICINALE (GINGER) \nROOT EXTRACT, 1,2-HEXANEDIOL, HYDROXYACETOPHENONE, INULIN LAURYL CARBAMATE",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:without-perfume",
+      "nl:Cruelty free international"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/5061087560738/starter-retinol-serum-the-inkey-list"
+    },
+    {
+     "code": "9300607563115",
+     "product_name": "Neutrogena Hydro Boost Hyaluronic Acid Face Serum 30mL",
+     "brands": "Neutrogena",
+     "ingredients_text": "Water, Glycerin, Butylene Glycol, Panthenol, Pentylene Glycol, Phenoxyethanol, Chlorphenesin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Trehalose, Xylitylglucoside, Sodium Hyaluronate, Anhydroxylitol, Disodium EDTA, Sodium Hydroxide, Yeast Extract, Xylitol, Hydrolyzed Hyaluronic Acid, Caprylyl Glycol, Carrageenan, CI 77007, Agar, Potassium Chloride, CI 77891, Mica, Xanthan Gum",
+     "url": "https://world.openbeautyfacts.org/product/9300607563115/neutrogena-hydro-boost-hyaluronic-acid-face-serum-30ml"
+    }
+   ]
+  },
+  "sunscreen": {
+   "count": 279,
+   "products": [
+    {
+     "code": "3662361002146",
+     "product_name": "SVR Spray Sun Secure SPF 50+",
+     "brands": "SVR",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "WATER, DICAPRYLYL ETHER, DIISOPROPYL ADIPATE, DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE, ETHYLHEXYL TRIAZONE, C12-15 ALKYL BENZOATE, BIS - ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE, DIETHYLHEXYL BUTAMIDO TRIAZONE, SILICA, BEHENETH-25, PROPANEDIOL, PENTYLENE GLYCOL, ACRYLATES/C12-22 ALKYL METHACRYLATE COPOLYMER, HYDROGENATED VEGETABLE OIL, NIACINAMIDE, CETEARYL ALCOHOL, POLYESTER-7, COCO-GLUCOSIDE, MICROCRYSTALLINE CELLULOSE, NEOPENTYL GLYCOL DIHEPTANOATE, PARFUM (FRAGRANCE), 1,2-HEXANEDIOL, CAPRYLYL GLYCOL, GLYCERIN, ARGININE, CITRIC ACID, TOCOPHEROL, CELLULOSE GUM, HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER, DISODIUM LAURYL SULFOSUCCINATE, GLYCINE SOJA (SOYBEAN) OIL, LECITHIN, POLYSORBATE 60, SORBITAN ISOSTEARATE, LEPIDIUM SATIVUM SPROUT EXTRACT",
+     "url": "https://world.openbeautyfacts.org/product/3662361002146/svr-spray-sun-secure-spf-50"
+    },
+    {
+     "code": "3337875917407",
+     "product_name": "La Roche-Posay Anthelios UVMune 400 Fluido Antimanchas SPF 50+",
+     "brands": "La Roche-Posay",
+     "categories_tags": [
+      "en:face",
+      "en:suncare",
+      "en:facial-creams",
+      "en:in-sun-protections",
+      "en:sunscreen",
+      "en:facial-sunscreens"
+     ],
+     "ingredients_text": "Aqua, Alcohol Denat., Silica, Diisopropyl Adipate, Diisopropyl Sebacate, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Dicaprylyl Carbonate, Glycerin, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Diethylamino Hydroxybenzoyl Hexyl Benzoate, C12-15 Alkyl Benzoate, Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate, Perlite, Drometrizole Trisiloxane, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Citric Acid, Disodium Phosphate, Hydroxyacetophenone, Hydroxyethylcellulose, 2-Mercaptonicotinoyl Glycine, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Pentylene Glycol, Polysorbate 60, Sodium Phosphate, Sodium Thiosulfate, Terephthalylidene Dicamphor Sulfonic Acid, Tocopherol, Triethanolamine, Trisodium Ethylenediamine Disuccinate",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3337875917407/la-roche-posay-anthelios-uvmune-400-fluido-antimanchas-spf-50"
+    },
+    {
+     "code": "8809576261592",
+     "product_name": "centella sun cream",
+     "brands": "Skin1004",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen",
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "Water, Dibutyl Adipate, Propanediol, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Polymethylsilsesquioxane, Ethylhexyl Triazone, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, Niacinamide, Coco-Caprylate/Caprate, Caprylyl Methicone, Diethylhexyl Butamido Triazone, Glycerin, 1,2-Hexanediol, Butylene Glycol, Centella Asiatica Extract, Betula Platyphylla Japonica Bark Extract, Ginkgo Biloba Leaf Extract, Camellia Sinensis Leaf Extract, Triticum Vulgare Sprout Extract, Medicago Sativa Extract, Brassica Oleracea Italica Sprout Extract, Eruca Sativa Leaf Extract, Camellia Japonica Leaf Extract, Sodium Hyaluronate, Behenyl Alcohol, Poly C10-30 Alkyl Acrylate, Polyglyceryl-3 Methylglucose Distearate, Decyl Glucoside, Tromethamine, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Stearoyl Glutamate, Polyacrylate Crosspolymer-6, Adenosine, Xanthan Gum, T-Butyl Alcohol, Tocopherol, Hydrolyzed Hyaluronic Acid, Inositol, Hyaluronic Acid, Pentylene Glycol, Ethylhexylglycerin",
+     "url": "https://world.openbeautyfacts.org/product/8809576261592/centella-sun-cream-skin1004"
+    },
+    {
+     "code": "8710444220828",
+     "product_name": "50 SPF Sunspray",
+     "brands": "Zenova suncare",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, C12-15 Alkyl Benzoate, Glycerin, Ethylhexyl Triazone, Octocrylene, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, 1,2-Hexanediol, Diethylhexyl Butamido Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Phenylbenzimidazole Sulfonic Acid, Microcrystalline Cellulose, Cellulose Gum, Cetyl Alcohol, Sodium Stearoyl Glutamate, Sodium Chloride, Glyceryl Stearate, Parfum, Xanthan Gum, Tocopheryl Acetate, Tocopherol, Helianthus Annuus Seed Oil, Ethylhexylglycerin, Caprylyl Glycol, Decylene Glycol, Piroctone Olamine, Tetrasodium Iminodisuccinate, Sodium Hydroxide",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8710444220828/50-spf-sunspray-zenova-suncare"
+    },
+    {
+     "code": "3337875917872",
+     "product_name": "Anthelios UVMUNE 400, Face & Body hydrating milk",
+     "brands": "LA ROCHE-POSAY",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "WATER, ISOPROPYL PALMITATE, ACOHOL DENAT, BUTYL METHOXYDIBENZOYLMETHANE, ETHYLHEXYL TRIAZONE, BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE, GLYCERIN, PROPANEDIOL, DICAPRYLYL ETHER, TRIETHANOLAMINE,  PHENYLBENZIMIDAZOLE SULFONIC ACID, DIISOPROPYL ADIPATE, DIISOPROPYL SEBACATE, DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE OXIDIZED CHACETATE COPERNICIA CERIFERA CERA/CARNAUBA WAX DE CARNAUBA METHOXYPROPYLAMINO CYCLOHEXENYLIDENE • Tout ce qu'il faut savol HOYETHYLCYANOACETATE PENTYLENE GLYCOL C12-22 ALKYL All you need to know TEHYDROXYETHYLACRYLATE COPOLYMER ACRYLATES COPOLYMER ATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER BUTYROSPERMUM BUTTER/SHEA BUTTER CAPRYLYL GLYCOL CITRIC ACID MERIZOLE TRISILOXANE HYDROXYETHYLCELLULOSE : ALDENE DICAMPHOR SULFONIC ACID TOCOPHEROL TRISODIUM ENE DISUCCINATE XANTHAN GUM",
+     "labels_tags": [
+      "en:Long UVA",
+      "en:PA++++",
+      "en:SPF 50+",
+      "en:UVA",
+      "en:UVB"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3337875917872/anthelios-uvmune-400-face-body-hydrating-milk-la-roche-posay"
+    },
+    {
+     "code": "0086800870258",
+     "product_name": "sport face oil-free lotion sunscreen 70",
+     "brands": "Neutrogena",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "Avobenzone 3%, homosalate 15%, octisalate 5%, octocylene 10%",
+     "url": "https://world.openbeautyfacts.org/product/0086800870258/sport-face-oil-free-lotion-sunscreen-70-neutrogena"
+    },
+    {
+     "code": "8906087775713",
+     "product_name": "derma aqua gel sunscreen",
+     "brands": "The derma co.",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, C12-15 Alkyl Benzoate, Ethylhexyl Methoxycinnamate, Dimethicone, Sodium Acrylates Copolymer, Butyl Methoxydibenzoylmethane, Hyaluronic Acid, Glycerin, Benzophenone-3, 1,3-Butylene Glycol, Phenoxyethanol, Lecithin, Aloe Barbadensis (Aloe Vera) Leaf Juice, Xylitol, Glucose, Sodium Levulinate, Phospholipids, Propylene Glycol, Ethoxydiglycol, Anhydroxylitol, Oxothiazolidine, Helianthus Annuus (Sunflower) Seed Oil, Glyceryl Stearate, Allantoin, D-Alpha Tocopheryl Acetate, Phoenix Dactylifera Extract, Vaccinum Sect. Cyanococcus (Blueberry) Fruit Extract , Citrus Paradisi (Grapefruit) Extract, Zinc Oxide, Cyclopentasiloxane, PEG-10 Dimethicone, E-Ascorbic Acid, C9-12 Alkane, Hydrogen Dimethicone, Titanium Dioxide, Aluminum Hydroxide, Polyhydroxystearic Acid",
+     "labels_tags": [
+      "en:1% hyaluronic acid sunscreen aqua gel"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/8906087775713/derma-aqua-gel-sunscreen-the-derma-co"
+    },
+    {
+     "code": "8901012185209",
+     "product_name": "Neutrogena sunscreen",
+     "brands": "",
+     "categories_tags": [],
+     "ingredients_text": "Water, Homosalate cyte QOctocrylene, Butyl TE Ethy heyy, rene/Acrylates Copolymer, Potassium Cetyl hosp IC sivceryl Stearate, PEG-100 Stearate, Dimethicone Cont Bees, etyl Dimethicone, Phenoxyethanol, Ethylhexylglycerin 4A Methicg, polyacrylate, Behenyl Alcohol, Xanthan Gum, Chom | Acrylates/C12-22 Alkyl Methacrylate Copolymer Dimeticong Crosspolymer, Ethylhexyl Stearate, Fragrance, Disodium mL EG-10e \\iethylparaben, Propylparaben, BHT, Chlorhexidine Digluconat cihylparaben, Trideceth-6, Diethylhexyl 2,6-Naphthalate.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8901012185209/neutrogena-sunscreen"
+    },
+    {
+     "code": "3606000642669",
+     "product_name": "Invisible Mineral Sunscreen SPF 50 Face",
+     "brands": "CeraVe",
+     "categories_tags": [
+      "en:face",
+      "en:suncare",
+      "en:facial-creams",
+      "en:in-sun-protections",
+      "en:sunscreen",
+      "en:facial-sunscreens",
+      "en:Sun protection"
+     ],
+     "ingredients_text": "Titanium Dioxide 2.66%, Zinc Oxide 15.35%, Water, C15-19 Alkane, Glycerin, Dicaprylyl Carbonate, Niacinamide, Propanediol, Cetearyl Isononanoate, Polyhydroxystearic Acid, Dimethicone, Ethylhexyl Methoxycrylene, Cellulose, Triethylhexanoin, Isohexadecane, Triethoxycaprylylsilane, Steareth-20, Silica, Steareth-2, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Glyceryl Stearate, Cetearyl Alcohol, Behentrimonium Methosulfate, Triethyl Citrate, Sodium Lauroyl Lactylate, Cholesterol, Aluminum Stearate, Alumina, Chlorphenesin, Tocopherol, Hydroxyacetophenone, Caprylyl Glycol, Caprylic/Capric Triglyceride, Citric Acid, Diethylhexyl Syringylidenemalonate, Panthenol, Xanthan Gum, Phytosphingosine, Polysorbate 20, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Benzoic Acid",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3606000642669/invisible-mineral-sunscreen-spf-50-face-cerave"
+    },
+    {
+     "code": "4005900695826",
+     "product_name": "Nivea Sun Protect & Dry Touch SPF50, UVA 4 Stars",
+     "brands": "Nivea",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Alcohol Denat., Butylene Glycol Dicaprylate/Dicaprate, C12-15 Alkyl Benzoate, Caprylic/Capric Triglyceride, Dibutyl Adipate, Dicaprylyl Carbonate, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Ethylhexyl Triazone, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Acrylates/Octylacrylamide Copolymer, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Glycerin, Tocopherol, Aqua, Limonene, Linalool, Benzyl Alcohol, Alpha-Isomethyl Ionone, Citronellol, Geraniol, Ethyl Benzoate, Methyl Benzoate, Parfum.",
+     "url": "https://world.openbeautyfacts.org/product/4005900695826/nivea-sun-protect-dry-touch-spf50-uva-4-stars"
+    },
+    {
+     "code": "7340191125582",
+     "product_name": "Kids Water Resistant Sun Spray, SPF50",
+     "brands": "Änglamark",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Dibutyl Adipate, Aloe Barbadensis Leaf Extract, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Dicaprylyl Ether, Propylheptyl Caprylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Oryza Sativa (Rice) Bran Wax, Diethylhexyl Butamido Triazone, Hydrogenated Dimer Dilinoleyl/ Dimethylcarbonate Copolymer, Hydrogenated Castor Oil, Microcrystalline Cellulose, Glyceryl Stearate, Acrylates/ C12-22 Alkyl Methacrylate Copolymer, Glycerin, Disodium Cetearyl Sulfosuccinate, Phenoxyethanol, Undecane, Tridecane, Cellulose Gum, Ethylhexylglycerin, Caprylyl Glycol, Arginine, Tocopherol, Citric Acid, Tocopheryl Acetate, Coco-Glucoside, Sorbic Acid, Acacia Senegal Gum, Xanthan Gum, Disodium Lauryl Sulfosuccinate.",
+     "url": "https://world.openbeautyfacts.org/product/7340191125582/kids-water-resistant-sun-spray-spf50-anglamark"
+    },
+    {
+     "code": "3606000514959",
+     "product_name": "Hydrating mineral sunscreen spf50",
+     "brands": "CeraVe",
+     "ingredients_text": "Titanium dioxide 9%. Zinc oxide 7%, water, glycerin, C12-15 alkyl benzoate, dimethicone, isododecane, styrene/acrylates copolymer, glyceryl stearate, butyloctyl salicylate, dicaprylyl carbonate, propanediol, stearic acid, aluminum hydroxide, PEG-100 stearate, sorbitan stearate, niacinamide, PEG-8 laurate, ceramide NP, ceramide AP, ceramide EOP, sorbitan isostearate, carbomer, cetearyl alcohol, ceteareth-20, triethoxycaprylylsilane, dimethiconol, sodium citrate, sodium lauroyl lactylate, sodium dodecylbenzenesulfonate, myristic acid, sodium hyaluronate, cholesterol, palmitic acid, phenoxyethanol, chlorphenesin, tocopherol, hydroxyethyl acrylate/sodium acryloyldimethyltaurate copolymer, caprylyl glycol, citric acid, panthenol, xanthan gum, phytosphingosine, polyhydroxystearic acid, polysorbate 60, ethylhexylglycerin",
+     "url": "https://world.openbeautyfacts.org/product/3606000514959/hydrating-mineral-sunscreen-spf50-cerave"
+    },
+    {
+     "code": "3574661373577",
+     "product_name": "Sonnenspray 30",
+     "brands": "Piz Bruin",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Octocrylene, C12-15 Alkyl Benzoate, Ethylhexyl Salicylate, Butyl Methoxydibenzoylmethane, Butylene Glycol, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Isopropyl Isostearate, Triacontanyl PVP, Glyceryl Stearate, PEG-100 Stearate Acetyl Hexapeptide-1, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tribehenin, Caprylyl Glycol, Potassium Cetyl Phosphate, Aluminum Starch Octenylsuccinate, Disodium EDTA, Sodium Hydroxide, Tocopheryl Acetate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Phenoxyethanol, Potassium Sorbate, Parfum. [PR-018283] 2021 Johnson & Johnson SBF 27100 Val de Reuil, France Made in France 270 150mle DIFFERENZIAL SMALTIMENTO 回 SCANNERIZZAN",
+     "url": "https://world.openbeautyfacts.org/product/3574661373577/sonnenspray-30-piz-bruin"
+    },
+    {
+     "code": "0859871004453",
+     "product_name": "Zinc Oxide 23.4% Sunscreen SPF 50",
+     "brands": "Thinkkids",
+     "categories_tags": [
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Purified Water, Caprylic/Capric Triglyceride, Polyglyceryl-4 Isostearate, Glycerin, Hydrogenated Glyceryl Abietate, Cetyl Dimethicone, Sorbitan Sesquioleate, Magnesium Sulfate, Tocopherol, Sodium Hyaluronate, Helianthus Annuus (Sunflower) Seed Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Olea Europaea (Olive) Fruit Oil, Citrus Paradisi (Grapefruit) Seed Oil, Vaccinium Macrocarpon (Cranberry) Seed Oil, Rubus Idaeus (Raspberry) Seed Oil, Carica Papaya (Papaya) Fruit Extract, Hydrogenated Castor Oil, Caprylhydroxamic Acid, Triethoxycaprylylsilane, Glyceryl Caprylate, Natural Fragrance Oil",
+     "url": "https://world.openbeautyfacts.org/product/0859871004453/zinc-oxide-23-4-sunscreen-spf-50-thinkkids"
+    },
+    {
+     "code": "0075486085025",
+     "product_name": "Sheer Touch Oil-free Sunscreen Lotion 30 SPF",
+     "brands": "Edgewell, Hawaiian Tropic",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Homosalate 5.5%, Octisalate 4.5%,, octocrylene 4%, avobenzone 2%, aqua, C12-15 alkyl benzoate, cetearyl alcohol, phenoxyethanol, VP/eicosene copolymer, isopropyl adipose, neopentyl glycol diheptanoate, mica, dimethicone, glycerin, parfum, polymethylsilsesquioxane, acrylates/C10-30 alkyl acrylate crosspolymer, coco-glucoside, methylparaben, propylene glycol dibenzoate, ceteth-10 phosphate, dicetyl phosphate, propylparaben, sodium hydroxide, disodium EDTA, paraffin, xanthan gum, butyrospermum parkii (shea) butter, jojoba alcohol, potassium jojoba, simmondsia chinensis (jojoba) butter, mangifera indica (mango) seed butter, propanediol, tocopheryl acetate, carica papaya (papaya) fruit extract, colocasia antiquorum root extract, mangifera indica (mango) fruit extract, passiflora incarnate fruit extract, plumeria acutifolia flower extract, psidium guajava fruit extract, panthenol, aloe barbadensis leaf juice, sodium ascorbyl phosphate, titanium dioxide",
+     "labels_tags": [
+      "en:Canadian Dermatology Association"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0075486085025/sheer-touch-oil-free-sunscreen-lotion-30-spf-edgewell"
+    },
+    {
+     "code": "0062600380579",
+     "product_name": "Ultra Sheeran Body Mist Sunscreen",
+     "brands": "Neutrogena",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Homosalate 15%, Octocrylene 10%, Octisalate 5% Avobenzone 3%, Acrylates/Octylacyline, copolymer, alcohol Denat., Butyloctyl Salicylate, Dicaprylyl Carbonate 2,6-Naphthalate, Isobutane, Nexpert Glycol, Diheptanoate, Parfum, Polyester-7, tocopheryl acetate.",
+     "labels_tags": [
+      "en:easily-flammable"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0062600380579/ultra-sheeran-body-mist-sunscreen-neutrogena"
+    },
+    {
+     "code": "4012400800612",
+     "product_name": "Spray Solar 50+",
+     "brands": "SunMed",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Diethylamino Hydroxybenzoyl Hexyl Benzoate, C12-15 Alkyl Benzoate, Diisopropyl Adipate, Ethylhexyl Salicylate, Diethylhexyl, Butamido Triazone, Bis-Ethylhexyloxphenol Methoxyphenyl Triazine, Dicaprylyl Ether, Potassium Cetyl Phosphat, Phenoxyethanol, Stearyl Alcohol, Parfum, Phenylbenzimidazole Sulfonic Acid, Tocopheryl Acetate, Xanthan Gum, Galactoarabinan, Carnosine, Potassium Hydroxide, Caprylhydroxamic Acid, Sclerotium Gum, Acacia Senegal Gum, Citral",
+     "url": "https://world.openbeautyfacts.org/product/4012400800612/fps-50-sunmed"
+    },
+    {
+     "code": "4005900370525",
+     "product_name": "Protect & Moisture, SPF20",
+     "brands": "Nivea Sun",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Alcohol Denat., Isopropyl Palmitate, Glycerin, C12-15 Alkyl Benzoate, Butyl Methoxydibenzoylmethane, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Gly - ceryl Stearate, Hydroxypropyl Starch Phosphate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Phenylbenzimidazole Sulfonic Acid, Ethylhexyl Triazone, Diethylhexyl Butamido Triazone, Sodium Hyaluronate, Sodium Ascorbyl Phosphate, Tocopheryl Acetate, Coper - nicia Cerifera Cera, Cetyl Palmitate, Hydrogenated Rapeseed Oil, Stearyl Alcohol, Sodium Stearoyl Glutamate, Diisostearoyl Polyglyceryl-3 Dimer Dilinoleate, Xanthan Gum, Silica Dimethyl Silylate, Sodium Hydroxide, Caprylyl Glycol, Trisodium Ethylenediamine Disuccinate, Phenoxy - ethanol, Linalool, Benzyl Alcohol, Linalyl Acetate, Alpha-Isomethyl Ionone, Citro - nellol, Yanillin, Parfum",
+     "labels_tags": [
+      "en:green-dot",
+      "en:vino-de-pago"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4005900370525/protect-moisture-spf20-nivea-sun"
+    },
+    {
+     "code": "4005900253668",
+     "product_name": "Nivea Sun SPF50 Yüksek Güneş Koruyucu ve Nemlendirici Vücut Spreyi 200 ml",
+     "brands": "Nivea",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen",
+      "en:Body sunscreens",
+      "en:Cosmetics",
+      "en:SPF 50+ sunscreens",
+      "en:Skin care",
+      "en:Sunscreen sprays"
+     ],
+     "ingredients_text": "aqua, ethylhexyl salicylate, alcohol denat., butyl methoxydibenzoylmethane, homosalate, ethylhexyl triazone, bis-ethylhexyloxyphenol methoxyphenyl triazine, glyceryl stearate citrate, c12-15 alkyl benzoate, butylene glycol, glycerin, cetearyl alcohol, sodium phenylbenzimidazole sulfonate, vp/hexadecene copolymer, sodium stearoyl glutamate, sodium chloride, sodium acrylates/c10-30 alkyl acrylate crosspolymer, sodium hydroxide, trisodium edta, ethylhexylglycerin, phenoxyethanol, linalool, limonene, citronellol, alpha-isomethyl ionone, benzyl alcohol, geraniol, parfum",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/4005900253668/nivea-sun-spf50-yuksek-gunes-koruyucu-ve-nemlendirici-vucut-spreyi-200-ml"
+    },
+    {
+     "code": "7340191139626",
+     "product_name": "Water Resistant Sun Spray, SPF30",
+     "brands": "Änglamark",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Aloe Barbadensis Leaf Extract, Dibutyl Adipate, C12-15 Alkyl Benzoate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Bis - Ethylhexyloxyphenol Methoxyphenyl Triazine, Glycerin, Diethylhexyl Butamido Triazone, Hydrogenated Dimer Dilinoleyl/ Dimethylcarbonate Copolymer, Microcrystalline Cellulose, Acrylates/C12-22 Alkyl Methacrylate Copolymer, Disodium Cetearyl Sulfosuccinate, Caprylyl Glycol, Cellulose Gum, Tocopherol, Arginine, Polyglyceryl-2 Dipolyhydroxystearate, Lauryl Glucoside, Coco-Glucoside, Xanthan Gum, Disodium Lauryl Sulfosuccinate, Citric Acid, Sorbic Acid, Phenoxyethanol*, Benzoic Acid&quot;, Dehydroacetic Acid. (*konserveringsmedel/ konserveringsmiddel). pH: 5,5.",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:ecolabel",
+      "en:hypoallergenic",
+      "en:vegan",
+      "xx:asthma-allergy-nordic",
+      "xx:nordic-swan-ecolabel"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7340191139626/water-resistant-sun-spray-spf30-anglamark"
+    },
+    {
+     "code": "5900525062789",
+     "product_name": "Hada Labo Tokyo Super Moisturizer Sun Lotion SPF50",
+     "brands": "Hada Labo Tokyo",
+     "categories_tags": [
+      "en:suncare",
+      "en:face",
+      "en:in-sun-protections",
+      "en:facial-creams",
+      "en:sunscreen",
+      "en:facial-sunscreens",
+      "en:Body care",
+      "en:Body sunscreens",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Moisturising sunscreens",
+      "en:SPF 50 sunscreens",
+      "en:Skin care",
+      "en:Water-resistant sunscreens"
+     ],
+     "ingredients_text": "Aqua, Ethylhexyl Methoxycinnamate, Butylene Glycol, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol (nano), Diethylamino Hydroxybenzoyl Hexyl Benzoate, Triethylhexanoin, Glycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sorbitan Sesquioleate, Panthenol, Xanthan Gum, Sodium Acetylated Hyaluronate, Alcohol, Decyl Glucoside, Propylene Glycol, Squalane, Polysorbate 60, Sorbitan Isostearate, Disodium EDTA, Propanediol, Caprylhydroxamic Acid, BHT, Phenoxyethanol, Ethylhexylglycerin",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/5900525062789/hada-labo-tokyo-super-moisturizer-sun-lotion-spf50"
+    },
+    {
+     "code": "0070501113424",
+     "product_name": "Hydro Boost Water Gel Lotion SPF 50",
+     "brands": "Neutrogena",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Water, Homosalate, Octocrylene, Ethylhexyl Salicylate, Oxybenzone, Glycerin, Alcohol Denat., Caprylyl Methicone, Butyl Methoxydibenzoylmethane, Diisopropyl Adipate, Silica, Dicaprylyl Carbonate, Dimethicone, Polyurethane-62, Phenoxyethanol, Hydroxyacetophenone, Pentylene Glycol, Aluminum Starch Octenylsuccinate, Sodium Acryloyldimethyltaurate/VP Crosspolymer, Acrylates/Dimethicone Copolymer, Fragrance, Glyceryl Stearate, Chlorphenesin, Menthyl Lactate, Tocopheryl Acetate, Disodium EDTA, Trideceth-6, Hydrolyzed Hyaluronic Acid, Sodium Hydroxide, Cl 60725, CI 42090",
+     "labels_tags": [
+      "en:waterproof",
+      "en:invisible finish",
+      "en:non-greasy"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0070501113424/hydro-boost-water-gel-lotion-spf-50-neutrogena"
+    },
+    {
+     "code": "0086800102748",
+     "product_name": "neutrogena mineral ultra sheer sunscreen",
+     "categories_tags": [],
+     "ingredients_text": "octyldodecyl neopentanoate, c12-15 alkyl benzoate, synthetic wax, paraffin, silica, neopentyl glycol diethylhexanoate, ozokerite, isopropyl myristate, adipic acid/diglycol crosspolymer, triethoxycaprylylsilane, neopentyl glycol diisostearate, caprylyl glycol, tocopheryl acetate",
+     "url": "https://world.openbeautyfacts.org/product/0086800102748/neutrogena-mineral-ultra-sheer-sunscreen"
+    },
+    {
+     "code": "0075486087470",
+     "product_name": "Hawaiian Tropic sunscreen lotion Sheer Touch Sheer Touch 30 SPF",
+     "categories_tags": [],
+     "ingredients_text": "m. pants, hats, and sunglasses children under 6 months: ask a doctor inactive ingredients water, diisopropyl adipate, cetearyl alcohol, glycerin, phenoxyethanol, mica, benzyl alcohol, acrylates/c12-22 alkyl methacrylate copolymer, fragrance, acrylates/c10-30 alkyl acrylate crosspolymer, ceteth-10 phosphate, dicetyl phosphate, coco-glucoside, chlorphenesin, xanthan gum, sodium hydroxide, butyrospermum parkii (shea) butter, disodium edta, tocopheryl acetate, mangifera indica (mango) seed butter, carica papaya (papaya) fruit extract, mangifera indica (mango) fruit extract, passiflora incarnata fruit extract, plumeria acutifolia flower extract, psidium guajava fruit extract, panthenol, aloe barbadensis leaf juice, sodium ascorbyl phosphate, titanium dioxide. other information protect this product from excessive heat and direct sun",
+     "url": "https://world.openbeautyfacts.org/product/0075486087470/hawaiian-tropic-sunscreen-lotion-sheer-touch-sheer-touch-30-spf"
+    },
+    {
+     "code": "3282779042673",
+     "product_name": "Eau thermale SPF 20",
+     "brands": "Avène",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Avene thermal spring water (avene aqua), octocrylene, C12-15 alkyl benzoate, glycerin, water (aqua), methylene bis-benzotriazolyl tetramethylbutylphenol, cyclomethicone, diisopropyl adipate, dicaprylyl ether, bis-ethylhexyloxyphenol methoxyphenyl triazine, butyl methoxydibenzoylmethane, cetearyl isononanoate. titanium dioxide, lauryl glucoside, polyglyceryl-2 dipolyhydroxystearate, dimethicone, caprylic/capric triglyceride, caprylyl glycol, decyl glucoside, disodium edta, fragrance (parfum), propylene glycol, silica, sorbic acid, tocopheryl glucoside, xanthan gum, citric acid, tocopherol",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3282779042673/eau-thermale-spf-20-avene"
+    },
+    {
+     "code": "7319861018509",
+     "product_name": "Sun face cream",
+     "brands": "ACO",
+     "categories_tags": [
+      "en:face",
+      "en:suncare",
+      "en:facial-creams",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Aqua, Octocrylene, Ethylhexyl Salicylate, C12-15 Alkyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Myristyl Myristate, Glycerin, Propanediol, Diglycerin, Ethylhexyl Triazone, Cetearyl Alcohol, Tocopheryl Acetate, Phenoxyethanol, Canola Oil, Potassium Cetyl Phosphate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Polyglycerin-3, Polyglycerin-4, Xanthan Gum, Sodium Hydroxide, Sodium Benzoate.",
+     "labels_tags": [
+      "en:waterproof",
+      "en:without-perfume",
+      "en:dermatologically-tested",
+      "en:very-water-resistant",
+      "en:Non greasy",
+      "en:Photostable UV protection",
+      "sv:SPF 30"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/7319861018509/sun-face-cream-aco"
+    },
+    {
+     "code": "3282770104592",
+     "product_name": "Mat perfect FPS 50+ Fluido con color",
+     "brands": "Avène",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen",
+      "en:Protector solar"
+     ],
+     "ingredients_text": "AVENE THERMAL SPRING WATER (AVENE AQUA), C12-15 ALKYL BENZOATE, DICAPRYLYL CARBONATE, METHYLENE BIS-BENZOTRIAZOLYL TETRAMETHYLBUTYLPHENOL [NANO], DISOPROPYL ADIPATE, WATER (AQUA), SILICA, BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE, DIETHYLHEXYL BUTAMIDO TRIAZONE, ALCOHOL (ALCOHOL DENAT), ALUMINUM STARCH OCTENYLSUCCINATE, BUTYL METHOXYDIBENZOYLMETHANE, C10-18 TRIGLYCERIDES, PROPYLENE GLYCOL DECYL GLUCOSIDE, GLYCERIN, GLYCERYL STEARATE, PEG-100 STEARATE, POTASSIUM CETYL PHOSPHATE, ACRYLATES/C10-30 ALKYL ACRYLATE CROSSPOLYMER, ASCORBYL GLUCOSIDE, BENZOIC ACID, CAPRYLIC/CAPRIC TRIGLYCERIDE, CAPRYLYL GLYCOL, DISODIUM EDTA, GLYCERYL BEHENATE, GLYCERYL DIBEHENATE, IRON OXIDES (CI 77492) IRON OXIDES (CI 77491), IRON OXIDES (CI 77499), SODIUM HYDROXIDE, STEARYL ALCOHOL, TITANIUM DIOXIDE (CI 77891), TOCOPHEROL, TOCOPHERYL GLUCOSIDE, TRIBEHENIN, XANTHAN GUM",
+     "labels_tags": [
+      "en:Skin protect Ocean respect"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3282770104592/mat-perfect-fps-50-fluido-con-color-avene"
+    },
+    {
+     "code": "4005900462060",
+     "product_name": "Sun protect & bronze, spray, SPF20",
+     "brands": "Nivea, Nivea Sun",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Alcohol Denat, Caprylic/Capric Triglyceride, C12-15 Alkyl Benzoate, Butylene Glycol Dicaprylate/Dicaprate, Dibutyl Adipate, Ethylhexyl Salicylate, Glycerin, Butyl Methoxydibenzoylmethane, Dicaprylyl Carbonate, Acrylates/ Octylacrylamide Copolymer, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Gly-cyrrhetinic Acid, Tocopheryl Acetate, Tocopherol, Aqua, Limonene, Linalool, Benzyl Alcohol, Alpha-Isomethyl lonone, Citronellol, Geraniol, Ethyl Benzoate, Methyl Benzoate, Parfum",
+     "labels_tags": [
+      "en:green-dot"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4005900462060/sun-protect-bronze-spray-spf20-nivea"
+    },
+    {
+     "code": "0302994113002",
+     "product_name": "Cetaphil Oil-Free Facial Moisturizer with Sunscreen SPF 35",
+     "brands": "Cetaphil",
+     "categories_tags": [
+      "en:face",
+      "en:face-lotions"
+     ],
+     "ingredients_text": "Avobenzone 2.8%, Homosalate 9.5%,  Octisalate 4.8%, Octocrylene 7%\n\nInactive ingredients: Water, Glycerin, Dipropylene Glycol, Panthenol (Vitamin B5), Ethylhexyl Methoxycrylene, Isopropyl Palmitate, Silica, Niacinamide, Cetearyl Olivate, Cetearyl Alcohol, Glyceryl Stearate, Potassium Cetyl Phosphate, Sorbitan Olivate, Tocopheryl Acetate (Vitamin E Acetate), Caprylyl Glycol, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Palmitic Acid, Ethylhexylglycerin, Leontopodium (Edelweiss) Extract, Stearic Acid, 1,2-Hexanediol, Oryza Sativa (Rice) Lees Extract, Propanediol, Sodium Hydroxide, Adenosine, Potassium Sorbate, Sodium Benzoate, Citric Acid, Myristic Acid, Buddleja Davidii (Summer Lilac) Leaf Extract, Thymus Vulgaris (Thyme) Leaf Extract, Tocopherol (Vitamin E)",
+     "labels_tags": [
+      "en:hypoallergenic",
+      "en:synthetic-scent-free",
+      "en:without-paraben",
+      "fr:non-comedogene"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0302994113002/cetaphil-oil-free-facial-moisturizer-with-sunscreen-spf-35"
+    },
+    {
+     "code": "0634084471502",
+     "product_name": "Badger Adventure Sport 50 SPF",
+     "brands": "Badger",
+     "categories_tags": [
+      "en:suncare",
+      "en:in-sun-protections",
+      "en:sunscreen"
+     ],
+     "ingredients_text": "Uncoated Zinc Oxide 25%, Sunflower Seed Oil, Beeswax, Tocopherol",
+     "url": "https://world.openbeautyfacts.org/product/0634084471502/badger-adventure-sport-50-spf"
+    }
+   ]
+  },
+  "toner": {
+   "count": 70,
+   "products": [
+    {
+     "code": "8806194016283",
+     "product_name": "Wonder Ceramide Mochi Toner",
+     "brands": "TONYMOLY",
+     "ingredients_text": "Water, Dipropylene Glycol, Glycerin, Betaine, 1,2-Hexanediol, Ceramide NP, Centella Asiatica Extract, Madecassoside, Madecassic Acid, Asiaticoside, Asiatic Acid, Polyglyceryl-10 Laurate, Polyglyceryl-10 Myristate, Polyglyceryl-10 Stearate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Ethylhexylglycerin, Disodium EDTA, Fragrance",
+     "url": "https://world.openbeautyfacts.org/product/8806194016283/wonder-ceramide-mochi-toner-tonymoly"
+    },
+    {
+     "code": "5060489794161",
+     "product_name": "Brightening toner",
+     "brands": "Byoma",
+     "categories_tags": [
+      "fr:Tonique"
+     ],
+     "ingredients_text": "Aqua, Dipropylene Glycol, Sodium Lactate, Lactic Acid, Glycerin, Diglycerin, 1,2-Hexanediol, Urea, Salix Alba (Willow) Bark Extract, Ceramide NP, Mandelic Acid, Benzoic Acid, Sphingolipids, Sodium Phytate, Betula Alba Juice, Tocopherol, Benzaldehyde, Ethylhexylglycerin, Polygliceryl-10 Laurate",
+     "labels_tags": [
+      "fr:triman"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/5060489794161/brightening-toner-byoma"
+    },
+    {
+     "code": "8809581074767",
+     "product_name": "Rice Toner",
+     "brands": "I'm from",
+     "categories_tags": [
+      "en:Toner",
+      "nl:Beauty",
+      "nl:Gezichtsreiniging",
+      "nl:Skincare",
+      "nl:Toner"
+     ],
+     "ingredients_text": "Water, Methylpropanediol, Triethylhexanoin, Hydrogenated Poly(C6-14 Olefin), 1,2-Hexanediol, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Portulaca Oleracea Extract, Ulmus Davidiana Root Extract, Oryza Sativa (Rice) Bran Extract, Amaranthus Caudatus Seed Extract, Hydrogenated Lec ithin, Glycerin, Polyglyceryl-10 Myristate, Butylene Glycol, Ethy lhexylglycerin, Adenosine, Cellulose Gum, Caprylyl Glycol, Toco pherol",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8809581074767/rice-toner-i-m-from"
+    },
+    {
+     "code": "8906118414215",
+     "product_name": "Plum Rice Water & Niacinamide 3% Toner",
+     "brands": "Plum",
+     "categories_tags": [
+      "en:Skin Care"
+     ],
+     "ingredients_text": "Aqua, Niacinamide, Pentylene Glycol, Oryza Sativa (Rice) Extract, Rice Ferment Filtrate (Sake), Butylene Glycol, Rosa Damascena (Rose) Flower Water, Methyl Gluceth-20, Sorbitol, Cyclodextrin, Avena Sativa (Oat) Kernel Extract, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xylitylglucoside, Panthenol, Sodium Gluconate, Anhydroxylitol, Xylitol, Phenoxyethanol, Ethylhexylglycerin, PEG-40 Hydrogenated Castor Oil",
+     "url": "https://world.openbeautyfacts.org/product/8906118414215/plum-rice-water-niacinamide-3-toner"
+    },
+    {
+     "code": "8997031153312",
+     "product_name": "Skin Conditioner Toner",
+     "brands": "Autumn Pure Nature",
+     "categories_tags": [
+      "en:Skinvare"
+     ],
+     "ingredients_text": "Aqua, Propylene Glycol, Ethanol, Glycerin, Hordeum Vulgare (Hatomugi) Extract, Methylparahydroxybenzoate, Stearyl/steareths Copolymer, Allantoin, Chamomile (Anthemisnobilis) Extract, Propylparahydroxybenzoate, Sodium Hyaluronate, Sodium Ascorbyl Phosphate, Potassium Sorbate, Citric Acid",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8997031153312/skin-conditioner-toner-autumn-pure-nature"
+    },
+    {
+     "code": "4005808182589",
+     "product_name": "nivea toner",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "daily essentials itones the skin and removes residues i leaves skin feeling oisture hydra iq and refreshing formula that contains vitamin e i see and feel sensational fresh skin the skin is toned and refreshed, eefect i application gently massage with cotton wool to your face, neck and décolleté, avoiding the eye area, skin compatibility dermatologically approved,  www,nivea,com spoycerin, tocopheryl acetate, glyceryl glucoside, nelum ene art,-no, 81105 12m pp",
+     "url": "https://world.openbeautyfacts.org/product/4005808182589/nivea-toner"
+    },
+    {
+     "code": "8806194067117",
+     "product_name": "Wonder Ceramide Mochi Toner",
+     "brands": "TONYMOLY",
+     "ingredients_text": "Water, Dipropylene Glycol, Glycerin, Pentylene Glycol, 1,2-Hexanediol, Triethylhexanoin, Glycereth-26, 1,2-Hexanediol, Macadamia Ternifolia Seed Oil, Theobroma Cacao (Cocoa) Seed Butter, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Tromethamine, Butylene Glycol, Ethylhexylglycerin, Ceramide NP, Caprylyl Glycol, Ethylhexylglycerin, Cetearyl Alcohol, Cetearyl Olivate, Sorbitan Olivate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Caprylic/Capric Triglyceride, Panthenol, Hydrogenated Lecithin, Panthenol, Panthenol, Panthenol, Fragrance, Lecithin, Carbomer, Disodium EDTA, Adenosine, Rosa Damascena Flower Oil, Aniba Rosaeodora (Rosewood) Wood Oil, Citrus Limon (Lemon) Peel Oil, Disodium EDTA, Linalool, Limonene",
+     "url": "https://world.openbeautyfacts.org/product/8806194067117/wonder-ceramide-mochi-toner-tonymoly"
+    },
+    {
+     "code": "8800312062824",
+     "product_name": "Knock, Melt-in Body Toner Pistachio",
+     "brands": "Knock",
+     "categories_tags": [
+      "en:Body toner"
+     ],
+     "ingredients_text": "Water, Pentaerythrityl Tetraethyl hexanoate, Glycerin, Propanediol, Niacinamide, Pentylene Glycol, 1,2-Hexanediol, Cetyl Ethylhexanoate, Fragrance, Caprylic/Capric Triglyceride, Polycitronellol, Poly sorbate 60, Vinyl Dimethicone, Trimethylpentanediol/Adipic Acid/Glycerin Crosspo lymer, Limonene, Sorbitan Sesquioleate, Butylene Glycol, Polymethylsilsesquioxan e, Sphingomonas Ferment Extract, Dilauryl Thiodipropionate, Pentaerythrityl Tetra - di-t-butyl Hydroxyhydrocinnamate, Ethylhexylglycerin, Coptis Japonica Root Extra ct, Adenosine, Sodium Chloride, Linalool, Sodium Dilauramidoglutamide Lysine, Di methiconol, Geraniol, Sodium Phytate, Dimethicone, Dextrin, Citral, Squalane, Cou marin, VP/VA Copolymer, Caramel, Gardenia Florida Fruit Extract, Amodimethicone Hydroxypropyl Methylcellulose, Citronellol, Hydrogenated Lecithin, Ceramide NP, Caprylyl Glycol, Tocopherol, Acetyl Hexapeptide-8",
+     "url": "https://world.openbeautyfacts.org/product/8800312062824/knock-melt-in-body-toner-pistachio"
+    },
+    {
+     "code": "5033102850858",
+     "product_name": "Bright White Crème Toner Icy White",
+     "brands": "ion",
+     "categories_tags": [
+      "en:Toner"
+     ],
+     "ingredients_text": "WATER / AQUA / EAU, CETEARYL ALCOHOL, LAURETH-3, AMMONIA, SODIUM LAURETH SULFATE, OLETH-5 PHOSPHATE, DIOLEYL PHOSPHATE, SODIUM LAURYL SULFATE, GLYCERYL STEARATE SE, FRAGRANCE / PARFUM, BEESWAX / CERA ALBA / CIRE D'ABEILLE, SODIUM SULFATE, SODIUM SULFITE, EDTA, ETHANOLAMINE, DIMETHICONE PEG-8 MEADOWFOAMATE , ERYTHORBIC ACID, TOLUENE-2, 5-DIAMINE SULFATE, LINALOOL, GERANIOL, 2, 4-DIAMINOPHENOXYETHANOL HCL, 2-AMINO-3-HYDROXYPYRIDINE, CITRONELLOL, ALPHA-ISOMETHYL IONONE, BISABOLOL.",
+     "labels_tags": [
+      "en:PPD Free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/5033102850858/bright-white-creme-toner-icy-white-ion"
+    },
+    {
+     "code": "0070501027004",
+     "product_name": "Alcohol-Free Toner",
+     "brands": "Neutrogena",
+     "categories_tags": [
+      "en:alcohol free toner",
+      "en:toner"
+     ],
+     "ingredients_text": "Water, Butylene Glycol, PEG-4, Polysorbate 20, Oleth-30, Sodium Chloride, Methylparaben, Propylparaben, Disodium EDTA, Fragrance, Ceteth-15, Benzalkonium Chloride, Panthenol, Glycereth-26, Sodium PCA, Choleth-15",
+     "url": "https://world.openbeautyfacts.org/product/0070501027004/alcohol-free-toner-neutrogena"
+    },
+    {
+     "code": "0792850909373",
+     "product_name": "Soothing Toner",
+     "brands": "Burt's Bees",
+     "categories_tags": [
+      "en:alcohol free toner",
+      "en:toner"
+     ],
+     "ingredients_text": "Water, hamamelis virginiana (witch hazel) water, glycerin, propanediol, aloe barbadensis leaf juice, oryza sativa (rice) extract, citric acid, honey, fructose, glucose, inositol, sucrose, trehalose, potassium sorbate, sodium PCA, sodium citrate, benzoic acid, sodium benzoate, phenoxyethanol",
+     "url": "https://world.openbeautyfacts.org/product/0792850909373/soothing-toner-burt-s-bees"
+    },
+    {
+     "code": "5391510478737",
+     "product_name": "2 in 1 Cleanser + Toner",
+     "brands": "ÁR OCEAN",
+     "categories_tags": [
+      "en:Face toners"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Propylene Glycol, Decyl Glucoside, Polysorbate 20, Phenoxyethanol, Hamamelis Virginiana Water, Sodium Gluconate, Aloe Barbadensis Leaf Juice, Parfum, Ethylhexylglycerin, Chondrus Crispus Extract, Cucumis Sativus Fruit Extract, Alcohol, Citric Acid, Sodium Benzoate, Potassium Sorbate, Maris Sal, Fucus Vesiculosus Extract, Laminaria Digitata Extract, Laminaria Hyperborea Extract, Rosa Damascena Flower Oil, Limonene, Hexyl Cinnamal, Eugenol, Geraniol, Linalool, Citronellol, Benzyl Salicylate",
+     "url": "https://world.openbeautyfacts.org/product/5391510478737/2-in-1-cleanser-toner-ar-ocean"
+    },
+    {
+     "code": "6935743174876",
+     "product_name": "Thayers Alcohol-Free Rose Petal Witch Hazel Facial Toner",
+     "brands": "Thayers",
+     "categories_tags": [
+      "pt:Cuidados com a pele",
+      "pt:Tônico"
+     ],
+     "ingredients_text": "Aloe Vera, Hamamelis Virginiana (Witch Hazel) Extract, Rosa Centifolia (Rose) Flower Water, Glycerin, Fragrance (Parfum), Citric Acid, Potassium Sorbate, Phenoxyethanol",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:dermatologically-tested",
+      "fr:non-comedogene",
+      "pt:Cruelty-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/6935743174876/thayers-alcohol-free-rose-petal-witch-hazel-facial-toner"
+    },
+    {
+     "code": "0655439013505",
+     "product_name": "Paula's Choice Skin Balancing Pore-Reducing Toner",
+     "brands": "Paula's Choice",
+     "categories_tags": [
+      "pt:Cuidados com a pele"
+     ],
+     "ingredients_text": "Aqua, Hamamelis Virginiana (Witch Hazel) Water, Alcohol Denat., Polysorbate 20, Butylene Glycol, Glycerin, Salicylic Acid, Camellia Oleifera Leaf Extract, Epilobium Angustifolium Flower/Leaf/Stem Extract, Chamomilla Recutita (Matricaria) Flower Extract, Ginkgo Biloba Leaf Extract, Avena Sativa (Oat) Kernel Extract, Mentha Piperita (Peppermint) Leaf Extract, Melissa Officinalis Leaf Extract, Achillea Millefolium Extract, Arctium Lappa Root Extract, Artemisia Absinthium Extract, Bellis Perennis (Daisy) Flower Extract, Calendula Officinalis Flower Extract, Echinacea Purpurea Extract, Glycyrrhiza Glabra (Licorice) Root Extract, Hedera Helix (Ivy) Extract, Lavandula Angustifolia (Lavender) Flower/Leaf/Stem Extract, Melissa Officinalis Leaf Extract, Mentha Piperita (Peppermint) Leaf Extract, Tilia Cordata Flower Extract, Viola Tricolor Extract, PEG-40 Hydrogenated Castor Oil, Sodium Hydroxide, Disodium EDTA, Citric Acid, Sodium Benzoate, Potassium Sorbate, Phenoxyethanol, Ethylhexylglycerin.",
+     "labels_tags": [
+      "pt:Livre de corante",
+      "pt:Livre de fragrâncias"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0655439013505/paula-s-choice-skin-balancing-pore-reducing-toner"
+    },
+    {
+     "code": "0883140040248",
+     "product_name": "La Roche-Posay Effaclar Clarifying Solution Acne Toner",
+     "brands": "La Roche-Posay",
+     "categories_tags": [
+      "pt:Cuidados com a pele"
+     ],
+     "ingredients_text": "Aqua, Hamamelis Virginiana (Witch Hazel) Leaf Water, Alcohol Denat., Salicylic Acid, Glycerin, Capryloyl Glycine, Zinc PCA, Disodium EDTA, Phenoxyethanol",
+     "labels_tags": [
+      "en:dermatologically-tested",
+      "fr:non-comedogene"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/0883140040248/la-roche-posay-effaclar-clarifying-solution-acne-toner"
+    },
+    {
+     "code": "3700194711696",
+     "product_name": "Kiehl's Calendula Herbal Extract Alcohol-Free Toner",
+     "brands": "Kiehl",
+     "categories_tags": [
+      "pt:Cuidados com a pele"
+     ],
+     "ingredients_text": "Aqua/Water, Calendula Officinalis Flower Extract, PEG-40 Hydrogenated Castor Oil, Propylene Glycol, Butylene Glycol, Sodium Hyaluronate, Sodium PCA, Triethylhexanoin, Bisabolol, Caprylyl Glycol, Citric Acid, Sodium Citrate, Phenoxyethanol",
+     "labels_tags": [
+      "en:no-alcohol",
+      "es:natural"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3700194711696/kiehl-s-calendula-herbal-extract-alcohol-free-toner"
+    },
+    {
+     "code": "8809843673431",
+     "product_name": "Innisfree Green Tea Balancing Skin Toner",
+     "brands": "Innisfree",
+     "categories_tags": [
+      "pt:Cuidados com a pele",
+      "pt:Toners"
+     ],
+     "ingredients_text": "Water, Propanediol, Butylene Glycol, Glycerin, Camellia Sinensis Leaf Water, 1,2-Hexanediol, Betaine, PEG-60 Hydrogenated Castor Oil, Ethylhexylglycerin, Disodium EDTA, Sodium Hyaluronate, Citric Acid, Sodium Citrate, Fragrance",
+     "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "pt:Cruelty-free"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/8809843673431/innisfree-green-tea-balancing-skin-toner"
+    },
+    {
+     "code": "8718692103955",
+     "product_name": "hyalunoic toner hyaluron toner",
+     "brands": "",
+     "categories_tags": [],
+     "ingredients_text": "AQUA. NIACINAMIDE, SODIUM\r\nHYALURONATE (HYALURONIC ACID), 3-0-ETHYL\r\nASCORBIC ACID (VITAMIN C), PANTHENOL\r\n(VITAMIN B5), PHENOXYETHANOL, ETHYLHEXY\r\nGLYCERIN",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8718692103955/hyalunoic-toner-hyaluron-toner"
+    },
+    {
+     "code": "3600542196925",
+     "product_name": "Garnier Bio Toner Thyme Skin Perfecting 150ml",
+     "brands": "L'OREAL NORGE AS",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "967394 26: AQUA / WATER, ALCOHOL  DENAT. , HORDEUMVULGARE STEM WATER, THYMUS VULGARIS FLOWER/LEAF OIL - THYMEFLOWER/LEAF OIL, CENTAUREA CYANUS FLOWER WATER, ARGININE, COCO-BETAINE, PROPANEDIOL, CAPRYLYL/CAPRYL GLUCOSIDE, CITRIC ACID, MENTHOL, SODIUM BENZOATE, SALICYLIC ACID, LINALOOL, LIMONENE, PARFUM /FRAGRANCE. FIL B227351/1",
+     "labels_tags": [
+      "en:no-gluten"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/3600542196925/garnier-bio-toner-thyme-skin-perfecting-150ml-l-oreal-norge-as"
+    },
+    {
+     "code": "0810021201177",
+     "product_name": "Witch hazel facial toner, rose water",
+     "brands": "Dr Teal's",
+     "categories_tags": [
+      "en:non-food-products",
+      "en:open-beauty-facts"
+     ],
+     "ingredients_text": "narning: for external use only, ngredients: water (aqua, eau), glycerin, hamamelis virginiana (witch aieli bark/leaf/twig extract, aloe barbadensis leaf juice (decolorized), sodium benzoate, potassium sorbate, fragrance a (parfum), rosa damascena flower oil (rose), pelargonium graveolens flower oil (geranium), citric acid, tocopherol (vitamin e),",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0810021201177/witch-hazel-facial-toner-rose-water-dr-teal-s"
+    },
+    {
+     "code": "0747930175353",
+     "product_name": "The treatment lotion",
+     "brands": "La mer",
+     "categories_tags": [
+      "en:Toner"
+     ],
+     "ingredients_text": "Miracle Broth™, Marine Balancing Bio-algae, Lime Tea Water\\Aqua Eau, Algae Extract, Hamamelis Virginiana (Witch Hazel) Water, Saccharomyces Lysate Extract, Propanediol, Bis-Peg-18 Methyl Ether Dimethyl Silane, Methyl Gluceth-20, Butylene Glycol Glycereth-26, Sesamum indicum (Sesame) Seed Oil, Medicago Sativa (Alfalfa) Seed Powder, Helianthus Annuus (Sunflower) Seedcake, Prunus Amygdalus Dulcis (Sweet Almond) Seed Meal, Eucalyptus Globulus (Eucalyptus) Leaf Oil, Sodium Gluconate, Copper Gluconate, Calcium Gluconate Magnesium Gluconate, Zinc Gluconate, Tocopheryl Succinate, Niacin, Sesamum Indicum (Sesame) Seed Powder, Lactobacillus Ferment, Sigesbeckia Orientalis (St. Paul's Wort) Extract, Acetyl Hexapeptide-8, Niacinamide, Jania Rubens Extract, Hydrolyzed Rice Extract, Glycerin, Citrus Aurantifolia (Lime) Peel Extract, Decarboxy Carnosine Hcl, Alcaligenes Polysaccharides Ecklonia Cava Extract, Laminaria Digitata Extract, Laminaria Saccharina Extract, Sea Salt Maris Sal\\Sel Marin Caprylyl Glycol, Ppg-26-Buteth-26, Peg-40 Hydrogenated Castor Oil, Alcohol Denat., Sodium Hydroxide, Citric Acid, Fragrance (Parfum), Limonene, Linalool, Hydroxycitronellal, Citronellol Geraniol, Disodium Edta, Bht, Phenoxyethanol, Sodium Benzoate, Benzoic Acid, Potassium Sorbate",
+     "url": "https://world.openbeautyfacts.org/product/0747930175353/the-treatment-lotion-la-mer"
+    },
+    {
+     "code": "0041507070080",
+     "product_name": "Witch Hazel Facial Toner Uncented",
+     "brands": "Thayers",
+     "categories_tags": [
+      "en:Facial toner"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Hamamelis Virginiana Extract, Aloe Barbadensis Leaf Extract, Phenoxyethanol, Caprylyl Glycol, Ethylhexylglycerin, Citric Acid, Potassium Hydroxide",
+     "url": "https://world.openbeautyfacts.org/product/0041507070080/witch-hazel-facial-toner-uncented-thayers"
+    },
+    {
+     "code": "0769915152685",
+     "product_name": "Superoxide Dismutase 3 Enzyme Mist (SDEM3)",
+     "brands": "NIOD",
+     "categories_tags": [
+      "en:antioxidant",
+      "en:cruelty-free",
+      "en:face-mist",
+      "en:toner",
+      "en:vegan",
+      "en:water-based"
+     ],
+     "ingredients_text": "AQUA/WATER/EAU, PROPANEDIOL, BUTYLENE GLYCOL, SUPEROXIDE DISMUTASE 3, ERGOTHIONEINE, OXIDIZED GLUTATHIONE, ACETYL ZINGERONE, NICOTIANA BENTHAMIANA HEXAPEPTIDE-40 SH-POLYPEPTIDE-2, HYDROLYZED HYALURONIC ACID, ECTOIN, ARGININE, SORBITOL, BIOSACCHARIDE GUM-4, MIRABILIS JALAPA EXTRACT, GLYCERIN, GELLAN GUM, ALGIN, MALTODEXTRIN, SODIUM PHYTATE, PHYTIC ACID, SODIUM CHLORIDE, TRISODIUM ETHYLENEDIAMINE DISUCCINATE, 1,2-HEXANEDIOL, ETHYLHEXYLGLYCERIN, PHENOXYETHANOL, CHLORPHENESIN.",
+     "url": "https://world.openbeautyfacts.org/product/0769915152685/superoxide-dismutase-3-enzyme-mist-sdem3-niod"
+    },
+    {
+     "code": "8683608064227",
+     "product_name": "JEONJU Pirinç Mayası Aydınlatıcı Leke Karşıtı Nemlendirici Tonik",
+     "brands": "Jeonju",
+     "categories_tags": [
+      "en:Anti-spot care",
+      "en:Brightening toners",
+      "en:Cosmetics",
+      "en:Face care",
+      "en:Face toners",
+      "en:Hydrating toners",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Aqua, Sodium Polyacrylate, Hydrogenated Polydecene, Trideceth-6, Oryza Sativa Bran Oil, Oryza Sativa Bran Extract, Amaranthus Caudatus Seed Extract, Niacinamide, Glycerin, Panthenol, Allantoin, Ethylhexylglycerin, Phenoxyethanol, Tetrasodium EDTA, Sodium Hydroxide.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8683608064227/jeonju-rice-yeast-pure-essential-toner"
+    },
+    {
+     "code": "3600524103934",
+     "product_name": "L'Oréal Paris Revitalift %5 Saf Glikolik Asit Peeling Etkili Tonik",
+     "brands": "L'Oréal Paris",
+     "categories_tags": [
+      "en:Chemical exfoliants",
+      "en:Cosmetics",
+      "en:Exfoliating toners",
+      "en:Face care",
+      "en:Peelings",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Aqua / Water, Glycolic Acid, Hydroxyethylpiperazine Ethane Sulfonic Acid, Glycerin, Sodium Hydroxide, Citric Acid, Pentylene Glycol, Aloe Barbadensis Leaf Juice, Citrullus Lanatus Fruit Extract / Watermelon Fruit Extract, Ascorbyl Glucoside, Panthenol, PEG-40 Hydrogenated Castor Oil, PPG-26-Buteth-26, Tocopherol, Bis-PEG-18 Methyl Ether Dimethyl Silane, Linalool, CI 14700 / Red 4, CI 19140 / Yellow 5, Potassium Sorbate, Salicylic Acid, Sodium Benzoate, Parfum / Fragrance",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3600524103934/l-oreal-paris-revitalift-5-pure-glycolic-acid-peeling-toner"
+    },
+    {
+     "code": "8681925607240",
+     "product_name": "Sinoz Glow Tonik %5 Glycolic Acid",
+     "brands": "Sinoz",
+     "categories_tags": [
+      "en:Face care",
+      "en:Face toners",
+      "en:Facial toners",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Aqua, Glycolic Acid, Glycerin, Niacinamide, Aloe Barbadensis Leaf Juice, Pentylene Glycol, Hamamelis Virginiana Leaf Water, Panax Ginseng Root Extract, Aesculus Hippocastanum Extract, Salicylic Acid, Sodium PCA, Sodium Lactate, Arginine, Aspartic Acid, PCA, Glycine, Alanine, Serine, Valine, Isoleucine, Proline, Threonine, Histidine, Phenylalanine, Phenoxyethanol, PPG-26-Buteth-26, Trisodium Ethylenediamine Disuccinate, Ethylhexylglycerin, Sodium Hydroxide, Potassium Sorbate, Citric Acid, Benzoic Acid, Dehydroacetic Acid, Sodium Benzoate, Tetrasodium Glutamate Diacetate.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8681925607240/sinoz-glow-tonik-5-glycolic-acid"
+    },
+    {
+     "code": "8683561170232",
+     "product_name": "Pure Choice Çift Fazlı Nemlendirici Sprey Tonik",
+     "brands": "Pure Choice",
+     "categories_tags": [
+      "en:Face care",
+      "en:Facial toners",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Camellia Sinensis Leaf Water, Aqua, Tremella Fuciformis Sporocarp Extract, Persea Gratissima Oil, 1,2-Hexanediol, Glycereth-26, Hydroxyethyl Urea, Butylene Glycol, Oryza Sativa (Rice) Bran Water, Artemisia Vulgaris Extract, Panthenol, Sodium Hyaluronate, Allantoin, Adenosine, Ceramide NP, Trehalose, Coconut Alkanes, Sodium Benzoate, Potassium Sorbate.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/8683561170232/pure-choice-cift-fazlı-nemlendirici-sprey-tonik"
+    },
+    {
+     "code": "0685706025047",
+     "product_name": "Dermokil Pirinç Mayası Beyazlatıcı Canlandırıcı Tonik 200 ml",
+     "brands": "Dermokil",
+     "categories_tags": [
+      "en:Face care",
+      "en:Facial toners",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Aqua, Glycerin, Propanediol, Glyceryl Caprylate/Caprate, Ethyl Palmitate, Oryza Sativa Bran Extract, Oryza Sativa Seed Water, Phenoxyethanol, Glyceryl Glucoside, Parfum, Oryza Sativa Bran Oil, Microcrystalline Cellulose, Sphingomonas Ferment Extract, Cellulose Gum, Ethylhexyl Olivate, Sodium Acrylates Copolymer, Polyglyceryl-4 Olivate, Molasses, Oryza Sativa (Rice) Lees Extract, Caprylyl Glycol, Citric Acid.",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/0685706025047/dermokil-pirinc-mayası-beyazlatıcı-canlandırıcı-tonik-200-ml"
+    },
+    {
+     "code": "4262351040357",
+     "product_name": "Astaxanthin Hyaluron Anytime Hydra Spray",
+     "brands": "caremare",
+     "categories_tags": [
+      "de:Toner Spray"
+     ],
+     "ingredients_text": "ALOE BARBADENSIS LEAF JUICE*, PENTYLENE GLYCOL, AQUA, GLUCONOLACTONE, POLYGLYCERYL-3 COCOATE, POLYGLYCERYL-4 CAPRATE, POLYGLYCERYL-6 CAPRYLATE, POLYGLYCERYL-6 RICINOLEATE, SODIUM HYDROXIDE, GLYCERIN, AVENA SATIVA KERNEL EXTRACT, CANNABIS SATIVA SEED OIL, SODIUM HYALURONATE, HAEMATOCOCCUS PLUVIALIS EXTRACT, SPIRULINA PLATENSIS POWDER, CENTELLA ASIATICA EXTRACT, *aus kontrolliert biologischem Anbau",
+     "labels_tags": [
+      "en:organic",
+      "de:Cosmos",
+      "de:Dermatest sehr gut",
+      "de:Naturkosmetik"
+     ],
+     "url": "https://world.openbeautyfacts.org/product/4262351040357/astaxanthin-hyaluron-anytime-hydra-spray-caremare"
+    },
+    {
+     "code": "3660005990897",
+     "product_name": "Yves Rocher Anti-Age Global The Glow Renewal Essence-in-Lotion",
+     "brands": "Yves Rocher",
+     "categories_tags": [
+      "en:Face care",
+      "en:Facial toners",
+      "en:Skin care",
+      "en:Toners"
+     ],
+     "ingredients_text": "Aqua/Water/Eau, Glycerin, Propylene Glycol, Alcohol, Diglycerin, Anthemis Nobilis Flower Water, Pentylene Glycol, Caprylic/Capric/Succinic Triglyceride, Syringa Vulgaris (Lilac) Extract, Hydrolyzed Opuntia Ficus-Indica Flower Extract, Achillea Maritima Callus Lysate, Hydroxyacetophenone, Polyacrylate Crosspolymer-6, Parfum/Fragrance, Xanthan Gum, Mica, 1,2-Hexanediol, Caprylyl Glycol, Citric Acid, Sodium Benzoate, Potassium Sorbate, Tin Oxide, CI 77491 (Iron Oxides), CI 77891 (Titanium Dioxide).",
+     "labels_tags": [],
+     "url": "https://world.openbeautyfacts.org/product/3660005990897/yves-rocher-anti-age-global-the-glow-renewal-essence-in-lotion"
+    }
+   ]
+  }
+ }
+}

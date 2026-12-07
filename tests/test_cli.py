@@ -6,6 +6,7 @@ from pathlib import Path
 
 from skincare_agent.agent import DISCLAIMER, Recommendation, RecommendationResult
 from skincare_agent.cli import main
+from skincare_agent.obf_client import SYNTHETIC_FIXTURE
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,6 +70,7 @@ def test_invalid_profile_exits_2_with_message(capsys):
 
 def test_python_dash_m_end_to_end_offline():
     env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "SKINCARE_LIVE_API")}
+    env["SKINCARE_FIXTURE"] = str(SYNTHETIC_FIXTURE)
     proc = subprocess.run(
         [sys.executable, "-m", "skincare_agent", "--skin-type", "dry", "--product", "moisturizer"],
         cwd=ROOT, env=env, capture_output=True, text=True, timeout=60,

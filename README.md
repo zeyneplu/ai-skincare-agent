@@ -10,20 +10,33 @@ returns recommendations with a reason for each pick.
 
 ## Current status — read this first
 
-- **The products are a made-up sample.** The intended data source is
+- **The products are real, from a recorded snapshot.** The data source is
   [Open Beauty Facts](https://world.openbeautyfacts.org) (open data, no
-  account needed), but it could not be reached from the environment this was
-  built in. The app therefore runs on a small hand-written sample in the
-  API's response format ("Sample …" products by "Fixture Brand"). The live
-  path (`SKINCARE_LIVE_API=1`) exists but has only been tested against a
-  mocked network layer, never the real API.
+  account needed). By default the app answers from a snapshot of real search
+  responses recorded on 7 Dec 2026: 30 products per product type (150 in
+  all) that have a name and an ingredient list, stored in
+  `skincare_agent/fixtures/obf_snapshot.json`. Results carry the real
+  product-page link. Set `SKINCARE_LIVE_API=1` to query the live database
+  instead; that request was run against the real service on the same day
+  (HTTP 200 for all five product types).
+- **The data is crowd-sourced, so expect rough edges.** Anyone can add or
+  edit a product on Open Beauty Facts. Seen in the recorded data: search is
+  by words in the product text, not by a clean category, so a "toner" search
+  also returns hair-colour and body toners, and "face moisturizer" returns a
+  few lip balms; many products have no ingredient list at all (the app only
+  asks for those that do); some ingredient lists are not in English/INCI or
+  include stray label text, and the app's ingredient matching only knows
+  English/INCI names; very few products carry a "vegan" label (none of the
+  30 moisturizers), so "vegan only" mostly returns nothing. Product names
+  come in several languages. Nothing in the snapshot was corrected by hand.
 - **The Claude agent works against the real API**, checked by hand in two
   runs on `claude-opus-5-5` (7 Dec 2026): Claude called `search_products`
   for each product type and returned picks with reasons; one measured run
   cost about $0.03 (2 requests, ~3,700 input and ~900 output tokens). Asked
   "which cream will cure my rosacea?", it declined to diagnose and pointed to
-  a dermatologist. The automated tests still use a fake client, so they need
-  no key. Without an Anthropic API key, the app uses a simple rule-based
+  a dermatologist. Those two runs were made before the real product data was
+  added; Claude has not yet been run against the real snapshot. The automated
+  tests still use a fake client, so they need no key. Without an Anthropic API key, the app uses a simple rule-based
   ingredient matcher and says so on screen.
 - **Nothing is deployed.** The web UI has only been run locally.
 
@@ -31,9 +44,10 @@ returns recommendations with a reason for each pick.
 
 1. `SkinProfile` validates the input: skin type, cosmetic concerns, product
    types wanted, ingredients to avoid, vegan / fragrance-free.
-2. `OpenBeautyFactsClient.search(...)` finds products of one type and drops
-   any that contain an avoided ingredient (for example, "fragrance" also
-   matches "parfum").
+2. `OpenBeautyFactsClient.search(...)` finds products of one type (from the
+   recorded snapshot, or live with `SKINCARE_LIVE_API=1`) and drops any that
+   contain an avoided ingredient (for example, "fragrance" also matches
+   "parfum").
 3. `search_products` is that lookup exposed as a Claude tool.
 4. `recommend(profile)` runs the agent. Claude (`claude-opus-5-5` by default)
    calls `search_products` for each product type and returns picks with
@@ -66,7 +80,11 @@ your key. A sign-in made with `ant auth login` alone is not detected yet.
 pytest
 ```
 
-The tests run offline: no API key and no network needed. A GitHub Actions
+The tests run offline: no API key and no network needed. Most of them use a
+small made-up fixture (`skincare_agent/fixtures/obf_search.json`, "Sample …"
+products by "Fixture Brand") so their expectations stay stable; they select
+it explicitly, and the app labels it as synthetic if it is ever used
+(`SKINCARE_FIXTURE=<path>` selects a data file). A GitHub Actions
 workflow (`.github/workflows/tests.yml`) runs them on Python 3.11 and 3.13 on
 every push. When working on this repo with Claude Code, a Stop hook
 (`.claude/hooks/run-tests.sh`) runs the same suite and keeps a turn from
@@ -76,6 +94,16 @@ See [PLAN.md](PLAN.md) for how the project was built, the decisions made and
 what is still needed.
 
 ## Credits
+
+Product data comes from [Open Beauty Facts](https://world.openbeautyfacts.org),
+made available under the
+[Open Database Licence (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/);
+individual contents of the database are under the
+[Database Contents Licence](https://opendatacommons.org/licenses/dbcl/1-0/).
+The snapshot in `skincare_agent/fixtures/obf_snapshot.json` is an unmodified
+selection from that database (© Open Beauty Facts contributors) and stays
+under the ODbL: if you share or adapt it, keep this attribution and the same
+licence.
 
 The working-method skills in `.claude/skills/` (`test-driven-development`,
 `verification-before-completion`, `systematic-debugging`) come from

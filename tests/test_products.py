@@ -3,7 +3,7 @@ import urllib.parse
 
 import pytest
 
-from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError
+from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError, live_search_url, SYNTHETIC_FIXTURE
 from skincare_agent.products import Product
 
 RAW = {
@@ -49,7 +49,7 @@ def test_to_dict_is_json_serialisable():
 # --- fixture (offline) mode ---
 
 def test_fixture_search_returns_products_for_every_type():
-    client = OpenBeautyFactsClient(live=False)
+    client = OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
     for kind in ("cleanser", "moisturizer", "serum", "sunscreen", "toner"):
         found = client.search(kind)
         assert found, kind
@@ -57,7 +57,7 @@ def test_fixture_search_returns_products_for_every_type():
 
 
 def test_search_filters_avoided_ingredients_and_vegan():
-    client = OpenBeautyFactsClient(live=False)
+    client = OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
     everything = client.search("moisturizer")
     no_fragrance = client.search("moisturizer", avoid_ingredients=["fragrance"])
     assert 0 < len(no_fragrance) < len(everything)
@@ -68,7 +68,7 @@ def test_search_filters_avoided_ingredients_and_vegan():
 
 
 def test_search_respects_limit_and_rejects_unknown_type():
-    client = OpenBeautyFactsClient(live=False)
+    client = OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
     assert len(client.search("moisturizer", limit=1)) == 1
     with pytest.raises(ValueError):
         client.search("lipstick")
@@ -97,9 +97,40 @@ def test_live_search_builds_request_and_parses_response():
     parsed = urllib.parse.urlparse(url)
     q = urllib.parse.parse_qs(parsed.query)
     assert parsed.netloc == "world.openbeautyfacts.org"
-    assert q["search_terms"] == ["moisturizer"] and q["json"] == ["1"]
+    assert q["search_terms"] == ["face moisturizer"] and q["json"] == ["1"]
     assert "ingredients_text" in q["fields"][0]
     assert "User-Agent" in headers and timeout > 0
+
+
+@pytest.mark.parametrize(
+    "product_type, terms",
+    [
+        ("cleanser", "cleanser"),
+        ("moisturizer", "face moisturizer"),
+        ("serum", "face serum"),
+        ("sunscreen", "sunscreen"),
+        ("toner", "toner"),
+    ],
+)
+def test_live_request_is_the_one_verified_against_the_real_api(product_type, terms):
+    # Verified by hand against world.openbeautyfacts.org on 2026-12-07 (see PLAN.md).
+    q = urllib.parse.parse_qs(urllib.parse.urlparse(live_search_url(product_type)).query)
+    assert q["search_terms"] == [terms]
+    assert (q["action"], q["json"], q["search_simple"], q["page_size"]) == (["process"], ["1"], ["1"], ["50"])
+    # only products whose ingredient list has been entered
+    assert (q["tagtype_0"], q["tag_contains_0"], q["tag_0"]) == (["states"], ["contains"], ["ingredients-completed"])
+    assert q["fields"] == ["code,product_name,brands,categories_tags,ingredients_text,labels_tags,url"]
+
+
+def test_live_search_uses_that_request():
+    urls = []
+
+    def fake_get(url, headers, timeout):
+        urls.append(url)
+        return json.dumps({"products": []})
+
+    OpenBeautyFactsClient(live=True, http_get=fake_get).search("serum")
+    assert urls == [live_search_url("serum")]
 
 
 @pytest.mark.parametrize("failure", [OSError("boom"), "not json", json.dumps({"nope": 1})])

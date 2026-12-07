@@ -1,9 +1,12 @@
 """Product lookup against Open Beauty Facts (https://world.openbeautyfacts.org).
 
 Two modes:
-- offline (default): answers from the bundled fixture, which is SYNTHETIC
-  (hand-written in the API's response shape; see PLAN.md).
+- offline (default): answers from a bundled snapshot of REAL search responses,
+  recorded from the live API (fixtures/obf_snapshot.json, ODbL).
 - live (SKINCARE_LIVE_API=1): calls the public search endpoint. No key needed.
+
+The tests use a small SYNTHETIC fixture instead (fixtures/obf_search.json,
+made-up "Sample ..." products), via `fixture_path` or SKINCARE_FIXTURE.
 """
 
 from __future__ import annotations
@@ -21,8 +24,22 @@ from .profile import PRODUCT_TYPES
 
 SEARCH_URL = "https://world.openbeautyfacts.org/cgi/search.pl"
 FIELDS = "code,product_name,brands,categories_tags,ingredients_text,labels_tags,url"
-FIXTURE = Path(__file__).parent / "fixtures" / "obf_search.json"
+SNAPSHOT = Path(__file__).parent / "fixtures" / "obf_snapshot.json"  # real, recorded
+SYNTHETIC_FIXTURE = Path(__file__).parent / "fixtures" / "obf_search.json"  # made up, for tests
+LIVE_SOURCE = "Open Beauty Facts (live)"
+SYNTHETIC_SOURCE = "Synthetic sample data (not real products)"
 USER_AGENT = "ai-skincare-agent/0.1 (student portfolio project)"
+
+# Full-text search terms per product type, chosen by running them against the
+# real API on 2026-12-07 (PLAN.md, step 8). The category taxonomy is too thinly
+# filled in to search by category tag.
+SEARCH_TERMS = {
+    "cleanser": "cleanser",
+    "moisturizer": "face moisturizer",
+    "serum": "face serum",
+    "sunscreen": "sunscreen",
+    "toner": "toner",
+}
 
 HttpGet = Callable[[str, dict, float], str]
 
@@ -37,11 +54,73 @@ def _urllib_get(url: str, headers: dict, timeout: float) -> str:
         return resp.read().decode("utf-8")
 
 
+def describe_source(client) -> str:
+    """`client.data_source`, with a fallback for stand-in clients that only have `.live`."""
+    try:
+        return client.data_source
+    except ProductAPIError:
+        return "Product data unavailable"
+    except AttributeError:
+        return LIVE_SOURCE if getattr(client, "live", False) else SYNTHETIC_SOURCE
+
+
+def live_search_url(product_type: str) -> str:
+    """The search request for one product type, limited to products whose
+    ingredient list has been entered."""
+    query = urllib.parse.urlencode(
+        {
+            "search_terms": SEARCH_TERMS[product_type],
+            "search_simple": 1,
+            "action": "process",
+            "json": 1,
+            "page_size": 50,
+            "tagtype_0": "states",
+            "tag_contains_0": "contains",
+            "tag_0": "ingredients-completed",
+            "fields": FIELDS,
+        }
+    )
+    return f"{SEARCH_URL}?{query}"
+
+
 class OpenBeautyFactsClient:
-    def __init__(self, live: bool | None = None, http_get: HttpGet | None = None, timeout: float = 10.0):
+    def __init__(
+        self,
+        live: bool | None = None,
+        http_get: HttpGet | None = None,
+        timeout: float = 10.0,
+        fixture_path: str | Path | None = None,
+    ):
         self.live = os.environ.get("SKINCARE_LIVE_API") == "1" if live is None else live
         self._http_get = http_get or _urllib_get
         self.timeout = timeout
+        self.fixture_path = Path(fixture_path or os.environ.get("SKINCARE_FIXTURE") or SNAPSHOT)
+        self._offline_data: dict | None = None
+
+    def _offline(self) -> dict:
+        if self._offline_data is None:
+            try:
+                data = json.loads(self.fixture_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                raise ProductAPIError(f"Could not read product data file {self.fixture_path}: {exc}") from exc
+            if not isinstance(data, dict) or not isinstance(data.get("responses"), dict):
+                raise ProductAPIError(f"Product data file {self.fixture_path} has no 'responses'.")
+            self._offline_data = data
+        return self._offline_data
+
+    @property
+    def synthetic(self) -> bool:
+        """True when answers come from made-up data: an offline file with no recording date."""
+        return not self.live and not self._offline().get("recorded")
+
+    @property
+    def data_source(self) -> str:
+        """Where the products come from, in words shown to users and to Claude."""
+        if self.live:
+            return LIVE_SOURCE
+        if self.synthetic:
+            return SYNTHETIC_SOURCE
+        return f"Open Beauty Facts snapshot (recorded {self._offline()['recorded']})"
 
     def search(
         self,
@@ -70,27 +149,17 @@ class OpenBeautyFactsClient:
                 continue
             if avoid and (not p.ingredients or any(p.contains(a) for a in avoid)):
                 continue
-            if not self.live:
-                p = replace(p, url="")  # sample barcodes are fake: a link would mislead
+            if self.synthetic:
+                p = replace(p, url="")  # made-up barcodes: a link would mislead
             out.append(p)
         return out[: max(limit, 0)]
 
     def _fetch_fixture(self, product_type: str) -> dict:
-        return json.loads(FIXTURE.read_text(encoding="utf-8"))["responses"][product_type]
+        return self._offline()["responses"].get(product_type)
 
     def _fetch_live(self, product_type: str) -> dict:
-        query = urllib.parse.urlencode(
-            {
-                "search_terms": product_type,
-                "search_simple": 1,
-                "action": "process",
-                "json": 1,
-                "page_size": 50,
-                "fields": FIELDS,
-            }
-        )
         try:
-            body = self._http_get(f"{SEARCH_URL}?{query}", {"User-Agent": USER_AGENT}, self.timeout)
+            body = self._http_get(live_search_url(product_type), {"User-Agent": USER_AGENT}, self.timeout)
             return json.loads(body)
         except (OSError, ValueError) as exc:
             raise ProductAPIError(f"Product API request failed: {exc}") from exc

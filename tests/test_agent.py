@@ -6,7 +6,7 @@ import httpx2
 import pytest
 
 from skincare_agent.agent import DEFAULT_MODEL, DISCLAIMER, recommend
-from skincare_agent.obf_client import OpenBeautyFactsClient
+from skincare_agent.obf_client import OpenBeautyFactsClient, SYNTHETIC_FIXTURE
 from skincare_agent.profile import SkinProfile
 from skincare_agent.tools import TOOLS
 
@@ -20,7 +20,7 @@ def no_keys(monkeypatch):
 
 
 def products():
-    return OpenBeautyFactsClient(live=False)
+    return OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
 
 
 def tool_use(id, product_type, **extra):

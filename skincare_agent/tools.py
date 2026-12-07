@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 
-from .obf_client import ProductAPIError
+from .obf_client import ProductAPIError, describe_source
 from .profile import PRODUCT_TYPES
 
 MAX_RESULTS = 10
@@ -64,11 +64,9 @@ def execute_tool(name: str, tool_input: dict, client) -> tuple[str, bool]:
         )
     except (ValueError, ProductAPIError) as exc:
         return _error(str(exc))
-    source = (
-        "Open Beauty Facts (live)"
-        if client.live
-        else "SYNTHETIC sample data (not real products); say so if you mention these products"
-    )
+    source = describe_source(client)
+    if "synthetic" in source.lower():
+        source = "SYNTHETIC sample data (not real products); say so if you mention these products"
     return (
         json.dumps(
             {

@@ -1,12 +1,12 @@
 import json
 
-from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError
+from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError, SYNTHETIC_FIXTURE
 from skincare_agent.profile import PRODUCT_TYPES
 from skincare_agent.tools import SEARCH_PRODUCTS_TOOL, TOOLS, execute_tool
 
 
 def offline():
-    return OpenBeautyFactsClient(live=False)
+    return OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
 
 
 def test_schema_has_anthropic_tool_shape():

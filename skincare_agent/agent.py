@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 import anthropic
 
-from .obf_client import OpenBeautyFactsClient, ProductAPIError
+from .obf_client import OpenBeautyFactsClient, ProductAPIError, describe_source
 from .profile import SkinProfile
 from .tools import TOOLS, execute_tool
 
@@ -124,10 +124,6 @@ def recommend(
         return _rule_based(profile, product_client, warnings=[f"Claude run failed ({exc}); used rule-based matching instead."])
 
 
-def _data_source(product_client) -> str:
-    return "Open Beauty Facts (live)" if product_client.live else "Synthetic sample data (not real products)"
-
-
 def _run_claude(profile, product_client, client) -> RecommendationResult:
     model = os.environ.get("SKINCARE_MODEL") or DEFAULT_MODEL
     messages = [{"role": "user", "content": profile.describe()}]
@@ -191,7 +187,7 @@ def _parse_final(response, seen, profile, product_client) -> RecommendationResul
                 reasons=tuple(str(r) for r in item.get("reasons", [])),
             )
         )
-    return RecommendationResult(tuple(recs), summary, "claude", _data_source(product_client), tuple(warnings))
+    return RecommendationResult(tuple(recs), summary, "claude", describe_source(product_client), tuple(warnings))
 
 
 def _rule_based(profile, product_client, warnings=()) -> RecommendationResult:
@@ -220,4 +216,4 @@ def _rule_based(profile, product_client, warnings=()) -> RecommendationResult:
             reasons.append("Labelled vegan.")
         recs.append(Recommendation(product_type, best.code, best.name, best.brand, best.url, tuple(reasons)))
     summary = "Rule-based picks: products whose ingredients match your skin type and concerns."
-    return RecommendationResult(tuple(recs), summary, "rule-based", _data_source(product_client), tuple(warnings))
+    return RecommendationResult(tuple(recs), summary, "rule-based", describe_source(product_client), tuple(warnings))

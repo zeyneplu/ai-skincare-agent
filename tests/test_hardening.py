@@ -8,7 +8,7 @@ from streamlit.testing.v1 import AppTest
 from skincare_agent import agent
 from skincare_agent.agent import Recommendation, RecommendationResult, recommend
 from skincare_agent.cli import main
-from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError
+from skincare_agent.obf_client import OpenBeautyFactsClient, ProductAPIError, SYNTHETIC_FIXTURE
 from skincare_agent.profile import PRODUCT_TYPES, SkinProfile
 
 APP = str(Path(__file__).resolve().parents[1] / "app.py")
@@ -28,7 +28,7 @@ def live_result(url):
 
 
 def test_sample_products_have_no_link():
-    client = OpenBeautyFactsClient(live=False)
+    client = OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE)
     for kind in PRODUCT_TYPES:
         assert all(p.url == "" for p in client.search(kind)), kind
 
@@ -59,7 +59,7 @@ def test_anthropic_client_gets_a_bounded_timeout(monkeypatch):
         raise agent.AgentError("stop here")  # no network: we only check construction
 
     monkeypatch.setattr(agent.anthropic, "Anthropic", factory)
-    result = recommend(SkinProfile("dry", product_types=["moisturizer"]), product_client=OpenBeautyFactsClient(live=False))
+    result = recommend(SkinProfile("dry", product_types=["moisturizer"]), product_client=OpenBeautyFactsClient(live=False, fixture_path=SYNTHETIC_FIXTURE))
     assert made and 0 < made[0]["timeout"] <= 120
     assert result.mode == "rule-based"  # construction failure falls back too
 
