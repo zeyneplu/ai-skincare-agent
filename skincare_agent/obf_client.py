@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import replace
 import urllib.parse
 import urllib.request
@@ -52,6 +53,26 @@ def _urllib_get(url: str, headers: dict, timeout: float) -> str:
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8")
+
+
+# Words that mark a product as not a face-care product of the searched type.
+# The search is by words, not category, so it also returns lip balms, hair
+# toners, make-up removers and body-only products (seen in the real data).
+OFF_TYPE_WORDS = {"lip", "lips", "hair", "shampoo", "soap", "remover", "scalp", "nail", "foot", "deodorant"}
+FACE_WORDS = {"face", "facial"}
+
+
+def is_relevant(product) -> bool:
+    """False for products that are clearly not face care, judged by name and categories."""
+    name_words = set(re.findall(r"[a-z]+", product.name.lower()))
+    words = name_words | set(re.findall(r"[a-z]+", " ".join(product.categories).lower()))
+    if words & OFF_TYPE_WORDS:
+        return False
+    if name_words & {"eye", "eyes"} and not name_words & FACE_WORDS:
+        return False
+    if "body" in words and not words & FACE_WORDS:
+        return False
+    return True
 
 
 def describe_source(client) -> str:
@@ -145,7 +166,7 @@ class OpenBeautyFactsClient:
         out = []
         for raw in items:
             p = Product.from_obf(raw) if isinstance(raw, dict) else None
-            if p is None or (vegan and not p.vegan):
+            if p is None or not is_relevant(p) or (vegan and not p.vegan):
                 continue
             if avoid and (not p.ingredients or any(p.contains(a) for a in avoid)):
                 continue

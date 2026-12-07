@@ -14,6 +14,23 @@ SYNONYMS = {
 }
 
 
+# "Ingredients:", "Active ingredients:", "Other ingredients:" ... as printed on labels.
+_MARKER = re.compile(r"(?:(?:in)?active|other)?\s*ingr[eé]dients?\s*:", re.IGNORECASE)
+
+
+def _ingredient_list(text: str) -> str:
+    """Drop label text typed in around the ingredient list (crowd-sourced data).
+
+    Text before the first "Ingredients:" marker is kept only if it looks like a
+    list itself (has a comma), e.g. active ingredients; marketing claims such as
+    "SANS PARFUM" are dropped so they cannot be mistaken for ingredients.
+    """
+    first = _MARKER.search(text)
+    if first and "," not in text[: first.start()]:
+        text = text[first.start():]
+    return _MARKER.sub(", ", text)
+
+
 @dataclass(frozen=True)
 class Product:
     code: str
@@ -31,7 +48,7 @@ class Product:
         name = str(raw.get("product_name") or "").strip()
         if not code or not name:
             return None
-        text = str(raw.get("ingredients_text") or "")
+        text = _ingredient_list(str(raw.get("ingredients_text") or ""))
         ingredients = tuple(
             i for i in (re.sub(r"\s+", " ", part).strip(" .*").lower() for part in re.split(r"[,;]", text)) if i
         )

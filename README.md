@@ -23,10 +23,13 @@ returns recommendations with a reason for each pick.
   edit a product on Open Beauty Facts. Seen in the recorded data: search is
   by words in the product text, not by a clean category, so a "toner" search
   also returns hair-colour and body toners, and "face moisturizer" returns a
-  few lip balms; many products have no ingredient list at all (the app only
-  asks for those that do); some ingredient lists are not in English/INCI or
-  include stray label text, and the app's ingredient matching only knows
-  English/INCI names; very few products carry a "vegan" label (none of the
+  few lip balms. The app filters out products whose name or categories mark
+  them as lip, hair, eye-only or body-only products (9 of the 150 in the
+  snapshot), but that word filter will not catch everything. Many products
+  have no ingredient list at all (the app only asks for those that do); some
+  ingredient lists are not in English/INCI, and the app's ingredient matching
+  only knows English/INCI names. Label text typed in before an
+  "Ingredients:" marker (such as "SANS PARFUM") is ignored; very few products carry a "vegan" label (none of the
   30 moisturizers), so "vegan only" mostly returns nothing. Product names
   come in several languages. Nothing in the snapshot was corrected by hand.
 - **The Claude agent works against the real API**, checked by hand in two
@@ -60,14 +63,22 @@ returns recommendations with a reason for each pick.
 
 ## Run it
 
+You need Python 3.11 or newer and git. On macOS the command is `python3`
+(plain `python` only exists once the virtual environment is active).
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+git clone https://github.com/zeyneplu/ai-skincare-agent.git
+cd ai-skincare-agent                 # run everything from inside this folder
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 streamlit run app.py          # web UI, then open http://localhost:8501
 python -m skincare_agent --skin-type sensitive --concern redness --product moisturizer --fragrance-free
 python -m skincare_agent --help
 ```
+
+In a new terminal window, `cd` into the folder and run
+`source .venv/bin/activate` again first.
 
 To use Claude instead of the rule-based matcher, set `ANTHROPIC_API_KEY` (or
 `ANTHROPIC_AUTH_TOKEN`) in your environment; see `.env.example`. Never commit

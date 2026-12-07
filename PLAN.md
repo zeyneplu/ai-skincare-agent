@@ -39,6 +39,9 @@ Each step is a small increment that runs and is tested on its own.
       snapshot of real products with real links; the synthetic fixture is used
       by tests only; data-source labels say which of the three is in use;
       ODbL attribution in the README.
+- [x] 9. Data quality on real data: relevance filter for off-type products
+      and ingredient-list cleanup (label text before "Ingredients:"); README
+      setup instructions fixed (clone step, `python3`).
 
 ## Decisions
 
@@ -186,14 +189,16 @@ Each step is a small increment that runs and is tested on its own.
     toners include one hair-colour toner and one body toner (the live
     response of 50 has more of both), the moisturizers include three lip
     products and a body-and-face lotion, the cleansers include a castile
-    body soap and eye make-up remover pads. The app does not filter these
-    out. The same product can also appear under several barcodes.
+    body soap and eye make-up remover pads. Since step 9 a word filter on
+    name and categories drops lip, hair, eye-only and body-only products
+    (9 of the 150 snapshot products, none wrongly on inspection); it cannot
+    catch every case. The same product can also appear under several barcodes.
   - Ingredient matching only knows English/INCI names. Some lists are in
-    another language or start with stray label text (for example "SANS
-    PARFUM NON COMEDOGENE ... INGREDIENTS: AQUA"), so a match can be missed,
-    and a "free from" claim typed into the ingredient field can be read as an
-    ingredient: a product whose label says "sans parfum" would be dropped by
-    a fragrance filter.
+    another language, so a match can be missed. Since step 9, label text
+    before an "Ingredients:" marker (for example "SANS PARFUM NON COMEDOGENE
+    ... INGREDIENTS: AQUA") is ignored unless it looks like a list itself
+    (active ingredients); a "free from" claim placed elsewhere in the field
+    could still be read as an ingredient.
   - The ingredient splitter cuts at every comma, so "1,2-Hexanediol" becomes
     two pieces. Harmless for the current keyword matching.
   - Few products carry the `en:vegan` label (5 cleansers, 0 moisturizers,
