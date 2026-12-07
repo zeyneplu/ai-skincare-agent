@@ -42,6 +42,10 @@ Each step is a small increment that runs and is tested on its own.
 - [x] 9. Data quality on real data: relevance filter for off-type products
       and ingredient-list cleanup (label text before "Ingredients:"); README
       setup instructions fixed (clone step, `python3`).
+- [x] 10. Ranking model: products x ingredients matrix (position and rarity
+      weights), SVD latent space, profile as a query vector, diversity-aware
+      selection; wired into the `search_products` tool and the no-Claude
+      fallback; evaluation script; more robust ingredient-list parsing.
 
 ## Decisions
 
@@ -179,6 +183,23 @@ Each step is a small increment that runs and is tested on its own.
   - Sorting by popularity was not tried: the default order already put
     widely sold products first.
 
+- **Ranking model (step 10)**: the owner reported that recommendations were
+  always the same products. Cause, measured: the tool returned the first 10
+  products in database order regardless of profile, and the fallback picked
+  2 distinct cleansers across 40 profiles. Fix: a content-based model in
+  `ranking.py` (see README "How it works"). Collaborative filtering was not
+  an option: there is no user rating data. Settings chosen from
+  `scripts/evaluate_ranking.py`: diversity 0.5 (brand share 21% -> 14% for
+  3 points of fit), latent weight 0.3 (held-out recovery 0.70 vs 0.50 chance;
+  no measurable effect on variety/fit at this pool size), latent dimensions
+  capped at half the pool (at full rank recovery fell to chance). `numpy` is
+  the only new dependency. Parsing fixes found along the way: lists separated
+  by " - ", bullets, pipes or full stops; entries over 60 characters are
+  treated as label text (they can exclude a product, never earn a match).
+  A code review of the change found ten issues; all are fixed with tests
+  (`tests/test_review_fixes.py`). One of them (fallback inspecting only the
+  top 5) could not be reproduced and was fixed as a precaution.
+
 ## Known issues
 
 - Fixed in step 7: sample products used to carry openbeautyfacts.org links
@@ -212,6 +233,12 @@ Each step is a small increment that runs and is tested on its own.
 - Not checked: a Claude run on the real data (no API key was used in step 8),
   and the Streamlit page in a real browser with real data (covered by
   `AppTest` only).
+
+- Ranking limits: the model's ingredient-to-concern table is hand-written;
+  substring stems can still credit look-alike ingredients (only the urea
+  preservatives are excluded); with about 28 products per type the pool, not
+  the model, limits variety; nothing measures whether real users like the
+  picks.
 
 ## Needs from owner
 

@@ -18,7 +18,8 @@ import anthropic
 
 from .obf_client import OpenBeautyFactsClient, ProductAPIError, describe_source
 from .profile import SkinProfile
-from .tools import TOOLS, execute_tool
+from .ranking import ProductSpace, label_names, profile_weights
+from .tools import POOL_SIZE, TOOLS, execute_tool
 
 DEFAULT_MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
@@ -35,7 +36,7 @@ DISCLAIMER = (
 
 SYSTEM_PROMPT = f"""You recommend skincare products for one person, based on their skin type and preferences.
 
-Use the search_products tool to find real candidates for each product type they want. Recommend only products that a search_products result returned, identified by their exact `code`. Pick at most two per product type, and explain each choice in one or two short reasons tied to the person's skin type, concerns and constraints, citing specific ingredients from the tool data. If nothing suitable came back for a type, leave it out and say so in the summary.
+Use the search_products tool to find real candidates for each product type they want. Pass the person's skin_type and concerns on every call, plus avoid_ingredients and vegan when they apply, and use prefer_ingredients to steer towards ingredients that suit this particular person (including anything in their notes). The tool ranks candidates by ingredient fit and reports what matched; it does not know the person's notes, so read the ingredient lists yourself and search again with different prefer_ingredients if the first candidates are a poor fit. Recommend only products that a search_products result returned, identified by their exact `code`. Pick at most two per product type, from different brands where you can, and explain each choice in one or two short reasons tied to the person's skin type, concerns and constraints, citing specific ingredients from the tool data. If nothing suitable came back for a type, leave it out and say so in the summary.
 
 You do not give medical advice: no diagnoses, no treatment of conditions, no claims that a product cures or treats anything. If the person's notes describe a medical problem, suggest seeing a dermatologist in the summary. If the tool's data_source says the data is synthetic sample data, say so in the summary.
 
@@ -63,21 +64,6 @@ FINAL_SCHEMA = {
     "additionalProperties": False,
 }
 
-# Ingredient keywords commonly used for each skin type / concern (cosmetic, not medical).
-GOOD_FOR = {
-    "dry": ("ceramide", "glycerin", "hyaluronic", "squalane", "shea", "panthenol"),
-    "oily": ("niacinamide", "salicylic", "zinc", "hyaluronic"),
-    "combination": ("niacinamide", "hyaluronic", "glycerin"),
-    "normal": ("glycerin", "hyaluronic", "panthenol"),
-    "sensitive": ("panthenol", "centella", "ceramide", "zinc oxide"),
-    "dryness": ("ceramide", "glycerin", "hyaluronic", "squalane", "shea"),
-    "oiliness": ("niacinamide", "salicylic", "zinc"),
-    "dullness": ("ascorbic", "glycolic", "niacinamide"),
-    "redness": ("centella", "niacinamide", "panthenol"),
-    "fine lines": ("ascorbic", "hyaluronic", "squalane"),
-    "uneven tone": ("niacinamide", "ascorbic", "glycolic"),
-    "large pores": ("niacinamide", "salicylic", "zinc"),
-}
 SENSITIVE_AVOID = ("fragrance", "alcohol")
 
 
@@ -191,29 +177,31 @@ def _parse_final(response, seen, profile, product_client) -> RecommendationResul
 
 
 def _rule_based(profile, product_client, warnings=()) -> RecommendationResult:
+    """No Claude: take the top-ranked product of each type from the ranking model."""
     wanted = [profile.skin_type, *profile.concerns]
-    keywords = {k for w in wanted for k in GOOD_FOR.get(w, ())}
+    weights = profile_weights(profile.skin_type, profile.concerns)
     avoid = list(profile.avoid_ingredients)
     if profile.skin_type == "sensitive":
         avoid += [a for a in SENSITIVE_AVOID if a not in avoid]
     recs, warnings = [], list(warnings)
     for product_type in profile.product_types:
         try:
-            candidates = product_client.search(product_type, avoid_ingredients=avoid, vegan=profile.vegan)
+            pool = product_client.search(product_type, avoid_ingredients=avoid, vegan=profile.vegan, limit=POOL_SIZE)
         except ProductAPIError as exc:
             warnings.append(f"Could not search for {product_type}: {exc}")
             continue
-        scored = [(sorted({k for k in keywords if any(k in i for i in p.ingredients)}), p) for p in candidates]
-        scored = [(hits, p) for hits, p in scored if hits]
-        if not scored:
+        best = next((r for r in ProductSpace(pool).rank(weights, limit=len(pool)) if r.matched), None)
+        if best is None:
             warnings.append(f"No {product_type} matched your skin type and filters.")
             continue
-        hits, best = max(scored, key=lambda s: len(s[0]))
-        reasons = [f"Contains {', '.join(hits)}, often chosen for {' / '.join(wanted)} skin."]
+        p = best.product
+        # Show the ingredient names as printed on the label, not the matching stems.
+        found = label_names(p, best.matched) or list(best.matched)
+        reasons = [f"Contains {', '.join(found)}, often chosen for {' / '.join(wanted)} skin."]
         if avoid:
             reasons.append(f"Ingredient list has none of: {', '.join(avoid)}.")
         if profile.vegan:
             reasons.append("Labelled vegan.")
-        recs.append(Recommendation(product_type, best.code, best.name, best.brand, best.url, tuple(reasons)))
-    summary = "Rule-based picks: products whose ingredients match your skin type and concerns."
+        recs.append(Recommendation(product_type, p.code, p.name, p.brand, p.url, tuple(reasons)))
+    summary = "Rule-based picks: for each product type, the product whose ingredient list best fits your skin type and concerns."
     return RecommendationResult(tuple(recs), summary, "rule-based", describe_source(product_client), tuple(warnings))

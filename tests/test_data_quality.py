@@ -65,3 +65,18 @@ def test_active_and_other_ingredient_sections_are_joined():
     p = product("Face Moisturizer", ingredients=(
         "ACTIVE INGREDIENTS: Octinoxate 7.50%, Avobenzone 2.20%. OTHER INGREDIENTS: Water, Cyclomethicone"))
     assert p.ingredients == ("octinoxate 7.50%", "avobenzone 2.20%", "water", "cyclomethicone")
+
+
+def test_dash_separated_ingredient_lists_are_split():
+    p = product("Revitalift Cleanser", ingredients="AQUA / WATER - SODIUM LAURETH SULFATE - COCO-BETAINE - GLYCERIN - SALICYLIC ACID")
+    assert p.ingredients == ("aqua / water", "sodium laureth sulfate", "coco-betaine", "glycerin", "salicylic acid")
+
+
+def test_bullet_and_pipe_separated_lists_are_split():
+    assert product("X", ingredients="Aqua • Glycerin · Niacinamide | Panthenol").ingredients == (
+        "aqua", "glycerin", "niacinamide", "panthenol")
+
+
+def test_full_stop_separated_lists_are_split_without_breaking_names():
+    p = product("Toner", ingredients="Aqua. Niacinamide. Sodium Hyaluronate. 1.2-Hexanediol, C.I. 77891.")
+    assert p.ingredients == ("aqua", "niacinamide", "sodium hyaluronate", "1.2-hexanediol", "c.i. 77891")

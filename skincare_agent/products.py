@@ -14,6 +14,13 @@ SYNONYMS = {
 }
 
 
+# Between ingredients: comma, semicolon, bullet, pipe, " - ", or a full stop
+# followed by a space (but not the one inside "C.I. 77891", nor after a one- or
+# two-letter abbreviation such as "St. John's wort").
+_SEPARATORS = re.compile(
+    r"[,;•·|]|\s-\s|(?<![A-Za-z]\.[A-Za-z])(?<!\b[A-Za-z])(?<!\b[A-Za-z]{2})\.\s+(?=[A-Za-z0-9])"
+)
+
 # "Ingredients:", "Active ingredients:", "Other ingredients:" ... as printed on labels.
 _MARKER = re.compile(r"(?:(?:in)?active|other)?\s*ingr[eé]dients?\s*:", re.IGNORECASE)
 
@@ -22,11 +29,12 @@ def _ingredient_list(text: str) -> str:
     """Drop label text typed in around the ingredient list (crowd-sourced data).
 
     Text before the first "Ingredients:" marker is kept only if it looks like a
-    list itself (has a comma), e.g. active ingredients; marketing claims such as
+    list itself (has a comma or percentages), e.g. active ingredients; marketing claims such as
     "SANS PARFUM" are dropped so they cannot be mistaken for ingredients.
     """
     first = _MARKER.search(text)
-    if first and "," not in text[: first.start()]:
+    prefix = text[: first.start()] if first else ""
+    if first and "," not in prefix and "%" not in prefix:
         text = text[first.start():]
     return _MARKER.sub(", ", text)
 
@@ -50,7 +58,7 @@ class Product:
             return None
         text = _ingredient_list(str(raw.get("ingredients_text") or ""))
         ingredients = tuple(
-            i for i in (re.sub(r"\s+", " ", part).strip(" .*").lower() for part in re.split(r"[,;]", text)) if i
+            i for i in (re.sub(r"\s+", " ", part).strip(" .*").lower() for part in _SEPARATORS.split(text)) if i
         )
         return cls(
             code=code,

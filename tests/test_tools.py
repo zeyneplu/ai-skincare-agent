@@ -27,7 +27,7 @@ def test_execute_returns_compact_json_products():
     assert data["product_type"] == "serum"
     assert data["count"] == len(data["products"]) > 0
     first = data["products"][0]
-    assert set(first) == {"code", "name", "brand", "vegan", "ingredients", "url"}
+    assert set(first) == {"code", "name", "brand", "vegan", "matched", "match_score", "ingredients", "url"}
 
 
 def test_execute_tells_the_model_when_data_is_synthetic():
@@ -45,18 +45,13 @@ def test_execute_passes_filters_and_limit_through():
     assert names == ["Sample Barrier Cream"]
 
 
-def test_execute_caps_limit():
-    calls = []
+def test_execute_caps_the_number_of_results():
+    from skincare_agent.tools import MAX_RESULTS
 
-    class Spy:
-        live = False
-
-        def search(self, product_type, avoid_ingredients=(), vegan=False, limit=10):
-            calls.append(limit)
-            return []
-
-    execute_tool("search_products", {"product_type": "toner", "limit": 500}, Spy())
-    assert calls == [10]
+    content, _ = execute_tool("search_products", {"product_type": "cleanser", "limit": 500}, OpenBeautyFactsClient(live=False))
+    data = json.loads(content)
+    assert data["count"] == len(data["products"]) == MAX_RESULTS
+    assert data["candidates_considered"] > MAX_RESULTS  # ranked over the whole pool, returned capped
 
 
 def test_unknown_tool_is_an_error_result():

@@ -47,19 +47,52 @@ returns recommendations with a reason for each pick.
 
 1. `SkinProfile` validates the input: skin type, cosmetic concerns, product
    types wanted, ingredients to avoid, vegan / fragrance-free.
-2. `OpenBeautyFactsClient.search(...)` finds products of one type (from the
-   recorded snapshot, or live with `SKINCARE_LIVE_API=1`) and drops any that
-   contain an avoided ingredient (for example, "fragrance" also matches
-   "parfum").
-3. `search_products` is that lookup exposed as a Claude tool.
-4. `recommend(profile)` runs the agent. Claude (`claude-opus-5-5` by default)
+2. `OpenBeautyFactsClient.search(...)` finds products of one type and drops
+   off-type products and any that contain an avoided ingredient (for example,
+   "fragrance" also matches "parfum").
+3. **The ranking model** (`skincare_agent/ranking.py`) decides which of those
+   candidates fit the person. It builds a matrix with one row per product and
+   one column per ingredient. Ingredients listed earlier on the label weigh
+   more (labels list them by concentration), and rare ingredients weigh more
+   than ones nearly every product has. A truncated SVD of that matrix gives a
+   small latent space where similarly formulated products sit close together.
+   The profile becomes a vector over the same ingredient columns, and each
+   product is scored by 70% direct similarity (it contains what was asked for)
+   plus 30% latent similarity (it is formulated like products that do). The
+   final list is picked so near-duplicates and repeated brands are spread out.
+4. `search_products` exposes that ranked lookup to Claude as a tool. Claude
+   passes the skin type, concerns and any ingredients it wants to favour.
+5. `recommend(profile)` runs the agent. Claude (`claude-opus-5-5` by default)
    calls `search_products` for each product type and returns picks with
    reasons. Product names and links come from the search results, never from
    the model; a product the search did not return is dropped. If there is no
    API key, or the Claude run fails (refusal, API error, timeout, unreadable
-   answer), the rule-based matcher is used instead and a warning says why.
-5. A command line (`python -m skincare_agent`) and a Streamlit page
+   answer), the top-ranked product of each type is used instead and a warning
+   says why.
+6. A command line (`python -m skincare_agent`) and a Streamlit page
    (`app.py`) show the results with the not-medical-advice note.
+
+### What the ranking model is and is not
+
+It is content-based: it learns only from the products' ingredient lists.
+There are no user ratings or purchase histories in this project, so it cannot
+learn "people like you liked X" (collaborative filtering), and its accuracy
+for real people has not been measured. What can be measured is in
+`python scripts/evaluate_ranking.py`, run over 40 profiles on the bundled
+snapshot (7 Dec 2026, about 28 usable products per type):
+
+| | first 10 in database order (before) | ranking model |
+|---|---|---|
+| distinct top picks per product type | 1.0 | 4.6 |
+| top-3 results containing an ingredient tied to the concern | 42% | 86% |
+| largest share one brand takes of a top 10 | 22% | 14% |
+
+Hiding a wanted ingredient from a product and asking the latent space alone
+to find it again ranks that product above 70% of the others (50% would be
+chance), so the latent part carries real signal about formulations. On the
+three measures in the table it made no measurable difference at this data
+size. The ingredient-to-concern table the model starts from (`GOOD_FOR`) is a
+hand-written list of commonly cited cosmetic ingredients, not medical advice.
 
 ## Run it
 
