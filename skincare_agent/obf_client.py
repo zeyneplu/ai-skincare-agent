@@ -85,9 +85,10 @@ def describe_source(client) -> str:
         return LIVE_SOURCE if getattr(client, "live", False) else SYNTHETIC_SOURCE
 
 
-def live_search_url(product_type: str) -> str:
+def live_search_url(product_type: str, page: int = 1) -> str:
     """The search request for one product type, limited to products whose
-    ingredient list has been entered."""
+    ingredient list has been entered. Live mode uses page 1 only; later pages
+    were used to record the snapshot."""
     query = urllib.parse.urlencode(
         {
             "search_terms": SEARCH_TERMS[product_type],
@@ -101,7 +102,7 @@ def live_search_url(product_type: str) -> str:
             "fields": FIELDS,
         }
     )
-    return f"{SEARCH_URL}?{query}"
+    return f"{SEARCH_URL}?{query}" + (f"&page={page}" if page > 1 else "")
 
 
 class OpenBeautyFactsClient:

@@ -13,8 +13,10 @@ returns recommendations with a reason for each pick.
 - **The products are real, from a recorded snapshot.** The data source is
   [Open Beauty Facts](https://world.openbeautyfacts.org) (open data, no
   account needed). By default the app answers from a snapshot of real search
-  responses recorded on 7 Dec 2026: 30 products per product type (150 in
-  all) that have a name and an ingredient list, stored in
+  responses recorded on 7 Dec 2026: up to 100 products per product type that
+  have a name and an ingredient list (100 cleansers, 38 moisturizers, 70
+  serums, 100 sunscreens, 70 toners, 378 in all; the database had no more
+  matching moisturizers, serums or toners), stored in
   `skincare_agent/fixtures/obf_snapshot.json`. Results carry the real
   product-page link. Set `SKINCARE_LIVE_API=1` to query the live database
   instead; that request was run against the real service on the same day
@@ -24,13 +26,13 @@ returns recommendations with a reason for each pick.
   by words in the product text, not by a clean category, so a "toner" search
   also returns hair-colour and body toners, and "face moisturizer" returns a
   few lip balms. The app filters out products whose name or categories mark
-  them as lip, hair, eye-only or body-only products (9 of the 150 in the
+  them as lip, hair, eye-only or body-only products (14 of the 378 in the
   snapshot), but that word filter will not catch everything. Many products
   have no ingredient list at all (the app only asks for those that do); some
   ingredient lists are not in English/INCI, and the app's ingredient matching
   only knows English/INCI names. Label text typed in before an
-  "Ingredients:" marker (such as "SANS PARFUM") is ignored; very few products carry a "vegan" label (none of the
-  30 moisturizers), so "vegan only" mostly returns nothing. Product names
+  "Ingredients:" marker (such as "SANS PARFUM") is ignored; very few products carry a "vegan" label (30 of the 378, none of the
+  38 moisturizers), so "vegan only" mostly returns nothing. Product names
   come in several languages. Nothing in the snapshot was corrected by hand.
 - **The Claude agent works against the real API**, checked by hand in two
   runs on `claude-opus-5-5` (7 Dec 2026): Claude called `search_products`
