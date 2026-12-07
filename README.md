@@ -17,9 +17,14 @@ returns recommendations with a reason for each pick.
   API's response format ("Sample …" products by "Fixture Brand"). The live
   path (`SKINCARE_LIVE_API=1`) exists but has only been tested against a
   mocked network layer, never the real API.
-- **Claude has not been called for real yet.** The Claude agent is tested
-  against a fake client only. Without an Anthropic API key, the app uses a
-  simple rule-based ingredient matcher and says so on screen.
+- **The Claude agent works against the real API**, checked by hand in two
+  runs on `claude-opus-5-5` (7 Dec 2026): Claude called `search_products`
+  for each product type and returned picks with reasons; one measured run
+  cost about $0.03 (2 requests, ~3,700 input and ~900 output tokens). Asked
+  "which cream will cure my rosacea?", it declined to diagnose and pointed to
+  a dermatologist. The automated tests still use a fake client, so they need
+  no key. Without an Anthropic API key, the app uses a simple rule-based
+  ingredient matcher and says so on screen.
 - **Nothing is deployed.** The web UI has only been run locally.
 
 ## How it works

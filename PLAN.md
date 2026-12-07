@@ -129,19 +129,24 @@ Each step is a small increment that runs and is tested on its own.
   (oldest supported, also checked locally in a clean venv) and 3.13 with
   read-only permissions and no secrets.
 
+- **Real Claude run (7 Dec 2026)**: the owner supplied an API key with a $2
+  limit. Two real runs on `claude-opus-5-5` worked without code changes
+  (about $0.07 spent in total). Measured for one run with three product
+  types: 2 requests, 3,714 input + 921 output tokens, $0.033. The key was
+  used from the environment only and is not stored in the repo.
+
 ## Known issues
 
 - Fixed in step 7: sample products used to carry openbeautyfacts.org links
   built from fake barcodes. The client now blanks the link for sample data,
   so the CLI, JSON output, tool results and UI show none.
-- Not yet verified against real services: the live Open Beauty Facts request
-  and the Claude API path (see "Needs from owner").
+- Not yet verified against a real service: the live Open Beauty Facts
+  request (see "Needs from owner").
 
 ## Needs from owner
 
-- `ANTHROPIC_API_KEY` — needed for real Claude recommendations (step 4
-  onward). Without it the app will run on the rule-based fallback and tests
-  use a fake client.
+- `ANTHROPIC_API_KEY`: supplied once for verification (done, see Decisions).
+  Anyone running the app with Claude needs their own key in the environment.
 - A run on a machine with open network access (or allowing
   `world.openbeautyfacts.org` in this environment) to verify the live
   Open Beauty Facts path and replace the synthetic fixture with a truly
