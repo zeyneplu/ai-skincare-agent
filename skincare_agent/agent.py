@@ -18,7 +18,7 @@ import anthropic
 
 from .obf_client import OpenBeautyFactsClient, ProductAPIError, describe_source
 from .profile import SkinProfile
-from .ranking import ProductSpace, label_names, profile_weights
+from .ranking import label_names, profile_weights, space_for
 from .tools import POOL_SIZE, TOOLS, execute_tool
 
 DEFAULT_MODEL = "claude-opus-5-5"
@@ -190,7 +190,7 @@ def _rule_based(profile, product_client, warnings=()) -> RecommendationResult:
         except ProductAPIError as exc:
             warnings.append(f"Could not search for {product_type}: {exc}")
             continue
-        best = next((r for r in ProductSpace(pool).rank(weights, limit=len(pool)) if r.matched), None)
+        best = next((r for r in space_for(pool).rank(weights, limit=len(pool)) if r.matched), None)
         if best is None:
             warnings.append(f"No {product_type} matched your skin type and filters.")
             continue

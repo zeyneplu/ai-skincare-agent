@@ -197,10 +197,16 @@ Each step is a small increment that runs and is tested on its own.
   2 distinct cleansers across 40 profiles. Fix: a content-based model in
   `ranking.py` (see README "How it works"). Collaborative filtering was not
   an option: there is no user rating data. Settings chosen from
-  `scripts/evaluate_ranking.py`: diversity 0.5 (brand share 21% -> 14% for
-  3 points of fit), latent weight 0.3 (held-out recovery 0.70 vs 0.50 chance;
-  no measurable effect on variety/fit at this pool size), latent dimensions
-  capped at half the pool (at full rank recovery fell to chance). `numpy` is
+  `scripts/evaluate_ranking.py` on the enlarged snapshot (378 products):
+  diversity 0.5 (largest brand share of a top 10: 26% -> 11%, fit unchanged);
+  latent weight 0.3 (held-out recovery 0.65 vs 0.50 chance; small effect on
+  variety/fit); latent dimensions capped at half the pool (on the first, small
+  snapshot recovery fell to chance at full rank); specificity 1.0, i.e.
+  subtract each product's mean score over all 40 reference profiles. That
+  last one was added after the larger pool showed one 40-ingredient
+  "everything" serum winning 34 of 40 profiles: distinct top picks per type
+  5.6 -> 9.4 for fit 94% -> 91%; at 1.5 fit falls to 74%, so 1.0 it is.
+  Spaces are cached per product pool and the selection step is vectorised. `numpy` is
   the only new dependency. Parsing fixes found along the way: lists separated
   by " - ", bullets, pipes or full stops; entries over 60 characters are
   treated as label text (they can exclude a product, never earn a match).
@@ -247,8 +253,9 @@ Each step is a small increment that runs and is tested on its own.
 
 - Ranking limits: the model's ingredient-to-concern table is hand-written;
   substring stems can still credit look-alike ingredients (only the urea
-  preservatives are excluded); with about 28 products per type the pool, not
-  the model, limits variety; nothing measures whether real users like the
+  preservatives are excluded); moisturizers have only 35 usable products, so
+  variety there stays low (6 distinct top picks across 40 profiles); there
+  are no negative signals yet (e.g. demoting strong acids for sensitive skin); nothing measures whether real users like the
   picks.
 
 ## Needs from owner

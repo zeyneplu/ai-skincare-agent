@@ -4,6 +4,8 @@ There are no user ratings, so "accuracy" cannot be measured. This reports what c
   variety   - distinct top picks across 40 profiles (5 skin types x none/each concern)
   fit       - share of top-3 results containing an ingredient tied to the profile's concern
   brands    - largest share one brand takes of a top-10
+The rows add one setting at a time; "specificity" subtracts each product's average
+score over all profiles, so a product that suits everyone a little stops winning everywhere.
   held-out  - latent space check: hide a wanted ingredient from a product that has it;
               where does the latent score still rank it among products without it?
               (0.50 = chance, higher = the latent space carries real formulation signal)
@@ -23,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from skincare_agent.obf_client import OpenBeautyFactsClient  # noqa: E402
 from skincare_agent.profile import CONCERNS, PRODUCT_TYPES, SKIN_TYPES  # noqa: E402
-from skincare_agent.ranking import GOOD_FOR, ProductSpace, profile_weights  # noqa: E402
+from skincare_agent.ranking import GOOD_FOR, ProductSpace, profile_weights, space_for  # noqa: E402
 
 PROFILES = [(s, c) for s in SKIN_TYPES for c in [()] + [(x,) for x in CONCERNS]]
 
@@ -81,15 +83,18 @@ def main() -> None:
     print(f"data: {client.data_source}; products per type: { {t: len(p) for t, p in pools.items()} }")
     print(f"{len(PROFILES)} profiles x {len(pools)} product types\n")
     print(f"{'configuration':<34}{'variety':>8}{'fit':>7}{'brands':>8}")
-    rows = [("first-N (no model, old behaviour)", lambda pool, s, c: pool[:10])]
-    for latent in (0.0, 0.3, 0.5):
-        for diversity in (0.0, 0.3, 0.5):
-            rows.append((
-                f"model latent={latent} diversity={diversity}",
-                lambda pool, s, c, latent=latent, diversity=diversity: [
-                    r.product for r in ProductSpace(pool).rank(profile_weights(s, c), limit=10, latent=latent, diversity=diversity)
-                ],
-            ))
+    def model(**settings):
+        return lambda pool, s, c: [r.product for r in space_for(pool).rank(profile_weights(s, c), limit=10, **settings)]
+
+    rows = [
+        ("first-N (no model, old behaviour)", lambda pool, s, c: pool[:10]),
+        ("model, no corrections", model(specificity=0.0, diversity=0.0, latent=0.0)),
+        ("+ latent space 0.3", model(specificity=0.0, diversity=0.0)),
+        ("+ diversity 0.5", model(specificity=0.0)),
+        ("+ specificity 0.5", model(specificity=0.5)),
+        ("+ specificity 1.0  (default)", model()),
+        ("+ specificity 1.5", model(specificity=1.5)),
+    ]
     for name, fn in rows:
         m = evaluate(pools, fn)
         print(f"{name:<34}{m['variety']:>8.1f}{m['fit']:>7.2f}{m['brands']:>8.2f}")

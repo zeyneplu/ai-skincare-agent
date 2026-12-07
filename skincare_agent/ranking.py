@@ -25,8 +25,11 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
+
+from .profile import CONCERNS, SKIN_TYPES
 
 # Ingredient-name stems commonly associated with each skin type / concern
 # (cosmetic, not medical). Matched as substrings of ingredient names.
@@ -152,6 +155,7 @@ class ProductSpace:
 
     def __init__(self, products, k: int = 16):
         self.products = list(products)
+        self._baselines: dict[float, np.ndarray] = {}
         rows = [[name for ing in p.ingredients for name in _column_names(ing)] for p in self.products]
         self.columns = sorted({name for row in rows for name in row})
         index = {name: j for j, name in enumerate(self.columns)}
@@ -201,30 +205,58 @@ class ProductSpace:
         combined = (1.0 - latent) * direct + latent * np.clip(similar, 0.0, None)
         return np.where(combined > 1e-9, combined, 0.0)
 
-    def rank(self, weights: dict[str, float], limit: int = 10, diversity: float = 0.5, latent: float = 0.3) -> list[Ranked]:
+    def baseline(self, latent: float = 0.3) -> np.ndarray:
+        """Each product's average score over every skin type x concern profile.
+
+        A product with a long list of popular actives fits every profile a little
+        and would win all of them; this is its "fits anyone" level, which `rank`
+        subtracts so that what counts is fitting this profile in particular.
+        """
+        if latent not in self._baselines:
+            profiles = [(s, c) for s in SKIN_TYPES for c in [()] + [(x,) for x in CONCERNS]]
+            rows = [self.scores(profile_weights(s, c), latent) for s, c in profiles]
+            self._baselines[latent] = np.mean(rows, axis=0) if len(self.products) else np.zeros(0)
+        return self._baselines[latent]
+
+    def rank(
+        self,
+        weights: dict[str, float],
+        limit: int = 10,
+        diversity: float = 0.5,
+        latent: float = 0.3,
+        specificity: float = 1.0,
+    ) -> list[Ranked]:
         """Best `limit` products for the query, most relevant first, near-duplicates spread out.
 
+        Order is by score minus `specificity` x the product's baseline (see `baseline`).
         Products that score zero keep their original order after the scored ones.
         """
         scores = self.scores(weights, latent)
-        top = float(scores.max()) if len(scores) else 0.0
-        relevance = scores / top if top > 0 else scores
-        brands = [p.brand.strip().casefold() for p in self.products]
-        remaining = [i for i in np.argsort(-scores, kind="stable") if scores[i] > 0]
+        adjusted = scores - specificity * self.baseline(latent) if specificity else scores
+        scored = scores > 0
+        # Relevance on a 0..1 scale for the selection step. Shift only when the
+        # correction pushed something below zero, so the weakest match keeps some weight.
+        low = min(float(adjusted[scored].min()), 0.0) if scored.any() else 0.0
+        span = float(adjusted[scored].max()) - low if scored.any() else 0.0
+        relevance = np.where(scored, (adjusted - low) / span if span > 0 else 1.0, 0.0)
+        # Maximal marginal relevance: trade each next pick's relevance against its
+        # similarity to the picks already made (same brand counts as fairly similar).
+        brands = np.array([p.brand.strip().casefold() for p in self.products], dtype=object)
+        candidates = np.flatnonzero(scored)
+        candidates = candidates[np.argsort(-relevance[candidates], kind="stable")]
+        overlap = np.zeros(len(self.products))
+        available = np.zeros(len(self.products), dtype=bool)
+        available[candidates] = True
         chosen: list[int] = []
-        while remaining and len(chosen) < limit:
-            def value(i: int) -> float:
-                overlap = 0.0
-                for j in chosen:
-                    sim = float(self.matrix[i] @ self.matrix[j])
-                    if brands[i] and brands[i] == brands[j]:
-                        sim = max(sim, SAME_BRAND_SIMILARITY)
-                    overlap = max(overlap, sim)
-                return (1.0 - diversity) * float(relevance[i]) - diversity * overlap
-
-            best = max(remaining, key=value)  # ties: the higher-scored one (list order)
+        while available.any() and len(chosen) < limit:
+            value = np.where(available, (1.0 - diversity) * relevance - diversity * overlap, -np.inf)
+            best = int(candidates[np.argmax(value[candidates])])  # ties: the more relevant one
             chosen.append(best)
-            remaining.remove(best)
+            available[best] = False
+            similarity = self.matrix @ self.matrix[best]
+            if brands[best]:
+                similarity = np.where(brands == brands[best], np.maximum(similarity, SAME_BRAND_SIMILARITY), similarity)
+            overlap = np.maximum(overlap, similarity)
         chosen += [i for i in range(len(self.products)) if scores[i] <= 0][: max(limit - len(chosen), 0)]
         return [Ranked(self.products[i], round(float(scores[i]), 4), self._matched(i, weights)) for i in chosen]
 
@@ -250,9 +282,15 @@ def label_names(product, stems) -> list[str]:
     return found
 
 
-def top_matches(products, weights: dict[str, float], limit: int = 10) -> list[Ranked]:
-    """Convenience: build the space for `products` and rank them for `weights`."""
-    return ProductSpace(products).rank(weights, limit=limit)
+@lru_cache(maxsize=32)
+def _space(products: tuple) -> ProductSpace:
+    return ProductSpace(products)
 
 
-__all__ = ["GOOD_FOR", "ProductSpace", "Ranked", "label_names", "normalise_preference", "profile_weights", "top_matches"]
+def space_for(products) -> ProductSpace:
+    """The ProductSpace for this exact list of products, built once and reused
+    (the matrix and its SVD do not change while the pool is the same)."""
+    return _space(tuple(products))
+
+
+__all__ = ["GOOD_FOR", "ProductSpace", "Ranked", "label_names", "normalise_preference", "profile_weights", "space_for"]

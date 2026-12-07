@@ -51,8 +51,9 @@ def test_near_duplicates_do_not_fill_the_top():
     same = FILLER + ["niacinamide", "zinc pca", "panthenol"]
     products = [prod("d1", same, "BrandA"), prod("d2", same, "BrandA"), prod("d3", same, "BrandA"),
                 prod("other", ["aqua", "squalane", "tocopherol", "niacinamide", "dimethicone"], "BrandB")]
-    assert "other" in order(products, {"niacinamide": 1.0}, limit=2)
-    assert "other" not in order(products, {"niacinamide": 1.0}, limit=2, diversity=0.0)
+    # specificity off: this test isolates the diversity step
+    assert "other" in order(products, {"niacinamide": 1.0}, limit=2, specificity=0.0)
+    assert "other" not in order(products, {"niacinamide": 1.0}, limit=2, specificity=0.0, diversity=0.0)
 
 
 def test_latent_space_finds_similar_formulations_without_the_exact_ingredient():
@@ -160,3 +161,28 @@ def test_unsplit_label_text_cannot_earn_a_match_but_still_counts_for_avoiding():
     assert [r.product.code for r in ranked] == ["real", "blob"]
     assert ranked[1].score == 0 and ranked[1].matched == ()
     assert products[0].contains("salicylic")  # the avoid filter stays conservative
+
+
+def test_a_product_that_fits_every_profile_does_not_win_every_profile():
+    everything = ["niacinamide", "salicylic acid", "ceramide np", "sodium hyaluronate", "panthenol",
+                  "centella asiatica extract", "allantoin", "squalane", "zinc pca", "shea butter", "glycerin", "aqua"]
+    tail = [f"t{i}" for i in range(12)]
+    products = [prod("generalist", everything),
+                prod("calming", ["aqua"] + tail[:8] + ["centella asiatica extract", "allantoin", "panthenol"]),
+                prod("oil-control", ["aqua"] + tail[2:10] + ["salicylic acid", "zinc pca", "niacinamide"]),
+                prod("barrier", ["aqua"] + tail[4:12] + ["ceramide np", "squalane", "shea butter"])]
+    products += [prod(f"plain{i}", ["aqua", "glycerin", f"p{i}"]) for i in range(6)]
+    space = ProductSpace(products)
+    profiles = (("sensitive", ["redness"]), ("oily", ["oiliness"]), ("dry", ["dryness"]))
+
+    def tops(**settings):
+        return [space.rank(profile_weights(s, c), limit=1, **settings)[0].product.code for s, c in profiles]
+
+    assert tops(specificity=0.0) == ["generalist"] * 3  # without the correction it wins everything
+    assert tops() == ["calming", "oil-control", "barrier"]
+
+
+def test_specificity_never_promotes_a_product_that_matches_nothing():
+    products = [prod("match", ["aqua", "niacinamide"]), prod("none", ["aqua", "x"]), prod("none2", ["y", "z"])]
+    ranked = ProductSpace(products).rank({"niacinamide": 1.0}, latent=0.0)
+    assert ranked[0].product.code == "match" and [r.score for r in ranked[1:]] == [0, 0]

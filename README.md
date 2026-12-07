@@ -60,8 +60,11 @@ returns recommendations with a reason for each pick.
    small latent space where similarly formulated products sit close together.
    The profile becomes a vector over the same ingredient columns, and each
    product is scored by 70% direct similarity (it contains what was asked for)
-   plus 30% latent similarity (it is formulated like products that do). The
-   final list is picked so near-duplicates and repeated brands are spread out.
+   plus 30% latent similarity (it is formulated like products that do). Each
+   product's average score across all profiles is then subtracted, so a
+   product with a long list of popular actives, which suits everyone a
+   little, does not win every profile. The final list is picked so
+   near-duplicates and repeated brands are spread out.
 4. `search_products` exposes that ranked lookup to Claude as a tool. Claude
    passes the skin type, concerns and any ingredients it wants to favour.
 5. `recommend(profile)` runs the agent. Claude (`claude-opus-5-5` by default)
@@ -80,21 +83,26 @@ It is content-based: it learns only from the products' ingredient lists.
 There are no user ratings or purchase histories in this project, so it cannot
 learn "people like you liked X" (collaborative filtering), and its accuracy
 for real people has not been measured. What can be measured is in
-`python scripts/evaluate_ranking.py`, run over 40 profiles on the bundled
-snapshot (7 Dec 2026, about 28 usable products per type):
+`python scripts/evaluate_ranking.py`, run over 40 profiles (5 skin types,
+each alone and with each of 7 concerns) on the bundled snapshot of 7 Dec 2026
+(35 to 98 usable products per type):
 
 | | first 10 in database order (before) | ranking model |
 |---|---|---|
-| distinct top picks per product type | 1.0 | 4.6 |
-| top-3 results containing an ingredient tied to the concern | 42% | 86% |
-| largest share one brand takes of a top 10 | 22% | 14% |
+| distinct top picks per product type | 1.0 | 9.4 |
+| top-3 results containing an ingredient tied to the concern | 42% | 91% |
+| largest share one brand takes of a top 10 | 22% | 10% |
 
+Each setting was chosen from that script's output. The correction for
+"suits everyone" products is the one that matters most for variety (5.6 to
+9.4 distinct picks) and costs 3 points of concern fit; pushing it further
+gives more variety but fit drops quickly (74% at 1.5x), so it stays at 1.0.
 Hiding a wanted ingredient from a product and asking the latent space alone
-to find it again ranks that product above 70% of the others (50% would be
-chance), so the latent part carries real signal about formulations. On the
-three measures in the table it made no measurable difference at this data
-size. The ingredient-to-concern table the model starts from (`GOOD_FOR`) is a
-hand-written list of commonly cited cosmetic ingredients, not medical advice.
+to find it again ranks that product above 65% of the others (50% would be
+chance), so the latent part carries some real signal about formulations, but
+its effect on the three measures above is small. The ingredient-to-concern
+table the model starts from (`GOOD_FOR`) is a hand-written list of commonly
+cited cosmetic ingredients, not medical advice.
 
 ## Run it
 

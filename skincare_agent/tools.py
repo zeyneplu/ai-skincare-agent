@@ -6,7 +6,7 @@ import json
 
 from .obf_client import ProductAPIError, describe_source
 from .profile import CONCERNS, PRODUCT_TYPES, SKIN_TYPES
-from .ranking import ProductSpace, normalise_preference, profile_weights
+from .ranking import normalise_preference, profile_weights, space_for
 
 MAX_RESULTS = 10
 POOL_SIZE = 500  # candidates ranked per search; only the best MAX_RESULTS are returned
@@ -89,7 +89,7 @@ def execute_tool(name: str, tool_input: dict, client) -> tuple[str, bool]:
         )
     except (ValueError, ProductAPIError) as exc:
         return _error(str(exc))
-    space = ProductSpace(pool)
+    space = space_for(pool)
     ranked = space.rank(profile_weights(skin_type, concerns, prefer), limit=min(max(limit, 1), MAX_RESULTS))
     unmatched = [p for p in prefer if not normalise_preference(p) or space.unmatched([normalise_preference(p)])]
     source = describe_source(client)
