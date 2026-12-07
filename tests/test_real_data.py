@@ -27,14 +27,28 @@ def test_snapshot_file_says_what_it_is():
     data = snapshot()
     assert "REAL" in data["_note"] and "ODbL" in data["_note"] and "Open Beauty Facts" in data["_note"]
     assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", data["recorded"]) and data["recorded"] in data["_note"]
-    assert data["requests"] == {t: live_search_url(t) for t in PRODUCT_TYPES}
-    assert SNAPSHOT.stat().st_size < 400_000
+    assert set(data["requests"]) == set(PRODUCT_TYPES)
+    for kind, urls in data["requests"].items():  # every page fetched, in order
+        assert 1 <= len(urls) <= 4, kind
+        assert urls == [live_search_url(kind, page=n) for n in range(1, len(urls) + 1)], kind
+    assert SNAPSHOT.stat().st_size < 600_000
+
+
+def test_live_search_url_pages():
+    first = live_search_url("toner")
+    assert live_search_url("toner", page=1) == first and "page=" not in first  # live mode: page 1 only
+    assert live_search_url("toner", page=3) == first + "&page=3"
+
+
+def test_snapshot_is_larger_than_the_first_page():
+    sizes = {kind: len(r["products"]) for kind, r in snapshot()["responses"].items()}
+    assert sum(sizes.values()) > 300, sizes
 
 
 def test_snapshot_products_are_trimmed_and_usable():
     for kind, response in snapshot()["responses"].items():
         products = response["products"]
-        assert 25 <= len(products) <= 30, kind
+        assert 30 <= len(products) <= 100, kind
         assert len({p["code"] for p in products}) == len(products), kind
         for p in products:
             assert set(p) <= USED_FIELDS, (kind, set(p) - USED_FIELDS)

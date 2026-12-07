@@ -170,10 +170,18 @@ Each step is a small increment that runs and is tested on its own.
     products, so the wider term was kept despite some hair toners).
     Results with name + ingredients out of those returned: cleanser 50/50,
     moisturizer 38/38, serum 50/50, sunscreen 48/50, toner 50/50.
-  - Snapshot: `fixtures/obf_snapshot.json` holds, per type, the first 30
-    products of that response with a name and ingredients, trimmed to the
-    seven fields the client reads, plus the recording date and the exact
-    request URLs. Selected and trimmed only; no value was changed. A file
+  - Snapshot: `fixtures/obf_snapshot.json` holds, per type, up to 100
+    products with a name and ingredients, in the order the search returned
+    them, without repeated barcodes, trimmed to the seven fields the client
+    reads, plus the recording date and every request URL used. Selected and
+    trimmed only; no value was changed. First recorded with 30 per type;
+    re-recorded later the same day with more pages (`page=2`, `page=3` on the
+    same request, at most 4 pages) because a pool of 30 gave the same few
+    recommendations every time. Result: cleanser 100 (2 pages, 298 matches
+    in the database), moisturizer 38 (1 page, all 38 matches), serum 70
+    (2 pages, all 70), sunscreen 100 (3 pages, 279 matches), toner 70
+    (2 pages, all 70); 378 products, about 350 KB. All 10 requests returned
+    HTTP 200. Live mode still fetches page 1 only. A file
     with a `recorded` date counts as real data; one without (the synthetic
     fixture) is labelled synthetic and gets no links.
   - Tests keep the synthetic fixture, chosen explicitly with the client's
@@ -206,14 +214,15 @@ Each step is a small increment that runs and is tested on its own.
   built from fake barcodes. The client now blanks the link for sample data,
   so the CLI, JSON output, tool results and UI show none.
 - Real-data limits seen in step 8 (the data is crowd-sourced):
-  - Search is by words, not by a reliable category. In the snapshot the 30
-    toners include one hair-colour toner and one body toner (the live
-    response of 50 has more of both), the moisturizers include three lip
-    products and a body-and-face lotion, the cleansers include a castile
-    body soap and eye make-up remover pads. Since step 9 a word filter on
+  - Search is by words, not by a reliable category. The first 30 results per type
+    already showed it: the toners include a hair-colour toner and a body
+    toner, the moisturizers three lip products and a body-and-face lotion,
+    the cleansers a castile body soap and eye make-up remover pads. Since step 9 a word filter on
     name and categories drops lip, hair, eye-only and body-only products
-    (9 of the 150 snapshot products, none wrongly on inspection); it cannot
-    catch every case. The same product can also appear under several barcodes.
+    (14 of the 378 snapshot products: 3 cleansers, 3 moisturizers, 1 serum,
+    2 sunscreens, 5 toners; the 9 among the first 150 were inspected and none
+    was dropped wrongly, the later 5 were not inspected); it cannot catch
+    every case. The same product can also appear under several barcodes.
   - Ingredient matching only knows English/INCI names. Some lists are in
     another language, so a match can be missed. Since step 9, label text
     before an "Ingredients:" marker (for example "SANS PARFUM NON COMEDOGENE
@@ -222,11 +231,13 @@ Each step is a small increment that runs and is tested on its own.
     could still be read as an ingredient.
   - The ingredient splitter cuts at every comma, so "1,2-Hexanediol" becomes
     two pieces. Harmless for the current keyword matching.
-  - Few products carry the `en:vegan` label (5 cleansers, 0 moisturizers,
-    5 serums, 1 sunscreen, 2 toners of 30 each), so "vegan only" often finds
+  - Few products carry the `en:vegan` label (9 of 100 cleansers, 0 of 38
+    moisturizers, 5 of 70 serums, 10 of 100 sunscreens, 6 of 70 toners), so "vegan only" often finds
     nothing even where vegan products exist.
   - The snapshot is a fixed copy from 7 Dec 2026; products change on the
-    site. Live mode asks for one page of 50 results and does not page.
+    site. Live mode asks for one page of 50 results and does not page, so it
+    sees fewer products than the snapshot. Moisturizers remain the smallest
+    pool: the verified search term only matches 38 products with ingredients.
   - The rule-based matcher picks the product with the most keyword hits, so
     it leans towards products with long ingredient lists (CeraVe for dry
     skin in all three default types).
